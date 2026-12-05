@@ -101,7 +101,28 @@
 /* Race tables, including the three-up form grid */
 .race-block table { min-width: 0; margin-top: var(--space-md); font-size: 1rem; }
 .race-block table:not(.top12-table):not(.top12-mini) { min-width: 560px; }
-.top12-table { table-layout: fixed; width: 100%; border-collapse: collapse; min-width: 0; }
+.top12-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.top12-item {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  padding-top: var(--space-xs);
+}
+.top12-date {
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--display-weight);
+  color: var(--color-muted);
+}
+.top12-table { table-layout: auto; width: 100%; border-collapse: collapse; min-width: 0; }
 .top12-head-row td {
   padding: var(--space-2xs) var(--space-xs);
   border-bottom: var(--rule-hair) solid var(--color-rule);

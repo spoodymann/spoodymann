@@ -424,3 +424,13 @@ if ((Test-Path $kilitGorunum) -and -not $WhatIf) {
         Write-Output "UYARI: kilit-gorunum basarisiz ($($_.Exception.Message))"
     }
 }
+
+# 5c. Tempo basliklarindaki bozuk <th><br> parcalarini temizle. Idempotent.
+$tempoOnarim = Join-Path $PSScriptRoot 'tempo-onarim.py'
+if ((Test-Path $tempoOnarim) -and -not $WhatIf) {
+    try {
+        & python $tempoOnarim (Join-Path (Split-Path $PSScriptRoot -Parent) 'rapor') | Out-Null
+    } catch {
+        Write-Output "UYARI: tempo-onarim basarisiz ($($_.Exception.Message))"
+    }
+}

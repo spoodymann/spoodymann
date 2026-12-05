@@ -1,10 +1,12 @@
-# Yorum Sistemi — Kurulum (5 dakika)
+# Yorum Sistemi — Kurulum
 
 Her rapor sayfasının en altında **Yorumlar** bölümü var. Yorumlar sayfa başına ayrıdır
 ve yalnızca bölüm ekrana yaklaşınca yüklenir (sayfa hızını etkilemez).
 
-İki seçenek destekleniyor: **Telegram** (önerilen) ve **Disqus**.
-Şu an Telegram için tek bir ayar eksik: Site ID.
+**Durum: Telegram yorumları aktif.** Site ID: `5rJJB7Jx` · Site: Spoodyman ·
+Domain: `spoodymann.github.io`. Yönetici: Feridun Toprak (website owner).
+
+Aşağıdaki adımlar yalnızca yeniden kurulum veya başka bir sağlayıcıya geçiş içindir.
 
 ---
 
@@ -19,7 +21,10 @@ sen de Telegram üzerinden cevap verirsin. Yorumlar sitede görünür.
 3. **Connect website** → şu bilgileri gir:
    - Site adı: `Spoodyman`
    - Domain: `spoodymann.github.io`
-4. Karşına çıkan **Site ID**'yi kopyala (örnek: `1234567`).
+4. Karşına çıkan **Site ID**'yi kopyala.
+
+> **Mevcut kurulum:** Site ID `5rJJB7Jx` olarak `js/yorum-config.js` dosyasına yazıldı.
+> Yeniden kurulum gerekmiyor.
 
 ### 2. Siteye yaz
 `js/yorum-config.js` dosyasını aç:

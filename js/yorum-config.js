@@ -10,7 +10,7 @@
    ============================================================ */
 window.SPOODY_YORUM = {
   provider: "telegram",
-  telegramSiteId: "",              // ornek: "1234567"
+  telegramSiteId: "5rJJB7Jx",      // comments.app Site ID (Spoodyman)
   disqusShortname: "",             // ornek: "spoodyman"
   eposta: "spoodymann@gmail.com"   // yapilandirma yoksa yedek iletisim
 };

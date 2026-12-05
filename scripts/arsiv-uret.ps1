@@ -226,8 +226,8 @@ foreach ($ay in $aylar) {
     $ayKey = $ay.Name
     $parca = $ayKey.Split('-')
     $yil = [int]$parca[0]
-    $ayNo = [int]$parca[1]
-    $ayAdi = ($AyAd.GetEnumerator() | Where-Object { $AyNo[$_.Key] -eq $ayNo } | Select-Object -First 1).Value
+    $ayNumarasi = [int]$parca[1]
+    $ayAdi = ($AyAd.GetEnumerator() | Where-Object { $AyNo[$_.Key] -eq $ayNumarasi } | Select-Object -First 1).Value
     $ayBaslik = "$ayAdi $yil"
     $ilk = ($ay.Group | Measure-Object -Property Tarih -Minimum).Minimum
     $son = ($ay.Group | Measure-Object -Property Tarih -Maximum).Maximum
@@ -258,22 +258,18 @@ foreach ($ay in $aylar) {
     # onceki / sonraki ay
     $aySirali = $aylar | Sort-Object Name
     $idx = [array]::IndexOf(@($aySirali.Name), $ayKey)
-    $ust = @('<p class="section-note">')
+    $navParcalari = @()
     if ($idx -gt 0) {
         $onceki = $aySirali[$idx - 1].Name
-        $ust += "<a href=""$onceki.html"">← Önceki ay</a>"
-    } else {
-        $ust += '<span></span>'
+        $navParcalari += "<a href=""$onceki.html"">← Önceki ay</a>"
     }
-    $ust += ' · <a href="index.html">Tüm aylar</a> · '
+    $navParcalari += '<a href="index.html">Tüm aylar</a>'
     if ($idx -lt ($aySirali.Count - 1)) {
         $sonraki = $aySirali[$idx + 1].Name
-        $ust += "<a href=""$sonraki.html"">Sonraki ay →</a>"
-    } else {
-        $ust += '<span></span>'
+        $navParcalari += "<a href=""$sonraki.html"">Sonraki ay →</a>"
     }
-    $ust += '</p>'
-    [void]$sb.Insert(0, ($ust -join '') + "`n")
+    $ust = '<p class="section-note">' + ($navParcalari -join ' · ') + '</p>'
+    [void]$sb.Insert(0, $ust + "`n")
 
     $baslik = "$ayBaslik Rapor Arşivi | Spoodyman"
     $aciklama = "$ayBaslik boyunca yayımlanan $($ay.Count) at yarışı raporu: hız figürleri, tempo, kilit yarış, istatistik ve sonuç değerlendirmesi."

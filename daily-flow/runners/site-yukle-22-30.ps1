@@ -559,22 +559,15 @@ if (Test-Path $SrcDeger) {
 if ($degerKart.Count -eq 0) { Write-Output "UYARI: $oncekiIso icin degerlendirme dosyasi yok - kart uretilmedi." }
 
 # ---------- 5. Eski gun dosyalari ----------
-# Ayni-yuzey degerlendirmeleri siteye yuklenmez; eski kalintilar temizlenir.
+# ARSIV POLITIKASI (05.12.2026): Yayindaki raporlar SILINMEZ; arsivde kalir.
+# Eski URL'ler 200 donmeye devam eder ve sitemap'ten dusurulmez.
+# Yalnizca siteye yuklenmemesi gereken ayni-yuzey degerlendirmeleri temizlenir.
 foreach ($f in Get-ChildItem $RaporDir -Filter '*ayni_yuzey*') {
     Write-Output "SIL (ayni-yuzey): rapor/$($f.Name)"
     if (-not $WhatIf) { Remove-Item $f.FullName -Force }
 }
-$ayDesen = $AyTers.Keys -join '|'
+# Silinen gun yok; asagidaki ozet/commit blogu icin bos kume tutuluyor.
 $silinenTarihler = New-Object System.Collections.Generic.HashSet[string]
-foreach ($f in Get-ChildItem $RaporDir -Filter '*.html') {
-    $m = [regex]::Match($f.Name, "^([a-z]+)-(\d{1,2})-($ayDesen)(-[a-z-]+)?\.html$")
-    if (-not $m.Success) { continue }
-    if ($m.Groups[2].Value -eq $gun -and $m.Groups[3].Value -eq $hedefAy) { continue }
-    if ($m.Groups[2].Value -eq $oncekiGun -and $m.Groups[3].Value -eq $oncekiAyDosya -and $m.Groups[4].Value -eq '-degerlendirme') { continue }
-    $silinenTarihler.Add("$($m.Groups[2].Value).$($AyTers[$m.Groups[3].Value]).$($Hedef.Year)") | Out-Null
-    Write-Output "SIL: rapor/$($f.Name)"
-    if (-not $WhatIf) { Remove-Item $f.FullName -Force }
-}
 
 # ---------- 5b. Kaynak klasor temizligi (AGENTS.md madde 11: yalnizca en guncel gun kalir) ----------
 if (Test-Path $SrcBeyer) {
@@ -697,10 +690,14 @@ $sm = OkuDosya $sitemapYol
 $tabanUrl = 'https://spoodymann.github.io/spoodymann'
 $m0 = [regex]::Match($sm, '(https://[^<"]+/spoodymann)/rapor/')
 if ($m0.Success) { $tabanUrl = $m0.Groups[1].Value }
-$sm = [regex]::Replace($sm, '(?s)<url>\s*<loc>[^<]*?/rapor/[a-z_]+-\d{1,2}-(?:' + ($AyTers.Keys -join '|') + ')(?:-[a-z-]+)?\.html</loc>\s*</url>\s*', '')
+# Arsiv politikasi: eski rapor URL'leri sitemap'te KALIR; yalnizca yeni URL eklenir.
 $yeniUrl = New-Object System.Collections.Generic.List[string]
+$eklenenUrl = New-Object System.Collections.Generic.HashSet[string]
 foreach ($d in $yeniDosyalar) {
-    $yeniUrl.Add("<url>`r`n    <loc>$tabanUrl/rapor/$d</loc>`r`n  </url>") | Out-Null
+    if (-not $eklenenUrl.Add($d)) { continue }
+    $loc = "$tabanUrl/rapor/$d"
+    if ($sm -match [regex]::Escape($loc)) { continue }
+    $yeniUrl.Add("<url>`r`n    <loc>$loc</loc>`r`n  </url>") | Out-Null
 }
 $sm = $sm -replace '</urlset>', (($yeniUrl -join "`r`n") + "`r`n</urlset>")
 YazDosya $sitemapYol $sm

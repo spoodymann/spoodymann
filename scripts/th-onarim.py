@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tempo raporlarinda <th> etiketinin icine kacmis <br> parcalarini onarir.
+"""Tum rapor HTML'lerinde <th> etiketinin icine kacmis <br> parcalarini onarir.
 
 Ornek bozuk: <th<br>scope="col"<br>class="ilk5-th"<br>title="Atin<br>bugunku...">
 Ornek temiz: <th scope="col" class="ilk5-th" title="Atin bugunku ...">
@@ -25,7 +25,7 @@ def fix_tag(m):
 
 
 def main():
-    files = sorted(f for f in os.listdir(BASE) if f.endswith('tempo.html'))
+    files = sorted(f for f in os.listdir(BASE) if f.endswith('.html'))
     changed = 0
     for name in files:
         path = os.path.join(BASE, name)
@@ -36,7 +36,7 @@ def main():
             with io.open(path, 'w', encoding='utf-8', newline='') as fh:
                 fh.write(new)
             changed += 1
-    print('tempo-onarim: %d dosya, %d degisti' % (len(files), changed))
+    print('th-onarim: %d dosya, %d degisti' % (len(files), changed))
 
 
 if __name__ == '__main__':

@@ -414,3 +414,13 @@ if ((Test-Path $istGorunum) -and -not $WhatIf) {
         Write-Output "UYARI: istatistik-gorunum basarisiz ($($_.Exception.Message))"
     }
 }
+
+# 5b. Kilit yaris raporlari: yalnizca 6 Aralik 2026 ve sonrasi. Idempotent.
+$kilitGorunum = Join-Path $PSScriptRoot 'kilit-gorunum.py'
+if ((Test-Path $kilitGorunum) -and -not $WhatIf) {
+    try {
+        & python $kilitGorunum (Join-Path (Split-Path $PSScriptRoot -Parent) 'rapor') | Out-Null
+    } catch {
+        Write-Output "UYARI: kilit-gorunum basarisiz ($($_.Exception.Message))"
+    }
+}

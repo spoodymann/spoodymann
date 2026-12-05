@@ -94,6 +94,8 @@ body.son3-abbrs .rank td{height:38px;vertical-align:middle}
 .mesafe-fark-note .mf-sub{display:block;color:#7a6a2e;font-size:10px;margin-top:2px}
 .bolum-cizgi{border:0;border-top:2px solid #9fbde2;margin:6px 0 8px;width:100%}
 /* rank header final */
-.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
-.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
-.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+/* beyer header original */
+.panelgrid .rank.beyer-table th{font-size:13px;line-height:normal;padding:0 3px;white-space:nowrap}

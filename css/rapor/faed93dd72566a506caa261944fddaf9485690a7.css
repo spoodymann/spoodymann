@@ -4,6 +4,8 @@
 .scroll{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;background:#fff;white-space:nowrap}th,td{padding:6px;border:1px solid #d5e0eb;text-align:center}th{background:#d7e7fa}.winner{text-align:left;font-weight:800}.same-col{border-left:3px solid #4f46e5}
 .notes{background:#fff;border:1px solid #b9cce1;margin-top:12px;padding:8px}@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}main{padding:6px}}
 /* rank header final */
-.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
-.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
-.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+/* beyer header original */
+.panelgrid .rank.beyer-table th{font-size:13px;line-height:normal;padding:0 3px;white-space:nowrap}

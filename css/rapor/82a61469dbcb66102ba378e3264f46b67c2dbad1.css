@@ -114,6 +114,8 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .front-table tr.top1 td{background:#f3f8ff}
 @media(max-width:760px){.race{width:100%;max-width:100%;min-width:0} .front-table{width:100%;min-width:0} .front-table th:first-child{width:120px} .front-table .horse .name{width:70px} .front-table .horse .badges{width:50px} .front-table .early{width:44px;padding-right:8px} .front-table .markers{width:170px;padding-right:20px} .front-table .markers table.mini td{width:19px} .front-table .markers table.mini td.s{width:6px}}
 /* rank header final */
-.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
-.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
-.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
+/* beyer header original */
+.panelgrid .rank.beyer-table th{font-size:13px;line-height:normal;padding:0 3px;white-space:nowrap}

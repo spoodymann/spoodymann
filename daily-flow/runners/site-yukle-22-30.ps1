@@ -684,6 +684,20 @@ foreach ($sayfa in @((Join-Path $RepoRoot 'raporlar.html'), (Join-Path $RepoRoot
     Write-Output "OK kartlar: $([System.IO.Path]::GetFileName($sayfa)) ($($yeniKartlar.Count) kart eklendi)"
 }
 
+# ---------- 6b. Arsiv sayfalari ----------
+# rapor/ klasorundeki tum dosyalardan arsiv/index.html + arsiv/YYYY-MM.html uretir
+# ve sitemap'e eksik URL'leri <lastmod> ile ekler. Sitemap blogundan ONCE calisir.
+$arsivBetik = Join-Path $RepoRoot 'scripts\arsiv-uret.ps1'
+if (Test-Path $arsivBetik) {
+    try {
+        & $arsivBetik -WhatIf:$WhatIf
+    } catch {
+        Write-Output "UYARI: arsiv uretimi basarisiz ($($_.Exception.Message))"
+    }
+} else {
+    Write-Output 'UYARI: scripts\arsiv-uret.ps1 bulunamadi - arsiv guncellenmedi.'
+}
+
 # ---------- 7. Sitemap ----------
 $sitemapYol = Join-Path $RepoRoot 'sitemap.xml'
 $sm = OkuDosya $sitemapYol

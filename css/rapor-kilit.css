@@ -5,7 +5,7 @@
 @import url("./rapor-istatistik.css");
 
 /* The injected title sits on the same sheet as the races */
-.page { max-width: 1040px; }
+.page { max-width: 1040px; transform-origin: top left; }
 .kilit-title {
   max-width: none;
   margin: 0;

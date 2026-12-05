@@ -78,6 +78,7 @@ def redesign(html):
 
     html = dedupe_race_heads(html)
     html = re.sub(r'<div class="race-head">.*?</div>\s*', '', html, flags=re.S)
+    html = html.replace('let zoom = readStoredZoom();', 'let zoom = 1;')
     html = html.replace('\u2013', ' ile ')
     html = html.replace('\u2014', ' / ')
     html = re.sub(r'\s*\u00b7\s*', ' / ', html)

@@ -436,7 +436,7 @@
     try { localStorage.setItem(key, String(zoom)); }
     catch (error) { }
   }
-  let zoom = readStoredZoom();
+  let zoom = 1;
   function applyZoom() {
     zoom = Math.min(1.8, Math.max(0.3, zoom));
     page.style.transform = 'scale(' + zoom + ')';

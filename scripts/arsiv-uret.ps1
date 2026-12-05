@@ -23,13 +23,13 @@ $AyNo = @{ ocak=1; subat=2; mart=3; nisan=4; mayis=5; haziran=6; temmuz=7; agust
 $AyAd = @{ ocak='Ocak'; subat='Şubat'; mart='Mart'; nisan='Nisan'; mayis='Mayıs'; haziran='Haziran'; temmuz='Temmuz'; agustos='Ağustos'; eylul='Eylül'; ekim='Ekim'; kasim='Kasım'; aralik='Aralık' }
 $SehirAd = @{
     adana='Adana'; ankara='Ankara'; antalya='Antalya'; bursa='Bursa'; diyarbakir='Diyarbakır';
-    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa'
+    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa'; veliefendi='Veliefendi'
 }
 $TurAdMap = @{
     ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo';
-    '-istatistik'='İstatistik'; '-sinif-dusme'='Sınıf Düşme'; '-degerlendirme'='Değerlendirme'
+    '-istatistik'='İstatistik'; '-sinif-dusme'='Sınıf Düşme'; '-degerlendirme'='Değerlendirme'; '-evaluation'='Değerlendirme'
 }
-$TurSira = @{ ''=0; '-kilit-yaris'=1; '-tempo'=2; '-istatistik'=3; '-sinif-dusme'=4; '-degerlendirme'=5 }
+$TurSira = @{ ''=0; '-kilit-yaris'=1; '-tempo'=2; '-istatistik'=3; '-sinif-dusme'=4; '-degerlendirme'=5; '-evaluation'=5 }
 
 function BaslikYap([string]$slug) {
     if ($SehirAd.ContainsKey($slug)) { return $SehirAd[$slug] }
@@ -43,6 +43,7 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     if ($f.Name -like '*ayni_yuzey*') { continue }
     $m = [regex]::Match($f.Name, '^([a-z_]+)-(\d{1,2})-([a-z]+)(-[a-z-]+)?\.html$')
     if (-not $m.Success) { continue }
+    if ($m.Groups[1].Value -like 'general*') { continue }
     $ayKey = $m.Groups[3].Value
     if (-not $AyNo.ContainsKey($ayKey)) { continue }
     $gun = [int]$m.Groups[2].Value

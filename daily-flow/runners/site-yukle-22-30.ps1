@@ -558,6 +558,18 @@ if (Test-Path $SrcDeger) {
 }
 if ($degerKart.Count -eq 0) { Write-Output "UYARI: $oncekiIso icin degerlendirme dosyasi yok - kart uretilmedi." }
 
+# ---------- 4b. Rapor SEO (title/H1/meta/canonical + ic linkler) ----------
+$seoBetik = Join-Path $RepoRoot 'scripts\rapor-seo.ps1'
+if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
+    try {
+        & $seoBetik -Files $yeniDosyalar -WhatIf:$WhatIf
+    } catch {
+        Write-Output "UYARI: rapor-seo basarisiz ($($_.Exception.Message))"
+    }
+} elseif (-not (Test-Path $seoBetik)) {
+    Write-Output 'UYARI: scripts\rapor-seo.ps1 bulunamadi - baslik/meta duzeltmesi yapilmadi.'
+}
+
 # ---------- 5. Eski gun dosyalari ----------
 # ARSIV POLITIKASI (05.12.2026): Yayindaki raporlar SILINMEZ; arsivde kalir.
 # Eski URL'ler 200 donmeye devam eder ve sitemap'ten dusurulmez.

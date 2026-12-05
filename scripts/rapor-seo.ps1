@@ -1,0 +1,207 @@
+﻿# ============================================================
+#  Rapor SEO duzeltici
+#  - title:  "{Sehir} {Gun} {Ay} {Yil} {KisaTur} | Spoodyman"
+#  - H1:     "{Sehir} {Gun} {Ay} {Yil} {UzunTur}" (tek H1)
+#  - meta description, canonical, OG/Twitter
+#  - her rapora 4 ic link (Ana Sayfa / Arsiv / Raporlar / Rehber) + alt link
+#
+#  Kullanim:
+#    powershell -File .\scripts\rapor-seo.ps1 -Tum
+#    powershell -File .\scripts\rapor-seo.ps1 -Files adana-6-aralik.html,...
+# ============================================================
+param(
+    [string[]]$Files = @(),
+    [switch]$Tum,
+    [switch]$WhatIf,
+    [string]$SiteKok = 'https://spoodymann.github.io/spoodymann'
+)
+
+$ErrorActionPreference = 'Stop'
+$RepoRoot = Split-Path -Parent $PSScriptRoot
+$RaporDir = Join-Path $RepoRoot 'rapor'
+
+$AyNo = @{ ocak=1; subat=2; mart=3; nisan=4; mayis=5; haziran=6; temmuz=7; agustos=8; eylul=9; ekim=10; kasim=11; aralik=12 }
+$AyAd = @{ ocak='Ocak'; subat='Şubat'; mart='Mart'; nisan='Nisan'; mayis='Mayıs'; haziran='Haziran'; temmuz='Temmuz'; agustos='Ağustos'; eylul='Eylül'; ekim='Ekim'; kasim='Kasım'; aralik='Aralık' }
+$SehirAd = @{
+    adana='Adana'; ankara='Ankara'; antalya='Antalya'; bursa='Bursa'; diyarbakir='Diyarbakır';
+    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa';
+    veliefendi='Veliefendi'
+}
+$KisaTur = @{
+    ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo'; '-istatistik'='İstatistik';
+    '-sinif-dusme'='Sınıf Analizi'; '-degerlendirme'='Sonuç Değerlendirmesi'; '-evaluation'='Sonuç Değerlendirmesi'
+}
+$UzunTur = @{
+    ''='Hız Figürü Raporu'; '-kilit-yaris'='Kilit Yarış Analizi'; '-tempo'='Tempo Analizi';
+    '-istatistik'='İstatistik ve Galoplar'; '-sinif-dusme'='Sınıf Düşme/Yükselme Analizi';
+    '-degerlendirme'='Sonuç Değerlendirmesi'; '-evaluation'='Sonuç Değerlendirmesi'
+}
+
+function SehirGoster([string]$s) {
+    if ($SehirAd.ContainsKey($s)) { return $SehirAd[$s] }
+    if ($s.Length -eq 0) { return $s }
+    return $s.Substring(0,1).ToUpper() + $s.Substring(1)
+}
+
+function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih) {
+    switch ($tur) {
+        '' { return "$sehir $tarih programındaki koşular için erken/kapanış hız figürleri, son 3 ortalama ve form analizi. Ücretsiz günlük rapor." }
+        '-kilit-yaris' { return "$sehir $tarih programında sıcak form ve referans grup karşılaştırmalarıyla kilit yarış tespitleri. Ücretsiz günlük rapor." }
+        '-tempo' { return "$sehir $tarih koşuları için tempo analizi: önde giden figürleri, erken hız top-3 ve frontrunner güven seviyeleri." }
+        '-istatistik' { return "$sehir $tarih programı için pist eğilimi, dikkat çekici galoplar, jokey/antrenör ve ara veren at istatistikleri." }
+        '-sinif-dusme' { return "$sehir $tarih koşularında sınıf düşen, yükselen ve nötr atların 1.lik ikramiyesi karşılaştırması." }
+        default { return "$sehir $tarih yarış sonuçlarının hız figürü metrikleriyle değerlendirmesi (Erken/Kapanış/Son 3 Ort./Son Hız)." }
+    }
+}
+
+# ---------- yil haritasi (git eklenme tarihi) ----------
+$gitTarih = @{}
+try {
+    $raw = & git -C $RepoRoot log --diff-filter=A --name-only --format="C:%ad" --date=short -- "rapor/*.html" 2>$null
+    $curDate = $null
+    foreach ($line in $raw) {
+        if ($line -like 'C:*') { $curDate = $line.Substring(2).Trim() }
+        elseif ($line.Trim() -ne '') { $gitTarih[$line.Trim()] = $curDate }
+    }
+} catch { }
+
+# ---------- dosya listesi ----------
+if ($Tum) {
+    $hedef = Get-ChildItem $RaporDir -Filter '*.html' -File
+} else {
+    $hedef = @()
+    foreach ($n in $Files) {
+        $p = Join-Path $RaporDir $n
+        if (Test-Path $p) { $hedef += (Get-Item $p) }
+    }
+}
+
+$islenen = 0; $atlanan = 0
+foreach ($f in $hedef) {
+    if ($f.Name -like '*ayni_yuzey*') { $atlanan++; continue }
+    $m = [regex]::Match($f.Name, '^([a-z_]+)-(\d{1,2})-([a-z]+)(-[a-z-]+)?\.html$')
+    if (-not $m.Success) { $atlanan++; continue }
+    $sehirSlug = $m.Groups[1].Value
+    if ($sehirSlug -like 'general*') { $atlanan++; continue }
+    $ayKey = $m.Groups[3].Value
+    if (-not $AyNo.ContainsKey($ayKey)) { $atlanan++; continue }
+    $gun = [int]$m.Groups[2].Value
+    $tur = $m.Groups[4].Value
+
+    # yil: git eklenme tarihine en yakin yil
+    $refStr = $gitTarih["rapor/$($f.Name)"]
+    if (-not $refStr) { $refStr = $f.LastWriteTime.ToString('yyyy-MM-dd') }
+    $ref = [datetime]::ParseExact($refStr, 'yyyy-MM-dd', $null)
+    $adaylar = @()
+    foreach ($y in @(($ref.Year - 1), $ref.Year, ($ref.Year + 1))) {
+        try { $adaylar += (Get-Date -Year $y -Month $AyNo[$ayKey] -Day $gun) } catch { }
+    }
+    if ($adaylar.Count -eq 0) { $atlanan++; continue }
+    $tarih = $adaylar | Sort-Object { [math]::Abs(($_ - $ref).TotalDays) } | Select-Object -First 1
+
+    $sehir = SehirGoster $sehirSlug
+    $tarihMetin = "$gun $($AyAd[$ayKey]) $($tarih.Year)"
+    $kisa = if ($KisaTur.ContainsKey($tur)) { $KisaTur[$tur] } else { $tur.TrimStart('-') }
+    $uzun = if ($UzunTur.ContainsKey($tur)) { $UzunTur[$tur] } else { $tur.TrimStart('-') }
+    $title = "$sehir $tarihMetin $kisa | Spoodyman"
+    $h1Text = "$sehir $tarihMetin $uzun"
+    $desc = AciklamaYap $tur $sehir $tarihMetin
+    $canonical = "$SiteKok/rapor/$($f.Name)"
+
+    $c = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)
+    $bom = $false
+    $bytes = [IO.File]::ReadAllBytes($f.FullName)
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $bom = $true }
+
+    # lang
+    $c = [regex]::Replace($c, '<html(?![^>]*\blang=)([^>]*)>', '<html lang="tr"$1>', 1)
+
+    # title
+    if ($c -match '(?is)<title>.*?</title>') {
+        $c = [regex]::Replace($c, '(?is)<title>.*?</title>', "<title>$title</title>", 1)
+    } else {
+        $c = $c -replace '</head>', "<title>$title</title>`r`n</head>"
+    }
+
+    # eski yonetilen etiketleri temizle
+    $c = [regex]::Replace($c, '(?is)<meta\s+name="description"[^>]*>\s*', '')
+    $c = [regex]::Replace($c, '(?is)<link\s+rel="canonical"[^>]*>\s*', '')
+    $c = [regex]::Replace($c, '(?is)<meta\s+(?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\s*', '')
+    $c = [regex]::Replace($c, '(?is)<!-- spoody-seo -->.*?<!-- /spoody-seo -->\s*', '')
+
+    $headBlok = @"
+<!-- spoody-seo -->
+<meta name="description" content="$desc">
+<link rel="canonical" href="$canonical">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Spoodyman">
+<meta property="og:title" content="$sehir $tarihMetin $kisa">
+<meta property="og:description" content="$desc">
+<meta property="og:url" content="$canonical">
+<meta name="twitter:card" content="summary">
+<!-- /spoody-seo -->
+</head>
+"@
+    $c = $c -replace '</head>', $headBlok.TrimStart()
+
+    # H1: coklu ise hepsini H2'ye indir, tek H1 ekle
+    $h1ler = [regex]::Matches($c, '(?is)<h1[^>]*>.*?</h1>')
+    $h1Ekle = $false
+    if ($h1ler.Count -gt 1) {
+        $c = [regex]::Replace($c, '<h1', '<h2')
+        $c = [regex]::Replace($c, '</h1>', '</h2>')
+        $h1Ekle = $true
+    } elseif ($h1ler.Count -eq 1) {
+        $c = [regex]::Replace($c, '(?is)<h1[^>]*>.*?</h1>', "<h1>$h1Text</h1>", 1)
+    } else {
+        $h1Ekle = $true
+    }
+
+    # ust gezinme + gerekirse H1
+    if ($c -notmatch '<!-- spoody-nav -->') {
+        $nav = @"
+<!-- spoody-nav -->
+<div style="margin:0 0 10px;padding:7px 10px;background:#eef5ff;border:1px solid #9bb7db;border-radius:4px;font:12px/1.6 Arial,sans-serif;color:#1c2c3f">
+<a href="../index.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Ana Sayfa</a>
+<span style="color:#8aa0b8"> · </span>
+<a href="../arsiv/" style="color:#1f4e9c;font-weight:700;text-decoration:none">Rapor Arşivi</a>
+<span style="color:#8aa0b8"> · </span>
+<a href="../raporlar.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Raporlar</a>
+<span style="color:#8aa0b8"> · </span>
+<a href="hiz-figur-rehberi.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Hız Figürü Nedir?</a>
+</div>
+"@
+        if ($h1Ekle) {
+            $nav += "`r`n<h1 style=""font:700 20px/1.25 Arial,sans-serif;margin:0 0 10px;padding:0;color:#161a20"">$h1Text</h1>"
+            $h1Ekle = $false
+        }
+        $c = [regex]::Replace($c, '<body[^>]*>', { param($mm) $mm.Value + "`r`n" + $nav }, 1)
+    } elseif ($h1Ekle) {
+        $h1Html = "<h1 style=""font:700 20px/1.25 Arial,sans-serif;margin:0 0 10px;padding:0;color:#161a20"">$h1Text</h1>"
+        $c = [regex]::Replace($c, '<body[^>]*>', { param($mm) $mm.Value + "`r`n" + $h1Html }, 1)
+    }
+
+    # alt link
+    if ($c -notmatch '<!-- spoody-foot -->') {
+        $foot = @"
+<!-- spoody-foot -->
+<div style="margin:14px 0 4px;padding-top:8px;border-top:1px solid #b8cdee;font:11px/1.6 Arial,sans-serif;color:#5c6f85">
+<a href="../index.html" style="color:#1f4e9c;text-decoration:none">Ana Sayfa</a> ·
+<a href="../arsiv/" style="color:#1f4e9c;text-decoration:none">Rapor Arşivi</a> ·
+<a href="../raporlar.html" style="color:#1f4e9c;text-decoration:none">Tüm raporlar</a>
+</div>
+</body>
+"@
+        $c = $c -replace '</body>', $foot.TrimStart()
+    }
+
+    if ($WhatIf) {
+        Write-Output "WHATIF: $($f.Name) -> $title"
+    } else {
+        [IO.File]::WriteAllText($f.FullName, $c, (New-Object Text.UTF8Encoding($bom)))
+    }
+    $islenen++
+}
+
+Write-Output "OK rapor-seo: $islenen dosya islendi, $atlanan atlandi"

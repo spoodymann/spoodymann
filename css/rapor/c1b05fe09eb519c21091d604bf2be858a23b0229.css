@@ -43,3 +43,5 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .panelgrid .rank:not(.last-speed-table):not(.beyer-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}
 /* beyer header original */
 .panelgrid .rank.beyer-table th{font-size:13px;line-height:normal;padding:0 3px;white-space:nowrap}
+/* rank header align */
+.panelgrid .rank th{height:26px;box-sizing:border-box;vertical-align:middle}

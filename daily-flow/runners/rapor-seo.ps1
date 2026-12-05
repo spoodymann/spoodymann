@@ -128,19 +128,70 @@ foreach ($f in $hedef) {
     $c = [regex]::Replace($c, '(?is)<link\s+rel="canonical"[^>]*>\s*', '')
     $c = [regex]::Replace($c, '(?is)<meta\s+(?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\s*', '')
     $c = [regex]::Replace($c, '(?is)<!-- spoody-seo -->.*?<!-- /spoody-seo -->\s*', '')
+    $c = [regex]::Replace($c, '(?is)<!-- spoody-ld -->.*?<!-- /spoody-ld -->\s*', '')
+
+    # Article + BreadcrumbList JSON-LD
+    $tarihIso = $tarih.ToString('yyyy-MM-dd')
+    $ldNesne = @{
+        '@context' = 'https://schema.org'
+        '@graph' = @(
+            @{
+                '@type' = 'Article'
+                '@id' = "$canonical#article"
+                'headline' = $h1Text
+                'description' = $desc
+                'image' = "$SiteKok/assets/og.png"
+                'inLanguage' = 'tr'
+                'datePublished' = "$($tarihIso)T06:00:00+03:00"
+                'dateModified' = "$($tarihIso)T06:00:00+03:00"
+                'author' = @{ '@id' = "$SiteKok/#organization" }
+                'publisher' = @{ '@id' = "$SiteKok/#organization" }
+                'mainEntityOfPage' = @{ '@type' = 'WebPage'; '@id' = $canonical }
+                'about' = @{
+                    '@type' = 'Place'
+                    'name' = "$sehir Hipodromu"
+                    'address' = @{ '@type' = 'PostalAddress'; 'addressCountry' = 'TR'; 'addressLocality' = $sehir }
+                }
+                'isPartOf' = @{ '@id' = "$SiteKok/#website" }
+            },
+            @{
+                '@type' = 'BreadcrumbList'
+                'itemListElement' = @(
+                    @{ '@type' = 'ListItem'; 'position' = 1; 'name' = 'Ana Sayfa'; 'item' = "$SiteKok/" },
+                    @{ '@type' = 'ListItem'; 'position' = 2; 'name' = 'Raporlar'; 'item' = "$SiteKok/raporlar.html" },
+                    @{ '@type' = 'ListItem'; 'position' = 3; 'name' = 'Arşiv'; 'item' = "$SiteKok/arsiv/" },
+                    @{ '@type' = 'ListItem'; 'position' = 4; 'name' = $h1Text; 'item' = $canonical }
+                )
+            }
+        )
+    }
+    $ldJson = ($ldNesne | ConvertTo-Json -Depth 10)
 
     $headBlok = @"
 <!-- spoody-seo -->
 <meta name="description" content="$desc">
 <link rel="canonical" href="$canonical">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../css/yorum.css">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Spoodyman">
 <meta property="og:title" content="$sehir $tarihMetin $kisa">
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canonical">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="$SiteKok/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$h1Text">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="$SiteKok/assets/og.png">
 <!-- /spoody-seo -->
+<!-- spoody-ld -->
+<script type="application/ld+json">
+$ldJson
+</script>
+<!-- /spoody-ld -->
 </head>
 "@
     $c = $c -replace '</head>', $headBlok.TrimStart()
@@ -180,6 +231,27 @@ foreach ($f in $hedef) {
     } elseif ($h1Ekle) {
         $h1Html = "<h1 style=""font:700 20px/1.25 Arial,sans-serif;margin:0 0 10px;padding:0;color:#161a20"">$h1Text</h1>"
         $c = [regex]::Replace($c, '<body[^>]*>', { param($mm) $mm.Value + "`r`n" + $h1Html }, 1)
+    }
+
+    # yorum bolumu (alt linkin ustunde)
+    if ($c -notmatch '<!-- spoody-yorum -->') {
+        $yorum = @"
+<!-- spoody-yorum -->
+<section class="spoody-yorum" id="yorumlar" aria-labelledby="yorumlar-baslik">
+  <h2 id="yorumlar-baslik">Yorumlar</h2>
+  <p class="spoody-yorum__not">Görüşünü yaz; sorularına buradan cevap veriyorum. Yorumlar Telegram hesabıyla gönderilir.</p>
+  <div id="spoody-yorum-alan" class="spoody-yorum__alan" data-sayfa="$canonical" data-baslik="$h1Text"></div>
+  <noscript><p class="spoody-yorum__not">Yorumlar için JavaScript gerekiyor. Görüşünü <a href="mailto:spoodymann@gmail.com">e-posta ile</a> gönderebilirsin.</p></noscript>
+</section>
+<script src="../js/yorum-config.js" defer></script>
+<script src="../js/yorum.js" defer></script>
+<!-- /spoody-yorum -->
+"@
+        if ($c -match '<!-- spoody-foot -->') {
+            $c = $c -replace '<!-- spoody-foot -->', ($yorum + "`r`n<!-- spoody-foot -->")
+        } else {
+            $c = $c -replace '</body>', ($yorum + "`r`n</body>")
+        }
     }
 
     # alt link

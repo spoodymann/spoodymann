@@ -109,7 +109,13 @@ function SayfaUret {
 <meta property="og:title" content="@@TITLE@@">
 <meta property="og:description" content="@@DESC@@">
 <meta property="og:url" content="@@CANON@@">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="@@OGIMAGE@@">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="@@OGIMAGE@@">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -183,6 +189,7 @@ function SayfaUret {
     $cikti = $cikti.Replace('@@LEAD@@', $Lead)
     $cikti = $cikti.Replace('@@BODY@@', $Govde)
     $cikti = $cikti.Replace('@@LD@@', $LdJson)
+    $cikti = $cikti.Replace('@@OGIMAGE@@', "$SiteKok/assets/og.png")
     return $cikti
 }
 
@@ -215,6 +222,8 @@ function LdYap([string]$tip, [string]$ad, [string]$url, [string]$ayAdi) {
         'name'=$ad
         'url'=$url
         'inLanguage'='tr'
+        'image'="$SiteKok/assets/og.png"
+        'publisher'=@{ '@id'="$SiteKok/#organization" }
         'isPartOf'=@{ '@type'='WebSite'; 'name'='Spoodyman'; 'url'="$SiteKok/" }
         'breadcrumb'=@{ '@type'='BreadcrumbList'; 'itemListElement'=$items }
     }

@@ -1,0 +1,53 @@
+/* Yorum bolumu — rapor sayfalari (bagimsiz şablon) */
+.spoody-yorum {
+  max-width: 1024px;
+  margin: 28px auto 0;
+  padding: 16px 18px 18px;
+  background: #ffffff;
+  border: 1px solid #9bb7db;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #161a20;
+}
+
+.spoody-yorum h2 {
+  margin: 0 0 6px;
+  font: 700 18px/1.2 Arial, Helvetica, sans-serif;
+  color: #161a20;
+}
+
+.spoody-yorum__not {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5c6f85;
+}
+
+.spoody-yorum__alan {
+  min-height: 40px;
+}
+
+.spoody-yorum__alan iframe {
+  width: 100% !important;
+  border: 0;
+}
+
+.spoody-yorum__bos {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5c6f85;
+}
+
+.spoody-yorum a {
+  color: #1f4e9c;
+}
+
+@media (max-width: 640px) {
+  .spoody-yorum {
+    margin: 20px 10px 0;
+    padding: 14px;
+  }
+}

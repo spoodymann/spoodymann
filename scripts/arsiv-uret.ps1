@@ -319,6 +319,23 @@ foreach ($ay in ($aylar | Sort-Object Name -Descending)) {
 }
 [void]$sbIndex.AppendLine('      </div>')
 
+# hipodromlar
+$sehirGruplari = $kayitlar | Group-Object Sehir | Sort-Object Name
+[void]$sbIndex.AppendLine('      <div class="section-head" style="margin-top:32px">')
+[void]$sbIndex.AppendLine('        <h2>Hipodromlar</h2>')
+[void]$sbIndex.AppendLine("        <p class=""section-note"">$($sehirGruplari.Count) hipodrom</p>")
+[void]$sbIndex.AppendLine('      </div>')
+[void]$sbIndex.AppendLine('      <div class="guide-list">')
+foreach ($sg in $sehirGruplari) {
+    $sad = if ($SehirAd.ContainsKey($sg.Name)) { $SehirAd[$sg.Name] } else { $sg.Name.Substring(0,1).ToUpper() + $sg.Name.Substring(1) }
+    $sson = ($sg.Group.Tarih | Measure-Object -Maximum).Maximum
+    [void]$sbIndex.AppendLine('        <article class="guide-row">')
+    [void]$sbIndex.AppendLine("          <h3><a href=""../hipodrom/$($sg.Name)/"">$sad</a></h3>")
+    [void]$sbIndex.AppendLine("          <p>$($sg.Count) rapor · son rapor $($sson.ToString('dd.MM.yyyy'))</p>")
+    [void]$sbIndex.AppendLine('        </article>')
+}
+[void]$sbIndex.AppendLine('      </div>')
+
 $indexKanonik = "$SiteKok/arsiv/"
 $indexBaslik = 'Rapor Arşivi | Spoodyman'
 $indexAciklama = "Spoodyman rapor arşivi: $toplam rapor, $($tumIlk.ToString('d MMMM yyyy')) – $($tumSon.ToString('d MMMM yyyy')) arası hız figürü, tempo, kilit yarış ve istatistik analizleri."

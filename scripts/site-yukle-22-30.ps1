@@ -722,6 +722,18 @@ if (Test-Path $arsivBetik) {
     Write-Output 'UYARI: scripts\arsiv-uret.ps1 bulunamadi - arsiv guncellenmedi.'
 }
 
+# ---------- 6c. Hipodrom hub sayfalari ----------
+$hipBetik = Join-Path $RepoRoot 'scripts\hipodrom-uret.ps1'
+if (Test-Path $hipBetik) {
+    try {
+        & $hipBetik -WhatIf:$WhatIf
+    } catch {
+        Write-Output "UYARI: hipodrom-uret basarisiz ($($_.Exception.Message))"
+    }
+} else {
+    Write-Output 'UYARI: scripts\hipodrom-uret.ps1 bulunamadi - hipodrom sayfalari guncellenmedi.'
+}
+
 # ---------- 7. Sitemap ----------
 $sitemapYol = Join-Path $RepoRoot 'sitemap.xml'
 $sm = OkuDosya $sitemapYol

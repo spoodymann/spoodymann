@@ -145,7 +145,7 @@ foreach ($f in $hedef) {
                 'inLanguage' = 'tr'
                 'datePublished' = "$($tarihIso)T06:00:00+03:00"
                 'dateModified' = "$($tarihIso)T06:00:00+03:00"
-                'author' = @{ '@id' = "$SiteKok/#organization" }
+                'author' = @{ '@id' = "$SiteKok/hakkinda.html#yazar" }
                 'publisher' = @{ '@id' = "$SiteKok/#organization" }
                 'mainEntityOfPage' = @{ '@type' = 'WebPage'; '@id' = $canonical }
                 'about' = @{
@@ -222,6 +222,8 @@ $ldJson
 <span style="color:#8aa0b8"> · </span>
 <a href="../raporlar.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Raporlar</a>
 <span style="color:#8aa0b8"> · </span>
+<a href="../hipodrom/$sehirSlug/" style="color:#1f4e9c;font-weight:700;text-decoration:none">$sehir</a>
+<span style="color:#8aa0b8"> · </span>
 <a href="hiz-figur-rehberi.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Hız Figürü Nedir?</a>
 </div>
 "@
@@ -233,6 +235,13 @@ $ldJson
     } elseif ($h1Ekle) {
         $h1Html = "<h1 style=""font:700 20px/1.25 Arial,sans-serif;margin:0 0 10px;padding:0;color:#161a20"">$h1Text</h1>"
         $c = [regex]::Replace($c, '<body[^>]*>', { param($mm) $mm.Value + "`r`n" + $h1Html }, 1)
+    }
+
+    # mevcut nav'a sehir hub linki ekle (onceki surumlerde yoktu)
+    $hipHref = "../hipodrom/$sehirSlug/"
+    if ($c -notmatch [regex]::Escape("href=""$hipHref""")) {
+        $hipLink = "<a href=""$hipHref"" style=""color:#1f4e9c;font-weight:700;text-decoration:none"">$sehir</a>`r`n<span style=""color:#8aa0b8""> · </span>`r`n"
+        $c = [regex]::Replace($c, '(?m)^<a href="hiz-figur-rehberi\.html"', ($hipLink + '<a href="hiz-figur-rehberi.html"'), 1)
     }
 
     # paylasim cubugu (yorumlarin ustunde)

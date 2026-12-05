@@ -54,6 +54,42 @@ function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih) {
     }
 }
 
+function RenkDuzenle([string]$html) {
+    $map = @{
+        '#b07d10' = '#7a5a00'
+        '#7a8797' = '#4f5b68'
+        '#168a25' = '#0f6e1e'
+        '#008f00' = '#007000'
+        '#5c6f85' = '#45566a'
+    }
+    foreach ($k in $map.Keys) {
+        $html = [regex]::Replace($html, [regex]::Escape($k), $map[$k], [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    }
+    return $html
+}
+
+function RankBaslik([string]$html) {
+    if ($html -notmatch '<table class="rank') { return $html }
+    return [regex]::Replace($html, '(?is)<table class="rank[^"]*"[^>]*>.*?</table>', {
+        param($tm)
+        $t = $tm.Value
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="2"[^>]*>(.*?)</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">$1</th></tr></thead>', 1)
+        if ($t -match 'Son Hız') {
+            $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="3"[^>]*>.*?</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">Son Hız</th><th scope="col">J/A Form</th></tr></thead>', 1)
+        }
+        return $t
+    })
+}
+
+function MainEkle([string]$html) {
+    if ($html -match 'role="main"') { return $html }
+    if ($html -match '<main[\s>]') { return $html }
+    if ($html -match '<div class="page"') {
+        return [regex]::Replace($html, '<div class="page"', '<div class="page" role="main"', 1)
+    }
+    return $html
+}
+
 function Erisilebilirlik([string]$html) {
     if ($html -notmatch '<table') { return $html }
     $headingMatches = [regex]::Matches($html, '(?is)<h[23][^>]*>(.*?)</h[23]>')
@@ -340,7 +376,10 @@ $ldJson
         $c = $c -replace '</body>', $foot.TrimStart()
     }
 
-    # tablo erisilebilirligi: caption + scope
+    # erisilebilirlik: renk kontrasti, rank basligi, main landmark, caption/scope
+    $c = RenkDuzenle $c
+    $c = RankBaslik $c
+    $c = MainEkle $c
     $c = Erisilebilirlik $c
 
     if ($WhatIf) {

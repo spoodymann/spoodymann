@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .last-speed-table th{font-size:11px;padding:0 1px;white-space:nowrap}
 .last-speed-table .last-speed-no{width:29px;text-align:right;padding:0 1px}
 .last-speed-table .last-speed-score{width:33px;text-align:left;padding:0 1px 0 3px;font-size:14px}
-.trend{display:inline-block;width:12px;color:#168a25;font-size:13px;font-weight:900;text-align:center}
+.trend{display:inline-block;width:12px;color:#0f6e1e;font-size:13px;font-weight:900;text-align:center}
 .striking-trend{display:inline-block;width:10px;color:#d13b00;font-size:14px;font-weight:900;text-align:center}
 .last3-values,.last5-values{display:inline-flex;align-items:center;gap:6px;min-width:116px;text-align:left;white-space:nowrap}
 .beyer-chip-wrap{display:inline-flex;align-items:center;gap:1px;width:34px;flex:0 0 34px}
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .surface-chip::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:16px;border-radius:2px;background:var(--surface-bg, transparent)}
 .surface-chip::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:3px;border-radius:2px;background:var(--track-color, transparent)}
 .surface-dirt{--surface-bg:#5B351A;--surface-fg:#fff}
-.surface-turf{--surface-bg:#008F00;--surface-fg:#fff}
+.surface-turf{--surface-bg:#007000;--surface-fg:#fff}
 .surface-synthetic{--surface-bg:#D2A01B;--surface-fg:#111}
 .surface-empty{--surface-bg:transparent;--surface-fg:#28313d}
 .surface-chip.beyer-bursa{font-weight:400;font-style:italic}

@@ -54,6 +54,77 @@ function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih) {
     }
 }
 
+function RenkDuzenle([string]$html) {
+    $map = @{
+        '#b07d10' = '#7a5a00'
+        '#7a8797' = '#4f5b68'
+        '#168a25' = '#0f6e1e'
+        '#008f00' = '#007000'
+        '#5c6f85' = '#45566a'
+    }
+    foreach ($k in $map.Keys) {
+        $html = [regex]::Replace($html, [regex]::Escape($k), $map[$k], [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    }
+    return $html
+}
+
+function RankBaslik([string]$html) {
+    if ($html -notmatch '<table class="rank') { return $html }
+    return [regex]::Replace($html, '(?is)<table class="rank[^"]*"[^>]*>.*?</table>', {
+        param($tm)
+        $t = $tm.Value
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="2"[^>]*>(.*?)</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">$1</th></tr></thead>', 1)
+        if ($t -match 'Son Hız') {
+            $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="3"[^>]*>.*?</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">Son Hız</th><th scope="col">J/A Form</th></tr></thead>', 1)
+        }
+        return $t
+    })
+}
+
+function MainEkle([string]$html) {
+    if ($html -match 'role="main"') { return $html }
+    if ($html -match '<main[\s>]') { return $html }
+    if ($html -match '<div class="page"') {
+        return [regex]::Replace($html, '<div class="page"', '<div class="page" role="main"', 1)
+    }
+    return $html
+}
+
+function Erisilebilirlik([string]$html) {
+    if ($html -notmatch '<table') { return $html }
+    $headingMatches = [regex]::Matches($html, '(?is)<h[23][^>]*>(.*?)</h[23]>')
+    $hi = 0
+    $headingText = 'Koşu verileri'
+    $sb = New-Object System.Text.StringBuilder
+    $cursor = 0
+    foreach ($m in [regex]::Matches($html, '(?is)<table[^>]*>')) {
+        [void]$sb.Append($html.Substring($cursor, $m.Index - $cursor))
+        [void]$sb.Append($m.Value)
+
+        while ($hi -lt $headingMatches.Count -and $headingMatches[$hi].Index -lt $m.Index) {
+            $raw = [regex]::Replace($headingMatches[$hi].Groups[1].Value, '<[^>]+>', ' ')
+            $raw = [System.Net.WebUtility]::HtmlDecode($raw)
+            $raw = ($raw -replace '\s+', ' ').Trim()
+            if ($raw -ne '') { $headingText = $raw }
+            $hi++
+        }
+
+        $after = $m.Index + $m.Length
+        $kalan = $html.Substring($after, [Math]::Min(40, $html.Length - $after))
+        if ($kalan -notmatch '^\s*<caption') {
+            $cap = $headingText
+            if ($cap.Length -gt 110) { $cap = $cap.Substring(0, 110).Trim() + '…' }
+            $cap = [System.Net.WebUtility]::HtmlEncode($cap)
+            [void]$sb.Append("<caption style=""position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"">$cap</caption>")
+        }
+        $cursor = $after
+    }
+    [void]$sb.Append($html.Substring($cursor))
+    $sonuc = $sb.ToString()
+    $sonuc = [regex]::Replace($sonuc, '(?i)<th(?=[\s>])(?![^>]*\bscope=)', '<th scope="col"')
+    return $sonuc
+}
+
 # ---------- yil haritasi (git eklenme tarihi) ----------
 $gitTarih = @{}
 try {
@@ -304,6 +375,12 @@ $ldJson
 "@
         $c = $c -replace '</body>', $foot.TrimStart()
     }
+
+    # erisilebilirlik: renk kontrasti, rank basligi, main landmark, caption/scope
+    $c = RenkDuzenle $c
+    $c = RankBaslik $c
+    $c = MainEkle $c
+    $c = Erisilebilirlik $c
 
     if ($WhatIf) {
         Write-Output "WHATIF: $($f.Name) -> $title"

@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .last-speed-table th{font-size:11px;padding:0 1px;white-space:nowrap}
 .last-speed-table .last-speed-no{width:29px;text-align:right;padding:0 1px}
 .last-speed-table .last-speed-score{width:33px;text-align:left;padding:0 1px 0 3px;font-size:14px}
-.trend{display:inline-block;width:12px;color:#168a25;font-size:13px;font-weight:900;text-align:center}
+.trend{display:inline-block;width:12px;color:#0f6e1e;font-size:13px;font-weight:900;text-align:center}
 .striking-trend{display:inline-block;width:10px;color:#d13b00;font-size:14px;font-weight:900;text-align:center}
 .last3-values,.last5-values{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:116px;text-align:center;white-space:nowrap;margin:0 auto}
 body.son3-abbrs .beyer-table .last3-col{width:196px}
@@ -64,14 +64,14 @@ body.son3-abbrs .rank td{height:38px;vertical-align:middle}
 .beyer-table .score.avg .avg-count{position:absolute;left:calc(50% + 12px);top:50%;transform:translateY(-50%);margin-left:0;white-space:nowrap}
 .beyer-table .last3.track-abbrs .beyer-chip-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;width:100%;flex:0 0 auto}
 .beyer-table .last3.track-abbrs .surface-chip{width:22px;min-width:22px;height:20px;line-height:15px;padding:0 1px 3px;margin:0}
-.beyer-table .last3.track-abbrs .son3-track-abbr{display:block;width:100%;height:9px;min-height:9px;line-height:9px;font-size:8px;font-weight:800;color:#7a8797;margin:2px 0 0;text-align:center;white-space:nowrap;overflow:hidden}
+.beyer-table .last3.track-abbrs .son3-track-abbr{display:block;width:100%;height:9px;min-height:9px;line-height:9px;font-size:8px;font-weight:800;color:#4f5b68;margin:2px 0 0;text-align:center;white-space:nowrap;overflow:hidden}
 .beyer-table .last3.track-abbrs .cell-warn{position:absolute;top:0;right:2px;width:7px;line-height:14px}
 .beyer-chip-wrap{display:inline-flex;align-items:center;gap:1px;width:34px;flex:0 0 34px}
 .cell-warn{display:inline-block;width:7px;color:#b60000;font-size:11px;font-weight:900;text-align:left;line-height:16px}
 .surface-chip{display:inline-block;position:relative;z-index:0;min-width:22px;height:22px;line-height:15px;text-align:center;border-radius:2px;margin:0;padding:0 1px 5px;font-weight:900;color:var(--surface-fg,#111);box-sizing:border-box;vertical-align:middle;background:transparent}
 .surface-chip::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:16px;border-radius:2px;background:var(--surface-bg, transparent)}
 .surface-dirt{--surface-bg:#5B351A;--surface-fg:#fff}
-.surface-turf{--surface-bg:#008F00;--surface-fg:#fff}
+.surface-turf{--surface-bg:#007000;--surface-fg:#fff}
 .surface-synthetic{--surface-bg:#D2A01B;--surface-fg:#111}
 .surface-empty{--surface-bg:transparent;--surface-fg:#28313d}
 .panelgrid .rank{border-right:1px solid #9fbde2} .panelgrid .rank:last-child{border-right:0}
@@ -141,7 +141,7 @@ body.son3-abbrs .rank td{height:38px;vertical-align:middle}
 .front-table td.stilcell{text-align:center;white-space:nowrap;overflow:hidden}
 .stil-kacak{background:#b60000;color:#fff}
 .stil-presci{background:#1e7d3a;color:#fff}
-.stil-orta{background:#b07d10;color:#fff}
+.stil-orta{background:#7a5a00;color:#fff}
 .stil-sprinter{background:#1f4e9c;color:#fff}
 .front-table td.markers table.mini,.front-table td.markers table.mini tr,.front-table td.markers table.mini td{border:0;border-top:0;border-bottom:0;background:transparent;background-image:none;text-decoration:none}
 .front-table td.markers table.mini td.v{text-decoration:none;border:0}

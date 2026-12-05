@@ -2,7 +2,7 @@
  * paper: oklch(84% 0.012 245) · accent: oklch(78% 0.160 78) · display: Hanken Grotesk · body: Newsreader · hero: kept · nav: kept · footer: kept · signature: ruled almanac tables with a sticky head
  * axes: light/grotesk-sans/warm · posture: kept · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, a data report shares structure with any table; gave it a Spoodyman masthead, almanac rules and a sticky head so it belongs to this site */
-/* Hallmark · waive 59 · a dense statistics document separates its sections with rules, not 120px gaps */
+/* Hallmark · waive 59 · sections meet below the 120px step · a dense statistics document separates sections with rules */
 /* Hallmark · dismissed 23 · the accent is a 64 by 6px rule and a 12px section mark, under one percent of the viewport */
 @import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
@@ -196,7 +196,13 @@ tbody td {
 tbody tr:nth-child(even) { background: var(--color-wash); }
 tbody tr:hover { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-sheet)); }
 tbody tr:last-child td { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.table-wrap th:first-child, .table-wrap td:first-child { position: sticky; left: 0; background: var(--color-sheet); }
+.table-wrap tbody tr:nth-child(even) td:first-child { background: var(--color-wash); }
+.table-wrap tbody tr:hover td:first-child { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-sheet)); }
+.table-wrap th:first-child { z-index: 2; }
+.table-wrap td:first-child { z-index: 1; border-right: var(--rule-hair) solid var(--color-rule); }
 td strong, th strong { color: var(--color-ink); }
+.nw { white-space: nowrap; }
 .sep { color: var(--color-muted); font-weight: 400; margin-inline: var(--space-3xs); }
 
 /* Race heads inside the galop section */
@@ -280,7 +286,7 @@ main h2:not(#yorumlar-baslik) {
 }
 .zoom-bar button {
   width: 44px;
-  height: 40px;
+  height: 44px;
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
   background: transparent;
@@ -321,6 +327,9 @@ main h2:not(#yorumlar-baslik) {
 }
 .spoody-paylas__etiket { color: var(--color-muted); font-weight: 600; }
 .spoody-paylas a, .spoody-paylas button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2xs) var(--space-xs);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);

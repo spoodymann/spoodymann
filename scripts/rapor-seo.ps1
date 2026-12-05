@@ -404,3 +404,13 @@ $ldJson
 }
 
 Write-Output "OK rapor-seo: $islenen dosya islendi, $atlanan atlandi"
+
+# 5. Istatistik raporlarina almanac gorunumu (CSS + temiz markup). Idempotent.
+$istGorunum = Join-Path $PSScriptRoot 'istatistik-gorunum.py'
+if ((Test-Path $istGorunum) -and -not $WhatIf) {
+    try {
+        & python $istGorunum (Join-Path (Split-Path $PSScriptRoot -Parent) 'rapor') | Out-Null
+    } catch {
+        Write-Output "UYARI: istatistik-gorunum basarisiz ($($_.Exception.Message))"
+    }
+}

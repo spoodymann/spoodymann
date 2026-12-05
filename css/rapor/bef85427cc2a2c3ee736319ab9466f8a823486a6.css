@@ -1,0 +1,55 @@
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #1f2328;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    h1 { font-size: 26px; font-weight: 700; color: #111111; margin: 0 0 10px; }
+    h2 { font-size: 22px; font-weight: 700; color: #111111; margin: 34px 0 12px; }
+    h3 { font-size: 16px; font-weight: 700; color: #111111; margin: 22px 0 8px; }
+    p { margin: 6px 0; }
+    .section {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #111111;
+      margin: 26px 0 8px;
+      text-transform: uppercase;
+    }
+    .note-title { font-size: 13px; font-weight: 700; color: #444444; margin: 30px 0 6px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 24px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th {
+      text-align: left;
+      font-weight: 700;
+      color: #000000;
+      border-bottom: 2px solid #c9c9c9;
+      padding: 9px 12px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    td {
+      border-bottom: 1px solid #ececec;
+      padding: 10px 12px;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    strong { font-weight: 700; color: #000000; }
+    .sep { color: #9aa0a6; font-weight: 400; margin: 0 2px; }
+    .horse-block { margin: 12px 0 22px; }
+    .horse { font-weight: 700; color: #111111; font-size: 15px; margin-bottom: 4px; }
+    .horse-block p { margin: 2px 0; font-size: 14px; }
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      h2 { font-size: 19px; }
+      td, th { padding: 8px 8px; font-size: 13px; }
+    }
+  

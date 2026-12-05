@@ -54,6 +54,41 @@ function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih) {
     }
 }
 
+function Erisilebilirlik([string]$html) {
+    if ($html -notmatch '<table') { return $html }
+    $headingMatches = [regex]::Matches($html, '(?is)<h[23][^>]*>(.*?)</h[23]>')
+    $hi = 0
+    $headingText = 'Koşu verileri'
+    $sb = New-Object System.Text.StringBuilder
+    $cursor = 0
+    foreach ($m in [regex]::Matches($html, '(?is)<table[^>]*>')) {
+        [void]$sb.Append($html.Substring($cursor, $m.Index - $cursor))
+        [void]$sb.Append($m.Value)
+
+        while ($hi -lt $headingMatches.Count -and $headingMatches[$hi].Index -lt $m.Index) {
+            $raw = [regex]::Replace($headingMatches[$hi].Groups[1].Value, '<[^>]+>', ' ')
+            $raw = [System.Net.WebUtility]::HtmlDecode($raw)
+            $raw = ($raw -replace '\s+', ' ').Trim()
+            if ($raw -ne '') { $headingText = $raw }
+            $hi++
+        }
+
+        $after = $m.Index + $m.Length
+        $kalan = $html.Substring($after, [Math]::Min(40, $html.Length - $after))
+        if ($kalan -notmatch '^\s*<caption') {
+            $cap = $headingText
+            if ($cap.Length -gt 110) { $cap = $cap.Substring(0, 110).Trim() + '…' }
+            $cap = [System.Net.WebUtility]::HtmlEncode($cap)
+            [void]$sb.Append("<caption style=""position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"">$cap</caption>")
+        }
+        $cursor = $after
+    }
+    [void]$sb.Append($html.Substring($cursor))
+    $sonuc = $sb.ToString()
+    $sonuc = [regex]::Replace($sonuc, '(?i)<th(?=[\s>])(?![^>]*\bscope=)', '<th scope="col"')
+    return $sonuc
+}
+
 # ---------- yil haritasi (git eklenme tarihi) ----------
 $gitTarih = @{}
 try {
@@ -304,6 +339,9 @@ $ldJson
 "@
         $c = $c -replace '</body>', $foot.TrimStart()
     }
+
+    # tablo erisilebilirligi: caption + scope
+    $c = Erisilebilirlik $c
 
     if ($WhatIf) {
         Write-Output "WHATIF: $($f.Name) -> $title"

@@ -570,6 +570,16 @@ if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
     Write-Output 'UYARI: scripts\rapor-seo.ps1 bulunamadi - baslik/meta duzeltmesi yapilmadi.'
 }
 
+# ---------- 4b2. Rapor CSS disari tasima ----------
+$cssBetik = Join-Path $RepoRoot 'scripts\rapor-css-disari.ps1'
+if (Test-Path $cssBetik -and $yeniDosyalar.Count -gt 0) {
+    try {
+        & $cssBetik -Files $yeniDosyalar -WhatIf:$WhatIf
+    } catch {
+        Write-Output "UYARI: css-disari basarisiz ($($_.Exception.Message))"
+    }
+}
+
 # ---------- 4c. Rapor OG gorselleri ----------
 $ogBetik = Join-Path $RepoRoot 'scripts\og-uret.ps1'
 if (Test-Path $ogBetik -and $yeniDosyalar.Count -gt 0) {

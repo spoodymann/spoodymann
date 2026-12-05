@@ -73,10 +73,23 @@ function RankBaslik([string]$html) {
     return [regex]::Replace($html, '(?is)<table class="rank[^"]*"[^>]*>.*?</table>', {
         param($tm)
         $t = $tm.Value
-        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="2"[^>]*>(.*?)</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">$1</th></tr></thead>', 1)
-        if ($t -match 'Son Hız') {
-            $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="3"[^>]*>.*?</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At</th><th scope="col">Son Hız</th><th scope="col">J/A Form</th></tr></thead>', 1)
-        }
+
+        # eski split (At + tam metin) -> colspan
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*>\s*At\s*</th>\s*<th[^>]*>(.*?)</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="colgroup" colspan="2">$1</th></tr></thead>', 1)
+        # 3 sutun eski split -> colspan
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*>\s*At\s*</th>\s*<th[^>]*>\s*Son Hız\s*</th>\s*<th[^>]*>\s*J/A Form\s*</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="colgroup" colspan="3">Son Hız — J/A Form</th></tr></thead>', 1)
+
+        # 2 sutun colspan -> iki satirli baslik
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="2"[^>]*>(.*?)</th>\s*</tr>\s*</thead>', {
+            param($hm)
+            $parts = ($hm.Groups[1].Value.Trim() -split '\s+')
+            $iki = $parts -join '<br>'
+            return "<thead><tr><th scope=""col"">At<br>No</th><th scope=""col"">$iki</th></tr></thead>"
+        }, 1)
+
+        # 3 sutun colspan -> iki satirli baslik
+        $t = [regex]::Replace($t, '(?is)<thead>\s*<tr>\s*<th[^>]*colspan="3"[^>]*>.*?</th>\s*</tr>\s*</thead>', '<thead><tr><th scope="col">At<br>No</th><th scope="col">Son<br>Hız</th><th scope="col">J/A<br>Form</th></tr></thead>', 1)
+
         return $t
     })
 }

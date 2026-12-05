@@ -96,4 +96,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .strong{display:inline-block;background:#1e7d3a;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
 .weak{display:inline-block;background:#c0392b;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
 .front-table tr.top1 td{background:#f3f8ff}
-
+/* rank header final */
+.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}

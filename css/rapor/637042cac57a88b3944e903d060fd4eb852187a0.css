@@ -3,3 +3,7 @@
 .cards{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:8px}.card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #b9cce1;padding:9px}
 .scroll{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;background:#fff;white-space:nowrap}th,td{padding:6px;border:1px solid #d5e0eb;text-align:center}th{background:#d7e7fa}.winner{text-align:left;font-weight:800}
 @media(max-width:700px){.cards{grid-template-columns:1fr 1fr}main{padding:6px}}
+/* rank header final */
+.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}

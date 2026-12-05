@@ -81,3 +81,7 @@ strong { font-weight: 700; }
 
 .race-block { margin-bottom: 28px; }
 .race-head { font-size: 20px; font-weight: 800; color: #fff; background: #274060; padding: 8px 12px; border-radius: 4px; margin-bottom: 8px; }
+/* rank header final */
+.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}

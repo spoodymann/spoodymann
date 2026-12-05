@@ -77,4 +77,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}
 .dual-label{display:inline-block;margin:0 0 4px;padding:3px 12px;border-radius:4px;background:#2c4a75;color:#fff;font-size:12px;font-weight:900}
 .dual-hint{font-size:12px;color:#26384f;margin:0 0 10px}
 @media(max-width:760px){body{padding:6px} .race{width:calc(100vw - 18px);padding:5px} .style th,.style td{font-size:10px;padding:3px} .num{min-width:17px;height:16px;font-size:12px}}
-
+/* rank header final */
+.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}

@@ -182,4 +182,7 @@ body.son3-abbrs .rank td{height:38px;vertical-align:middle}
 .kacakcell{text-align:center;padding-left:2px!important;padding-right:2px!important}
 .kacak-badge{display:inline-block;background:#1f4e9c;color:#fff;font-size:10px;font-weight:900;border-radius:3px;padding:0 5px;line-height:15px;vertical-align:middle}
 .front-table td.early{text-align:center;font-variant-numeric:tabular-nums}
-
+/* rank header final */
+.panelgrid .rank:not(.last-speed-table) th{font-size:11px;line-height:1.1;padding:0 1px;white-space:normal}
+.panelgrid .rank:not(.last-speed-table) th:first-child{width:24px;padding-left:1px;padding-right:1px;box-sizing:border-box}
+.panelgrid .rank:not(.last-speed-table) th:last-child{width:auto;padding-left:1px;padding-right:1px;box-sizing:border-box}

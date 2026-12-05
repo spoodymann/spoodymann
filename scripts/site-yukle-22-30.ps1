@@ -560,7 +560,7 @@ if ($degerKart.Count -eq 0) { Write-Output "UYARI: $oncekiIso icin degerlendirme
 
 # ---------- 4b. Rapor SEO (title/H1/meta/canonical + ic linkler) ----------
 $seoBetik = Join-Path $RepoRoot 'scripts\rapor-seo.ps1'
-if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $seoBetik) -and $yeniDosyalar.Count -gt 0) {
     try {
         & $seoBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {
@@ -572,7 +572,7 @@ if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
 
 # ---------- 4b2. Rapor CSS disari tasima ----------
 $cssBetik = Join-Path $RepoRoot 'scripts\rapor-css-disari.ps1'
-if (Test-Path $cssBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $cssBetik) -and $yeniDosyalar.Count -gt 0) {
     try {
         & $cssBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {
@@ -582,7 +582,7 @@ if (Test-Path $cssBetik -and $yeniDosyalar.Count -gt 0) {
 
 # ---------- 4c. Rapor OG gorselleri ----------
 $ogBetik = Join-Path $RepoRoot 'scripts\og-uret.ps1'
-if (Test-Path $ogBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $ogBetik) -and $yeniDosyalar.Count -gt 0) { 
     try {
         & $ogBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {

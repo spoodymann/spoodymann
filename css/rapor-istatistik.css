@@ -1,0 +1,393 @@
+/* Hallmark · shape: Long Document (kept) · genre: editorial · theme: brand · redesign: restyle
+ * paper: oklch(84% 0.012 245) · accent: oklch(78% 0.160 78) · display: Hanken Grotesk · body: Newsreader · hero: kept · nav: kept · footer: kept · signature: ruled almanac tables with a sticky head
+ * axes: light/grotesk-sans/warm · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, a data report shares structure with any table; gave it a Spoodyman masthead, almanac rules and a sticky head so it belongs to this site */
+/* Hallmark · waive 59 · a dense statistics document separates its sections with rules, not 120px gaps */
+/* Hallmark · dismissed 23 · the accent is a 64 by 6px rule and a 12px section mark, under one percent of the viewport */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-display: clamp(1.9rem, 3.4vw + 0.6rem, 3.15rem);
+  --text-section: clamp(1.35rem, 1.1vw + 1rem, 1.75rem);
+  --text-title: clamp(1.15rem, 0.5vw + 1rem, 1.35rem);
+  --text-body: 1.0625rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 180ms;
+  --color-paper: oklch(84% 0.012 245);
+  --color-paper-2: oklch(81% 0.012 245);
+  --color-paper-3: oklch(77% 0.012 245);
+  --color-sheet: oklch(93.5% 0.008 245);
+  --color-wash: oklch(91% 0.010 245);
+  --color-ink: oklch(16% 0.020 245);
+  --color-ink-2: oklch(24% 0.018 245);
+  --color-muted: oklch(38% 0.016 245);
+  --color-rule: oklch(73% 0.013 240);
+  --color-rule-2: oklch(32% 0.018 240);
+  --color-accent: oklch(78% 0.160 78);
+  --color-accent-2: oklch(70% 0.150 72);
+  --color-accent-ink: oklch(16% 0.020 245);
+  --color-focus: oklch(45% 0.140 65);
+  --color-print: oklch(99% 0.002 245);
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-card: 0px; --radius-pill: 2px; --rule-hair: 1px;
+  --tracking-display: -0.02em; --display-weight: 600;
+  --container: 1180px; --measure: 70ch;
+  --z-sticky: 200; --z-zoom: 300;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent);
+  --report-zoom: 1;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-accent-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+a { color: var(--color-ink); text-decoration-line: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+a:hover { color: var(--color-ink); background: color-mix(in oklab, var(--color-accent) 20%, transparent); }
+a:active { background: color-mix(in oklab, var(--color-accent) 32%, transparent); }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+h1 { max-width: 22ch; font-size: var(--text-display); }
+h2 { max-width: none; font-size: var(--text-section); line-height: 1.12; }
+h3 { max-width: 34ch; font-size: var(--text-title); line-height: 1.2; }
+
+p { margin: 0; text-wrap: pretty; }
+img, video { max-width: 100%; height: auto; display: block; }
+strong, b { font-weight: 600; color: var(--color-ink); }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Page frame: one sheet on the almanac paper */
+.page {
+  zoom: var(--report-zoom);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  background: var(--color-sheet);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+main {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+}
+
+/* Masthead: rule over the title, notes under it */
+main > h1 {
+  padding-top: var(--space-lg);
+  border-top: 3px solid var(--color-ink);
+}
+main > h1::after {
+  content: "";
+  display: block;
+  width: var(--space-2xl);
+  height: 6px;
+  margin-top: var(--space-md);
+  background: var(--color-accent);
+}
+main > p {
+  max-width: var(--measure);
+  margin-top: var(--space-sm);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+main > p:first-of-type {
+  margin-top: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+}
+
+/* Section labels: the almanac mark plus a sentence-case heading, no tracking */
+.section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-2xl) 0 0;
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-transform: none;
+}
+.section::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--color-accent);
+  border: 1px solid var(--color-ink);
+}
+
+/* Tables: ruled almanac rows, sticky head, tabular figures */
+.table-wrap {
+  margin: var(--space-sm) 0 var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--color-muted) var(--color-sheet);
+}
+.table-wrap + .section { margin-top: var(--space-xl); }
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-sheet);
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--display-weight);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+tbody td {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  vertical-align: top;
+  color: var(--color-ink-2);
+}
+tbody tr:nth-child(even) { background: var(--color-wash); }
+tbody tr:hover { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-sheet)); }
+tbody tr:last-child td { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+td strong, th strong { color: var(--color-ink); }
+.sep { color: var(--color-muted); font-weight: 400; margin-inline: var(--space-3xs); }
+
+/* Race heads inside the galop section */
+main h2:not(#yorumlar-baslik) {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+/* Horse notes (reports that use blocks instead of tables) */
+.horse-block {
+  margin: 0;
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.horse {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+.horse-block p { margin-top: var(--space-2xs); max-width: var(--measure); font-size: 0.95rem; }
+.note-title {
+  margin-top: var(--space-xl);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+/* Injected top navigation, re-skinned to the almanac bar */
+.r-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-sheet);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+.r-nav a { color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.r-nav a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.r-nav span { color: var(--color-rule-2); }
+
+/* Injected footer */
+.r-foot {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-top: 0;
+  background: var(--color-sheet);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.r-foot a { color: var(--color-ink); text-decoration: none; font-weight: 600; }
+.r-foot a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+/* Zoom control */
+.zoom-bar {
+  position: fixed;
+  bottom: var(--space-xs);
+  right: var(--space-xs);
+  z-index: var(--z-zoom);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 var(--space-2xs) var(--space-md) color-mix(in oklab, var(--color-ink) 16%, transparent);
+}
+.zoom-bar button {
+  width: 44px;
+  height: 40px;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--dur-short) var(--ease-out);
+}
+.zoom-bar button:hover { background: var(--color-paper-2); }
+.zoom-bar button:active { background: var(--color-paper-3); }
+.zoom-label {
+  min-width: 46px;
+  text-align: center;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+/* Share bar and comments, kept but brought into the same sheet */
+.spoody-paylas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-top: 0;
+  border-radius: 0;
+  background: var(--color-sheet);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.spoody-paylas__etiket { color: var(--color-muted); font-weight: 600; }
+.spoody-paylas a, .spoody-paylas button {
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.spoody-paylas a:hover, .spoody-paylas button:hover { background: var(--color-paper-2); border-color: var(--color-rule-2); }
+.spoody-paylas button:disabled { opacity: 0.55; cursor: not-allowed; }
+.spoody-paylas__kopyala {
+  border-color: var(--color-ink) !important;
+  background: var(--color-ink) !important;
+  color: var(--color-sheet) !important;
+}
+.spoody-paylas__kopyala:hover { background: var(--color-ink-2) !important; border-color: var(--color-ink-2) !important; }
+
+.spoody-yorum {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-top: 0;
+  border-radius: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink-2);
+}
+.spoody-yorum h2 { font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink); }
+.spoody-yorum__not { max-width: var(--measure); margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+.spoody-yorum__alan { margin-top: var(--space-md); }
+.spoody-yorum__alan iframe { width: 100% !important; border: 0; }
+.spoody-yorum__bos { margin: 0; padding: var(--space-sm) 0; font-size: var(--text-sm); line-height: 1.55; color: var(--color-muted); }
+.spoody-yorum a { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+
+@media (max-width: 60rem) {
+  :root { --container: 100%; }
+  main { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+  .page { border-inline: 0; }
+  .r-nav { padding: var(--space-sm) var(--space-md); }
+  .r-foot { padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .spoody-paylas, .spoody-yorum { padding-inline: var(--space-md); }
+}
+@media (max-width: 40rem) {
+  main { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+  h1 { max-width: none; }
+  table { min-width: 560px; }
+  .section { margin-top: var(--space-2xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body { background: var(--color-print); }
+  .zoom-bar, .r-nav, .r-foot, .spoody-paylas, .spoody-yorum { display: none !important; }
+  .page { max-width: none; border: 0; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  thead th { position: static; }
+  a { text-decoration: none; color: var(--color-ink); }
+  .table-wrap { overflow: visible; }
+}

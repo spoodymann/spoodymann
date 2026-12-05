@@ -570,6 +570,18 @@ if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
     Write-Output 'UYARI: scripts\rapor-seo.ps1 bulunamadi - baslik/meta duzeltmesi yapilmadi.'
 }
 
+# ---------- 4c. Rapor OG gorselleri ----------
+$ogBetik = Join-Path $RepoRoot 'scripts\og-uret.ps1'
+if (Test-Path $ogBetik -and $yeniDosyalar.Count -gt 0) {
+    try {
+        & $ogBetik -Files $yeniDosyalar -WhatIf:$WhatIf
+    } catch {
+        Write-Output "UYARI: og-uret basarisiz ($($_.Exception.Message))"
+    }
+} elseif (-not (Test-Path $ogBetik)) {
+    Write-Output 'UYARI: scripts\og-uret.ps1 bulunamadi - OG gorselleri uretilmedi.'
+}
+
 # ---------- 5. Eski gun dosyalari ----------
 # ARSIV POLITIKASI (05.12.2026): Yayindaki raporlar SILINMEZ; arsivde kalir.
 # Eski URL'ler 200 donmeye devam eder ve sitemap'ten dusurulmez.

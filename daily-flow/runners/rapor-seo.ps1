@@ -107,6 +107,7 @@ foreach ($f in $hedef) {
     $h1Text = "$sehir $tarihMetin $uzun"
     $desc = AciklamaYap $tur $sehir $tarihMetin
     $canonical = "$SiteKok/rapor/$($f.Name)"
+    $ogImage = "$SiteKok/og/$([IO.Path]::GetFileNameWithoutExtension($f.Name)).png"
 
     $c = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)
     $bom = $false
@@ -140,7 +141,7 @@ foreach ($f in $hedef) {
                 '@id' = "$canonical#article"
                 'headline' = $h1Text
                 'description' = $desc
-                'image' = "$SiteKok/assets/og.png"
+                'image' = $ogImage
                 'inLanguage' = 'tr'
                 'datePublished' = "$($tarihIso)T06:00:00+03:00"
                 'dateModified' = "$($tarihIso)T06:00:00+03:00"
@@ -174,18 +175,19 @@ foreach ($f in $hedef) {
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="stylesheet" href="../css/yorum.css">
+<link rel="stylesheet" href="../css/paylas.css">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Spoodyman">
 <meta property="og:title" content="$sehir $tarihMetin $kisa">
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canonical">
-<meta property="og:image" content="$SiteKok/assets/og.png">
+<meta property="og:image" content="$ogImage">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="$h1Text">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="$SiteKok/assets/og.png">
+<meta name="twitter:image" content="$ogImage">
 <!-- /spoody-seo -->
 <!-- spoody-ld -->
 <script type="application/ld+json">
@@ -231,6 +233,32 @@ $ldJson
     } elseif ($h1Ekle) {
         $h1Html = "<h1 style=""font:700 20px/1.25 Arial,sans-serif;margin:0 0 10px;padding:0;color:#161a20"">$h1Text</h1>"
         $c = [regex]::Replace($c, '<body[^>]*>', { param($mm) $mm.Value + "`r`n" + $h1Html }, 1)
+    }
+
+    # paylasim cubugu (yorumlarin ustunde)
+    $encUrl = [uri]::EscapeDataString($canonical)
+    $encTitle = [uri]::EscapeDataString($h1Text)
+    if ($c -notmatch '<!-- spoody-paylas -->') {
+        $paylas = @"
+<!-- spoody-paylas -->
+<div class="spoody-paylas" aria-label="Bu raporu paylaş">
+  <span class="spoody-paylas__etiket">Paylaş</span>
+  <a href="https://twitter.com/intent/tweet?text=$encTitle&amp;url=$encUrl" target="_blank" rel="noopener">X</a>
+  <a href="https://wa.me/?text=$encTitle%20$encUrl" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://t.me/share/url?url=$encUrl&amp;text=$encTitle" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=$encUrl" target="_blank" rel="noopener">Facebook</a>
+  <button type="button" class="spoody-paylas__kopyala" data-url="$canonical">Bağlantıyı kopyala</button>
+</div>
+<script src="../js/paylas.js" defer></script>
+<!-- /spoody-paylas -->
+"@
+        if ($c -match '<!-- spoody-yorum -->') {
+            $c = $c -replace '<!-- spoody-yorum -->', ($paylas + "`r`n<!-- spoody-yorum -->")
+        } elseif ($c -match '<!-- spoody-foot -->') {
+            $c = $c -replace '<!-- spoody-foot -->', ($paylas + "`r`n<!-- spoody-foot -->")
+        } else {
+            $c = $c -replace '</body>', ($paylas + "`r`n</body>")
+        }
     }
 
     # yorum bolumu (alt linkin ustunde)

@@ -434,3 +434,13 @@ if ((Test-Path $thOnarim) -and -not $WhatIf) {
         Write-Output "UYARI: th-onarim basarisiz ($($_.Exception.Message))"
     }
 }
+
+# 5d. Sinif dusme raporlari: yalnizca 6 Aralik 2026 ve sonrasi. Idempotent.
+$sinifGorunum = Join-Path $PSScriptRoot 'sinif-gorunum.py'
+if ((Test-Path $sinifGorunum) -and -not $WhatIf) {
+    try {
+        & python $sinifGorunum (Join-Path (Split-Path $PSScriptRoot -Parent) 'rapor') | Out-Null
+    } catch {
+        Write-Output "UYARI: sinif-gorunum basarisiz ($($_.Exception.Message))"
+    }
+}

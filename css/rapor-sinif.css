@@ -1,0 +1,110 @@
+/* Hallmark · shape: Long Document (kept) · genre: editorial · theme: brand · redesign: restyle
+ * paper: oklch(84% 0.012 245) · accent: oklch(78% 0.160 78) · display: Hanken Grotesk · body: Newsreader · hero: kept · nav: kept · footer: kept · signature: ruled race sheets with quiet drop/rise marks
+ * axes: light/grotesk-sans/warm · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, a nine-column table repeats per race; gave every race a rule, a prize line and quiet status tints so the eye scans drops first */
+@import url("./rapor-istatistik.css");
+
+.page { max-width: 1040px; }
+
+.page > h1 {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-xl) var(--space-lg) 0;
+  padding-top: var(--space-lg);
+  border-top: 3px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.page > h1::after {
+  content: "";
+  display: block;
+  width: var(--space-2xl);
+  height: 6px;
+  margin-top: var(--space-md);
+  background: var(--color-accent);
+}
+
+.page > p {
+  max-width: var(--measure);
+  margin-top: var(--space-md);
+  padding-inline: var(--space-lg);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.race { padding: 0 var(--space-lg) var(--space-3xl); overflow-x: auto; }
+.race + .race { border-top: var(--rule-hair) solid var(--color-rule-2); }
+.race h2 {
+  margin: var(--space-xl) 0 var(--space-2xs);
+  padding-top: var(--space-md);
+  border-top: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.race-prize {
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.race-prize b { color: var(--color-ink); font-weight: 600; }
+
+table.style {
+  width: 100%;
+  min-width: 860px;
+  margin-top: var(--space-sm);
+  font-size: 0.86rem;
+}
+table.style thead th {
+  padding: var(--space-2xs) var(--space-xs);
+  font-size: 0.72rem;
+  line-height: 1.15;
+  white-space: normal;
+  vertical-align: bottom;
+}
+table.style tbody td {
+  padding: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  vertical-align: top;
+}
+table.style tbody tr:nth-child(even) { background: var(--color-wash); }
+table.style tbody tr.drop { background: color-mix(in oklab, var(--color-error) 7%, transparent); }
+table.style tbody tr.rise { background: color-mix(in oklab, var(--color-success) 7%, transparent); }
+table.style tbody tr.debut { background: color-mix(in oklab, var(--color-accent) 12%, transparent); }
+table.style tbody tr:hover { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-sheet)); }
+
+.num { text-align: right; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.horse .name { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
+.jokey { color: var(--color-ink-2); }
+.race-info { font-size: 0.78rem; line-height: 1.35; color: var(--color-muted); }
+.race-date { font-variant-numeric: tabular-nums; }
+.prize { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prize.diff.drop { color: var(--color-error); font-weight: 600; }
+.prize.diff.rise { color: var(--color-success); font-weight: 600; }
+.prize.diff.same { color: var(--color-muted); }
+.prize.diff.debut { color: var(--color-accent-2); font-weight: 600; }
+.lowcell { text-align: center; }
+.lowcell.is-low { background: color-mix(in oklab, var(--color-success) 10%, transparent); }
+.tick { color: var(--color-success); font-weight: 700; }
+
+@media (max-width: 60rem) {
+  .page { max-width: 100%; }
+  .page > h1, .race, .page > p { padding-inline: var(--space-md); }
+  table.style { min-width: 760px; }
+}
+@media print {
+  .race + .race { break-before: page; }
+  table.style { min-width: 0; font-size: 0.72rem; }
+}

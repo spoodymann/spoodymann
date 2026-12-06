@@ -1,0 +1,8 @@
+/* Beyer panelleri: baslik ve satir cizgileri her zaman ayni hizada kalir. */
+.panelgrid > .rank { border-collapse: collapse; }
+.panelgrid > .rank > thead th {
+  height: 38px;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.panelgrid > .rank > tbody td { height: 38px; }

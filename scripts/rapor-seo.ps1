@@ -444,3 +444,13 @@ if ((Test-Path $sinifGorunum) -and -not $WhatIf) {
         Write-Output "UYARI: sinif-gorunum basarisiz ($($_.Exception.Message))"
     }
 }
+
+# 5e. Beyer raporlari: baslik/satir cizgi hizasi CSS'i. Idempotent.
+$beyerGorunum = Join-Path $PSScriptRoot 'beyer-gorunum.py'
+if ((Test-Path $beyerGorunum) -and -not $WhatIf) {
+    try {
+        & python $beyerGorunum (Join-Path (Split-Path $PSScriptRoot -Parent) 'rapor') | Out-Null
+    } catch {
+        Write-Output "UYARI: beyer-gorunum basarisiz ($($_.Exception.Message))"
+    }
+}

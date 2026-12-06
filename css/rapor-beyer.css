@@ -6,3 +6,9 @@
   vertical-align: middle;
 }
 .panelgrid > .rank > tbody td { height: 38px; }
+
+/* Dar basliklar: "Kapanış" ve "Erken Hız" tam sigsin, "ş" kirpilmasin. */
+.panelgrid > .rank:nth-child(-n+2) > thead th {
+  padding: 0 1px;
+  font-size: 12px;
+}

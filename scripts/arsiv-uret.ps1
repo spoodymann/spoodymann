@@ -23,7 +23,7 @@ $AyNo = @{ ocak=1; subat=2; mart=3; nisan=4; mayis=5; haziran=6; temmuz=7; agust
 $AyAd = @{ ocak='Ocak'; subat='Şubat'; mart='Mart'; nisan='Nisan'; mayis='Mayıs'; haziran='Haziran'; temmuz='Temmuz'; agustos='Ağustos'; eylul='Eylül'; ekim='Ekim'; kasim='Kasım'; aralik='Aralık' }
 $SehirAd = @{
     adana='Adana'; ankara='Ankara'; antalya='Antalya'; bursa='Bursa'; diyarbakir='Diyarbakır';
-    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa'; veliefendi='Veliefendi'
+    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa'
 }
 $TurAdMap = @{
     ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo';
@@ -60,13 +60,15 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     $tur = $m.Groups[4].Value
     if ($tur -eq '') { $tur = '' }
     $turAd = if ($TurAdMap.ContainsKey($tur)) { $TurAdMap[$tur] } else { $tur.TrimStart('-') }
+    $sehirSlug = $m.Groups[1].Value
+    if ($sehirSlug -eq 'veliefendi') { $sehirSlug = 'istanbul' }
 
     $kayitlar.Add([pscustomobject]@{
         Dosya    = $f.Name
         Tarih    = $tarih.Date
         AyKey    = $tarih.ToString('yyyy-MM')
-        Sehir    = $m.Groups[1].Value
-        SehirAd  = (BaslikYap $m.Groups[1].Value)
+        Sehir    = $sehirSlug
+        SehirAd  = (BaslikYap $sehirSlug)
         Tur      = $tur
         TurAd    = $turAd
         TurSira  = if ($TurSira.ContainsKey($tur)) { $TurSira[$tur] } else { 9 }

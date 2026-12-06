@@ -27,8 +27,7 @@ $AyNoMap = @{ ocak=1; subat=2; mart=3; nisan=4; mayis=5; haziran=6; temmuz=7; ag
 $AyAdDizi = @('', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
 $SehirAdMap = @{
     adana='Adana'; ankara='Ankara'; antalya='Antalya'; bursa='Bursa'; diyarbakir='Diyarbakır';
-    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa';
-    veliefendi='Veliefendi'
+    elazig='Elazığ'; istanbul='İstanbul'; izmir='İzmir'; kocaeli='Kocaeli'; sanliurfa='Şanlıurfa'
 }
 $TurAdMap = @{
     ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo'; '-istatistik'='İstatistik';
@@ -44,6 +43,7 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     $m = [regex]::Match($f.Name, '^([a-z_]+)-(\d{1,2})-([a-z]+)(-[a-z-]+)?\.html$')
     if (-not $m.Success) { continue }
     $sehir = $m.Groups[1].Value
+    if ($sehir -eq 'veliefendi') { $sehir = 'istanbul' }
     if ($sehir -like 'general*') { continue }
     $ayKey = $m.Groups[3].Value
     if (-not $AyNoMap.ContainsKey($ayKey)) { continue }

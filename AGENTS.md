@@ -221,3 +221,24 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
 - Manuel onarim:
   `python work\make_sinif_dusme_analizi.py --date YYYY-MM-DD`
   (calisma dizini: `tjk_beyer_project`).
+
+## KILIT YARIS: REF. SIRA SIRALAMASI VE ORTAK REFERANS ATLARI (06.12.2026, HER ZAMAN UYGULA)
+
+- `rapor/<sehir>-<gun>-<ay>-kilit-yaris.html` icindeki **Ref. sıra** tablosu,
+  atlarin referans yaristaki bitis sirasina gore dizilir (1, 2, 3, 4, 5...).
+  Henuz kosmamis at ("6 Aralık'ta koşacak") **tablonun sonuna eklenmez**;
+  bitis sirasindaki yerine yerlestirilir. (06.12.2026: SÜLEYMAN AĞA "5 oldu"
+  en altta gorunuyordu, duzeltildi.)
+- Ayni referans yaristan gelen ve **bugun yine kosacak** tum program atlari,
+  birbirlerinin Ref. sıra tablosunda da gorunur ("6 Aralık'ta koşacak",
+  Hız: —). Ornek: Izmir 8. kosu 7-CAPTAIN ROVER ve 8-WINGS OF FREEDOM ayni
+  referans yaristan gelir; her iki tablo da ayni ortak listeyi gosterir.
+  Iki at icin ayri tablo/blok uretilmez; ortak liste her iki atin altinda da
+  aynen bulunur (kullanici tercihi: 1. secenek).
+- Uretici: `kilit_yaris_projesi\src\kilit_yaris_analysis.py`
+  (`analyze_runner(..., program_names=...)`; tablo `Ref. sıra`ya gore sirali
+  yazilir). Kilit projesinin `AGENTS.md` dosyasinda da ayni kural kayitlidir.
+- **Yukleme guvencesi:** `scripts\kilit-gorunum.py` (rapor-seo.ps1 icinden
+  cagrilir) 6 Aralik 2026 ve sonrasi kilit raporlarinda `Ref. sıra`
+  tablolarini yeniden siralar; sira bozuksa duzeltir. `—` yerine `/` yazma
+  hatasi da burada engellenir. Idempotent; her yuklemede calisir.

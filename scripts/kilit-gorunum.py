@@ -54,7 +54,53 @@ def dedupe_race_heads(html):
     return re.sub(r'<h2>(.*?)</h2>', repl, html, flags=re.S)
 
 
+ROW_RE = re.compile(r'<tr>.*?</tr>', re.S)
+PLACE_RE = re.compile(r'(\d+)\s*oldu')
+TABLE_RE = re.compile(r'<table>.*?</table>', re.S)
+
+
+def _ref_place(row):
+    """Satirdaki 'Ref. sıra' hucresinden sayiyi cikarir ('5 oldu' -> 5)."""
+    cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
+    if len(cells) < 2:
+        return 10 ** 6
+    m = PLACE_RE.search(re.sub(r'<[^>]+>', ' ', cells[1]))
+    return int(m.group(1)) if m else 10 ** 6
+
+
+def order_ref_rows(html):
+    """'Ref. sıra' tablolarini bitis sirasina gore dizer.
+
+    Uretici, henuz kosmamis ati (orn. '6 Aralık'ta koşacak') bazi surumlerde
+    tablonun sonuna ekliyordu; boylece '5 oldu' satiri en sonda gorunuyordu.
+    Siralama kararli (stable) oldugu icin ayni dereceyi paylasan satirlar
+    kendi aralarinda mevcut sirayi korur. Idempotent.
+    """
+    def fix_table(m):
+        table = m.group(0)
+        if 'Ref. sıra' not in table:
+            return table
+        start = table.find('<tbody>')
+        end = table.find('</tbody>')
+        if start < 0 or end < 0:
+            return table
+        body = table[start + len('<tbody>'):end]
+        prefix = re.match(r'\s*', body).group(0)
+        rest = body[len(prefix):]
+        rows = ROW_RE.findall(rest)
+        if len(rows) < 2:
+            return table
+        first_end = rest.find('</tr>') + len('</tr>')
+        sep = re.match(r'\s*', rest[first_end:]).group(0)
+        ordered = sorted(rows, key=_ref_place)
+        return (table[:start + len('<tbody>')] + prefix + sep.join(ordered)
+                + table[end:])
+
+    return TABLE_RE.sub(fix_table, html)
+
+
 def redesign(html):
+    html = order_ref_rows(html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/rapor/[0-9a-f]+\.css">\s*', '', html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/yorum\.css">\s*', '', html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/paylas\.css">\s*', '', html)
@@ -80,7 +126,9 @@ def redesign(html):
     html = re.sub(r'<div class="race-head">.*?</div>\s*', '', html, flags=re.S)
     html = html.replace('let zoom = readStoredZoom();', 'let zoom = 1;')
     html = html.replace('\u2013', ' ile ')
+    html = html.replace('<td class="fig-cell">\u2014</td>', '<td class="fig-cell">@@figdash@@</td>')
     html = html.replace('\u2014', ' / ')
+    html = html.replace('@@figdash@@', '\u2014')
     html = re.sub(r'\s*\u00b7\s*', ' / ', html)
 
     # okunusu bozan ASCII kaliplari duzelt

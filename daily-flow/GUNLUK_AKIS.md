@@ -112,6 +112,32 @@ python src\daily_result_evaluation.py --date <YYYY-MM-DD> --split-tracks
 - Sadece şehir başına değerlendirme dosyaları kullanılır (`general` yüklenmez).
 - Değerlendirmede "Aynı Yüzey" kartları/sütunları ve "Kontrol edilmesi gereken yüksek Son Hız liderleri" notu ÜRETİLMEZ.
 
+### 7.1 Kaynak dökümü (galop, J/A kombo, kilit yarış)
+
+Değerlendirme raporu Beyer figürlerinin altına **"Galop ve J/A Kombo Dökümü"**
+bölümü ekler: her koşu için o koşunun dikkat çekici galopları ve J/A kombo ilk 5
+listesi yazılır, **kazananın adı altı çizili** gösterilir. Kilit yarış atı
+kazandıysa kilit yarış satırı da raporun kendi metniyle (at — koşu şartı,
+jokey) eklenir. Tabloya ek kolon EKLENMEZ.
+
+| Bölüm | Kaynak dosya | Koşul |
+|---|---|---|
+| Dikkat çekici galoplar | `reports\istatistik\<sehir>_<tarih>_galop_analizi.md` | Koşunun galop listesi yazılır; kazanan listedeyse altı çizilir |
+| J/A kombo ilk 5 | `reports\istatistik\<sehir>_<tarih>_rapor.md` | Koşunun tüm kombo satırları yazılır; kazanan listedeyse altı çizilir |
+| Kilit yarış | `kilit_yaris_projesi\reports\kilit_yaris\kilit_yaris_<sehir>_kosu_<N>_<YYYYMMDD>.txt` | Yalnızca kilit yarış atı kazandıysa yazılır |
+
+- Kilit yarışta rapordaki `Kilit yaris yok: ...` satırı kilit yarışı **olmayan**
+  atları listeler; ayrıntı bloğu (`<no>-<AT> — ...`) bulunan at kilit yarış atıdır.
+- Üst kartlarda "Galop (Dikkat Çekici)", "J/A Kombo İlk 5" ve "Kilit Yarış" için
+  "Kazanan yakalandı: X/Y (%)" gösterilir; Y yalnızca o kaynağın veri ürettiği
+  koşu sayısıdır (kilit yarışı olan koşu yoksa "Kilit yarışı olan koşu yok" yazar).
+- Kaynak dosya yoksa ilgili satır "yok" olarak yazılır; değerlendirme üretimi durmaz.
+- Kaynak raporlar 22:00 görevleriyle üretildiği için değerlendirme **sonraki gün**
+  22:00'de üretildiğinde dosyalar yerinde olur. Eski günlerin masaüstü kaynak
+  klasörleri temizlendiğinden, geçmiş tarih için yalnızca arşivde kalan dosyalar
+  (kilit yarış projesi, `reports\istatistik`) kullanılır.
+
+
 ## 8. Adana sentetik par time
 
 Adana sentetik koşusu varsa `daily_results_beyer.py` otomatik olarak Adana SENTETIK par time'larını yeniden hesaplar. Manuel:

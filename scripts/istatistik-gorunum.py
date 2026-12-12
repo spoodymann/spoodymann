@@ -13,7 +13,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'rapor')
 
 SECTION_MAP = {
-    'GENEL J/A KOMBO İLK 5': 'Genel J/A kombo ilk 5',
+    'GENEL J/A KOMBO İLK 5': 'Genel J/A kombinasyon ilk 5',
     'DİKKAT ÇEKİCİ GALOPLAR': 'Dikkat çekici galoplar',
     '61+ GÜN ARA VEREN AT': '61+ gün ara veren at',
     'NADİR J/A EŞLEŞMESİ': 'Nadir J/A eşleşmesi',
@@ -83,6 +83,11 @@ def redesign(html):
     html = clean_block(html, 'r-foot')
     # icerik: bolum etiketleri, tire, ayrac, tek satirlik olcu hucreleri
     html = re.sub(r'<div class="section">(.*?)</div>', fix_section, html, flags=re.S)
+    # kombo -> kombinasyon; J/A Kombo sutunu -> Kosu / Kazanc (kalici)
+    html = re.sub(r'(<th[^>]*>)\s*J/A\s*Kombo\s*(</th>)', r'\1Koşu / Kazanç\2', html, flags=re.S)
+    html = html.replace('J/A KOMBO', 'J/A KOMBİNASYON')
+    html = html.replace('J/A Kombo', 'J/A Kombinasyon')
+    html = html.replace('J/A kombo', 'J/A kombinasyon')
     html = html.replace('\u2013', ' ile ')
     html = re.sub(r'\s*\u00b7\s*', ' / ', html)
     html = re.sub(r'<td([^>]*)>(.*?)</td>', td_nw, html, flags=re.S)

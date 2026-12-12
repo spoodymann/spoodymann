@@ -698,7 +698,7 @@ foreach ($k in $kartVerisi) {
         $yeniKartlar.Add((KartBlok 'Tempo Analizi' $TarihEtiket "rapor/$($k.Taban)-tempo.html" "$($k.Goster) $TarihEtiket Tempo Analizi" "Önde giden figürleri, erken hız top-3'ü ve frontrunner güven seviyeleri.")) | Out-Null
     }
     if ($r.ContainsKey('istat')) {
-        $yeniKartlar.Add((KartBlok 'İstatistik ve Galoplar' $TarihEtiket "rapor/$($k.Taban)-istatistik.html" "$($k.Goster) $TarihEtiket İstatistik ve Galoplar" 'Pist eğilimi, dikkat çekici galoplar, J/A kombo ve ara veren at istatistikleri.')) | Out-Null
+        $yeniKartlar.Add((KartBlok 'İstatistik ve Galoplar' $TarihEtiket "rapor/$($k.Taban)-istatistik.html" "$($k.Goster) $TarihEtiket İstatistik ve Galoplar" 'Pist eğilimi, dikkat çekici galoplar, J/A kombinasyon ve ara veren at istatistikleri.')) | Out-Null
     }
     if ($r.ContainsKey('sinif')) {
         $yeniKartlar.Add((KartBlok 'Sınıf Düşme/Yükselme Analizi' $TarihEtiket "rapor/$($k.Taban)-sinif-dusme.html" "$($k.Goster) $TarihEtiket Sınıf Düşme/Yükselme Analizi" "$($k.Goster) $($r['sinif']) koşu için sınıf düşen, yükselen ve nötr atların 1.lik ikramiyesi karşılaştırması.")) | Out-Null

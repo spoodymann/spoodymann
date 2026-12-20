@@ -42,6 +42,21 @@ uretilir; tum hipodromlar tek dosyada birlestirilmez.
      At gecmisi yalnizca ayni hipodrom (sehir) + ayni yuzey kosulariyla
      filtrelenir (`TJK_REPORT_SAME_SURFACE=1` + `TJK_REPORT_SAME_TRACK=1`).
      Bu dosya SITEYE YUKLENMEZ; yalnizca masaustu/yerel inceleme icindir.
+- BEYER "SON 5" / "SON HIZ" RAKAM RENGI — OZEL ZEMIN (kullanici kurali, 20.12.2026,
+  HER ZAMAN UYGULA): `Son 5` ve `Son Hız` sutunlarindaki chip'te sayi, o yaris
+  `islak kum` (kum pist + `race_conditions.dirt_condition` = `Islak` veya `Sulu`)
+  ya da `agir cim` (cim pist + cim derecesi >= 4.5; `turf_going_value`, yoksa
+  makul aralikli `going_value` 2.5-7.5, yoksa metindeki sayi; or. `Çok Ağır 6`)
+  kosusundan geldiyse ACIK MAVI yazilir (`#8fd3ff`). Chip zemini degismez:
+  kum kahverengi, cim yesil; sadece sayinin rengi acik mavi olur
+  (`.surface-dirt.islak-kum`, `.surface-turf.agir-cim`; `Nemli` ve `Biraz Ağır`
+  dahil DEGILDIR). Aciklama kutusuna (`_SON5_LEGEND`) su satir yazilir:
+  `Açık mavi rakam [99] = o figür ıslak kumda (kum pist, zemin: Islak/Sulu) ya da
+  ağır çimde (çim pist, çim derecesi 4.5 ve üzeri) alındı`.
+  Uretim: `src/report_program.py` -> `_is_wet_dirt()`, `_turf_going_number()`,
+  `_is_heavy_turf()`, `summarize_horse()` (`beyer_last3_wet`,
+  `beyer_last3_heavy_turf`), `_beyer_rows()`, `_last_beyer_rows()`, CSS.
+  Uc rapor turunde de (normal, ayni yuzey, ayni yuzey/ayni sehir) otomatik.
 - Frontrunner raporu her hipodrom icin ayri dosya.
 - Frontrunner raporunun ustunde ACIKLAMA METNI URETILMEZ: "Önde Giden
   figürü (0-100): ..." notu ve `<p class="note">` kaldirilmistir.

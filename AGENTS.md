@@ -242,3 +242,16 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
   cagrilir) 6 Aralik 2026 ve sonrasi kilit raporlarinda `Ref. sıra`
   tablolarini yeniden siralar; sira bozuksa duzeltir. `—` yerine `/` yazma
   hatasi da burada engellenir. Idempotent; her yuklemede calisir.
+
+## DEĞİŞEN ANTRENÖR VE JOKEY TERCİHİ SİNYALİ (21.12.2026, HER ZAMAN UYGULA)
+
+- Türkiye (spoodymann Türkçe) **İstatistik ve Galop** raporlarında (`rapor/<sehir>-<gun>-<ay>-istatistik.html`) ilgili koşunun bölümüne **`DEĞİŞEN ANTRENÖR VE JOKEY TERCİHİ`** başlıklı sinyal eklenir.
+- Sinyal, atın yeni antrenörüyle **1. koşusunda** şu iki şart birlikte sağlanırsa yazılır:
+  1. Atın antrenörü bu koşu öncesi değişmiş olmalı (önceki koşusundaki antrenöründen farklı; yeni antrenörüyle ilk koşu).
+  2. Yeni antrenörün bu ata bindirdiği jokeyle **J/A kombo galibiyet oranı en az %20** olmalı (ör. 4/2 = %50; 5/1 = %20 dahil; 0 koşusu/veri yok sayılmaz).
+- At ilk koşuda **kazanırsa** sinyal tekrarlanmaz.
+- İlk koşuda **kazanamazsa** sinyal, aynı antrenörle çıkacağı **2. koşusunda da** yazılır; o koşudaki jokeyle J/A kombo galibiyet oranı yine **≥ %20** olmalıdır. Jokey değişmişse yeni jokeyin kombo oranına bakılır; ≥ %20 değilse sinyal yazılmaz.
+- Pencere **toplam 2 koşudur** (1. koşu + 2. koşu); 2. koşudan sonra sinyal yazılmaz.
+- Sinyal tablosunda her jokey için DB'deki tüm sonuçlar (01.06.2023 – rapor gününden önceki koşular) üzerinden **toplam galibiyet** sayısı ile rapor gününden önceki tamamlanmış son **14, 30 ve 90 gün** içindeki **birincilik sayısı** ayrı sütunlarda gösterilir: `Toplam Galibiyet`, `14 Gün Galibiyet`, `30 Gün Galibiyet`, `90 Gün Galibiyet` (tüm pistler, DB sonuçları; rapor günü hariç).
+- Örnek: Yükenoğlu (19.12.2026) — antrenör değişikliği + M. Akyavuz ile J/A kombo 4/2 = %50 ≥ %20.
+- Üretici: `C:\Users\Monster\Documents\Codex\istatistik_projesi\work\program_stats_<stamp>.py` (`trainer_change_signals`); birleşik rapora `merge_all_reports_<stamp>.py` taşır.

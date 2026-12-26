@@ -31,7 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "...\daily-update.ps1" -Tari
 
 Beyer:
 ```
-cd C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project
+cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
 run_daily_full_flow.bat
 ```
 veya
@@ -69,18 +69,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "...\spoodyman\scripts\tjk-i
 
 Kulvar enjeksiyonu:
 ```
-python "...\tjk_beyer_project\src\inject_tempo_gate_stats.py" --date 2026-11-24 --report-dir "...\frontrunner" --pattern "2026-11-24_onde_giden_*.html" --track ADANA --program-dir "...\tjk_beyer_project\data\programs"
+python "...\beyer raporu\src\inject_tempo_gate_stats.py" --date 2026-11-24 --report-dir "...\frontrunner" --pattern "2026-11-24_onde_giden_*.html" --track ADANA --program-dir "...\beyer raporu\data\programs"
 ```
 
 Sınıf düşme onarımı:
 ```
-cd C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project
+cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
 python work\make_sinif_dusme_analizi.py --date 2026-11-24
 ```
 
 Sonuç değerlendirmesi (önceki gün):
 ```
-cd C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project
+cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
 python src\daily_result_evaluation.py --date 2026-11-23 --split-tracks
 ```
 

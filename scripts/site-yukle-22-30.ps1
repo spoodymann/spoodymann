@@ -31,13 +31,18 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $RaporDir = Join-Path $RepoRoot 'rapor'
 $NoBom = New-Object Text.UTF8Encoding($false)
 
-# ---------- 0a. Cumartesi 22:05 yuklemesini atla ----------
-# Cumartesi gunu ana akis 23:59'a alindi; site yuklemesi tam akis sonunda
-# (23:59 gorevi -> --saturday-full --site-upload, -Force ile) yapilir.
+# ---------- 0a. Cumartesi 22:05 yuklemesini atla (yalniz Diyarbakir yarisi varsa) ----------
+# Cumartesi gunu Diyarbakir yarisi varsa ana akis 23:59'a alinir; site yuklemesi
+# tam akis sonunda (23:59 gorevi -> --saturday-full --site-upload, -Force ile) yapilir.
+# Diyarbakir yarisi yoksa normal 22:05 yuklemesi calisir.
 # -Force ile cagrildiginda (Cumartesi tam akisindan) atlanmaz.
 if (-not $Force -and -not $WhatIf -and $Tarih -eq '' -and (Get-Date).DayOfWeek -eq 'Saturday') {
-    Write-Output "Cumartesi: 22:05 site yukleme atlandi (23:59 tam akis sonrasi yuklenecek)."
-    exit 0
+    $diyCsv = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs\' + (Get-Date).ToString('yyyy-MM-dd') + '_diyarbakir_program_report.csv'
+    if (Test-Path -LiteralPath $diyCsv) {
+        Write-Output "Cumartesi (Diyarbakir yarisi var): 22:05 site yukleme atlandi (23:59 tam akis sonrasi yuklenecek)."
+        exit 0
+    }
+    Write-Output "Cumartesi (Diyarbakir yarisi yok): 22:05 site yuklemesi normal calisiyor."
 }
 
 # ---------- 0. Zincirleme: 22:00 gorevleri bitmeden baslama ----------
@@ -79,7 +84,7 @@ $SrcSinifEski = 'C:\Users\Monster\OneDrive\Desktop\gidişhat analizi'
 $SrcTempo  = 'C:\Users\Monster\OneDrive\Desktop\frontrunner'
 $SrcDeger  = 'C:\Users\Monster\OneDrive\Desktop\günlük sonuç değerlendirme raporu'
 # Kulvar kolonu (tempo raporlarinda ZORUNLU): uretici proje ve yardimci script.
-$BeyerProje = 'C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project'
+$BeyerProje = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu'
 $KulvarScript = Join-Path $BeyerProje 'src\inject_tempo_gate_stats.py'
 $SinifScript = Join-Path $BeyerProje 'work\make_sinif_dusme_analizi.py'
 $KulvarProgramDir = Join-Path $BeyerProje 'data\programs'

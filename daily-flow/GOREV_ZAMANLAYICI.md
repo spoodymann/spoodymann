@@ -21,7 +21,7 @@ Tüm görevler `Monster` kullanıcısıyla çalışır. XML export'ları `schedu
 ## Görev komutları (özet)
 
 - `\TJK Gunluk Beyer Sonuc ve Program`:
-  - `C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project\run_daily_full_flow.bat`
+  - `C:\Users\Monster\OneDrive\Desktop\beyer raporu\run_daily_full_flow.bat`
 - `\KilitYarisDailyReport`:
   - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monster\Documents\Codex\kilit_yaris_projesi\run_daily_kilit_yaris_after_beyer.ps1"`
   - Start in: `C:\Users\Monster\Documents\Codex\kilit_yaris_projesi`
@@ -34,7 +34,7 @@ Tüm görevler `Monster` kullanıcısıyla çalışır. XML export'ları `schedu
 - `\SpoodymanSiteYukle2230`:
   - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monster\OneDrive\Belgeler\GitHub\spoodyman\scripts\site-yukle-22-30.ps1"`
 - `\TJK Gunluk Diyarbakir Beyer`:
-  - `C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project\run_daily_diyarbakir_results.bat`
+  - `C:\Users\Monster\OneDrive\Desktop\beyer raporu\run_daily_diyarbakir_results.bat`
 
 Görevleri yeniden oluşturmak için XML'leri import edin:
 `schtasks /Create /TN "GorevAdi" /XML "daily-flow\scheduled-tasks\GorevAdi.xml" /F`

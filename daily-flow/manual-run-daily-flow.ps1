@@ -21,7 +21,7 @@ Write-Output "Mod: $(if ($Execute) { 'EXECUTE' } else { 'DRY-RUN (komutlar liste
 Write-Output ""
 
 $steps = @(
-    @{ Ad = 'Beyer full flow'; Cmd = 'cd "C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project"; .\run_daily_full_flow.bat' },
+    @{ Ad = 'Beyer full flow'; Cmd = 'cd "C:\Users\Monster\OneDrive\Desktop\beyer raporu"; .\run_daily_full_flow.bat' },
     @{ Ad = 'Kilit yarış'; Cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monster\Documents\Codex\kilit_yaris_projesi\run_daily_kilit_yaris_after_beyer.ps1"' },
     @{ Ad = 'İstatistik/galop'; Cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monster\Documents\Codex\istatistik_projesi\run_daily_pipeline_serialized.ps1"' },
     @{ Ad = 'Gidişat/tempo'; Cmd = 'cd "C:\Users\Monster\Documents\Codex\2026-06-02\mevcut-tjk-beyer-accurace-sistemini-bozma\gidisat_avantaji"; python work\daily_gidisat_otomasyon.py' }

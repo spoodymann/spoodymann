@@ -17,7 +17,7 @@
 - Sonuç değerlendirmesi: `C:\Users\Monster\OneDrive\Desktop\günlük sonuç değerlendirme raporu`
 
 ## Dış projeler
-- Beyer projesi: `C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project`
+- Beyer projesi: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`
   - DB: `tjk_beyer_v2.db`
   - Python: `C:\Users\Monster\AppData\Local\Programs\Python\Python313\python.exe` (yedek: codex runtime python)
   - Kulvar script: `src\inject_tempo_gate_stats.py`

@@ -68,7 +68,11 @@
 
     <Exec>
 
-      <Command>C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project\run_daily_full_flow.bat</Command>
+      <Command>C:\Windows\System32\cmd.exe</Command>
+
+      <Arguments>/c call "C:\Users\Monster\OneDrive\Desktop\beyer raporu\run_daily_full_flow.bat"</Arguments>
+
+      <WorkingDirectory>C:\Users\Monster\OneDrive\Desktop\beyer raporu</WorkingDirectory>
 
     </Exec>
 

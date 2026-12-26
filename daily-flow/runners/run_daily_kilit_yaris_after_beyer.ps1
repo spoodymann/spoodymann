@@ -23,7 +23,7 @@ function Log([string]$msg) {
 }
 
 Log '=== Kilit Yaris gorev baslangici ==='
-Log ("Ana Beyer yolu: " + 'C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project')
+Log ("Ana Beyer yolu: " + 'C:\Users\Monster\OneDrive\Desktop\beyer raporu')
 Log ("Driver: $driver")
 
 # Cumartesi 22:00: ana akis 23:59'a alindi. Kilit yarisi da 23:59 tam
@@ -35,7 +35,7 @@ if (-not $Zorla -and (Get-Date).DayOfWeek -eq 'Saturday') {
 
 # Ana Beyer gorevini bekle (max 6 saat).
 $beyerName = 'TJK Gunluk Beyer Sonuc ve Program'
-$beyerProgramsDir = 'C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project\data\programs'
+$beyerProgramsDir = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs'
 $deadline = (Get-Date).AddHours(6)
 if ($Tarih -ne '') { $target = $Tarih } else { $target = (Get-Date).AddDays(1).ToString('yyyy-MM-dd') }
 $beyerSeenRunning = $false

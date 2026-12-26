@@ -16,7 +16,7 @@ klasore kopyalama. `src`, `work`, `reports` ve `logs` baglantilari ana Beyer
 projesindeki gercek klasorlere gider.
 
 Ana Beyer projesi:
-`C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project`
+`C:\Users\Monster\OneDrive\Desktop\beyer raporu`
 
 ## Akis
 

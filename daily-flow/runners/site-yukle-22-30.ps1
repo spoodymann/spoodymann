@@ -79,7 +79,7 @@ $SrcSinifEski = 'C:\Users\Monster\OneDrive\Desktop\gidişhat analizi'
 $SrcTempo  = 'C:\Users\Monster\OneDrive\Desktop\frontrunner'
 $SrcDeger  = 'C:\Users\Monster\OneDrive\Desktop\günlük sonuç değerlendirme raporu'
 # Kulvar kolonu (tempo raporlarinda ZORUNLU): uretici proje ve yardimci script.
-$BeyerProje = 'C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project'
+$BeyerProje = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu'
 $KulvarScript = Join-Path $BeyerProje 'src\inject_tempo_gate_stats.py'
 $SinifScript = Join-Path $BeyerProje 'work\make_sinif_dusme_analizi.py'
 $KulvarProgramDir = Join-Path $BeyerProje 'data\programs'

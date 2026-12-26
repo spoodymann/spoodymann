@@ -66,7 +66,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
    ```
    python src\daily_result_evaluation.py --date <YYYY-MM-DD> --split-tracks
    ```
-   (çalışma dizini: `C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project`)
+   (çalışma dizini: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`)
    - `--date`: **önceki günün** ISO tarihi (örn. bugün 07.09 ise `2026-09-06`).
    - Sonuçlar DB'de (`tjk_beyer_v2.db`) olmalıdır; DB'de sonuç yoksa değerlendirme üretilemez
      (sonuçlar genellikle yarış günü akşamı/sonrasında DB'ye işlenir).
@@ -157,7 +157,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
   pist/mesafedeki koşu/galibiyet sayısı ve kazanma yüzdesi.
   Kolon **Pozisyonlar ile Tarih arasında** yer alır; açıklama kutusunda
   `Kulvar:` notu ve kapsanan tarih aralığı bulunur.
-- Üretim: `...\tjk_beyer_project\src\inject_tempo_gate_stats.py`
+- Üretim: `...\beyer raporu\src\inject_tempo_gate_stats.py`
   (`report_frontrunner.py` raporu yazdıktan sonra otomatik çağırır).
 - Yükleme güvencesi: `scripts/site-yukle-22-30.ps1` tempo dosyasını kopyalamadan
   önce kulvar yoksa kendisi ekler; hâlâ yoksa `EKSIK: ... kulvar kolonu YOK`
@@ -184,7 +184,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
   (eşitlikte en az 2 geçmiş koşu aranır). Aksi halde hücre boş bırakılır.
 - 28.10.2026 ikinci karar: `Son Kazandığı İkramiye` kolonu **KALDIRILDI**
   (kullanıcı isteği); değer/n/rozet metinleri yerine yalnızca tik gösterilir.
-- Üretim: `...\tjk_beyer_project\work\make_sinif_dusme_analizi.py`
+- Üretim: `...\beyer raporu\work\make_sinif_dusme_analizi.py`
   (`load_horse_history`, `prize_window_stats`, `tick_cell`).
   Geçmiş = program CSV arşivi + DB sonuçları, (tarih, pist, koşu no) ile tekilleşir.
 - Şartlı 1 koşularında tik konmaz (sınıf vurgusu yapılmaz kuralı).
@@ -198,11 +198,11 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
 
 - `scripts\site-yukle-22-30.ps1`, hedef gun icin `sinif düsme analizi`
   klasorunde `<tarih>_<sehir>_sinif_dusme_analizi.html` bulamazsa yukleme
-  sirasinda `tjk_beyer_project\work\make_sinif_dusme_analizi.py --date <tarih>`
+  sirasinda `beyer raporu\work\make_sinif_dusme_analizi.py --date <tarih>`
   calistirir ve kaynagi yeniden uretir.
 - Onarima ragmen sinif-dusme raporu yoksa script cikis kodu **1** verir ve
   bildirimde `SINIF DUSME YOK: <sehir>` gecer. Boylece 22:00 akisinda rapor
   uretilmese bile 22:05 yuklemesi raporu tamamlar veya sorunu gorunur kilar.
 - Manuel onarim:
   `python work\make_sinif_dusme_analizi.py --date YYYY-MM-DD`
-  (calisma dizini: `tjk_beyer_project`).
+  (calisma dizini: `beyer raporu`).

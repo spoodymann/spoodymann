@@ -81,7 +81,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
    ```
    python src\daily_result_evaluation.py --date <YYYY-MM-DD> --split-tracks
    ```
-   (çalışma dizini: `C:\Users\Monster\Documents\Codex\2026-05-25\tjk-org-sitesinden-son-1-y\tjk_beyer_project`)
+   (çalışma dizini: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`)
    - `--date`: **önceki günün** ISO tarihi (örn. bugün 07.09 ise `2026-09-06`).
    - Sonuçlar DB'de (`tjk_beyer_v2.db`) olmalıdır; DB'de sonuç yoksa değerlendirme üretilemez
      (sonuçlar genellikle yarış günü akşamı/sonrasında DB'ye işlenir).
@@ -172,7 +172,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
   pist/mesafedeki koşu/galibiyet sayısı ve kazanma yüzdesi.
   Kolon **Pozisyonlar ile Tarih arasında** yer alır; açıklama kutusunda
   `Kulvar:` notu ve kapsanan tarih aralığı bulunur.
-- Üretim: `...\tjk_beyer_project\src\inject_tempo_gate_stats.py`
+- Üretim: `...\beyer raporu\src\inject_tempo_gate_stats.py`
   (`report_frontrunner.py` raporu yazdıktan sonra otomatik çağırır).
 - Yükleme güvencesi: `scripts/site-yukle-22-30.ps1` tempo dosyasını kopyalamadan
   önce kulvar yoksa kendisi ekler; hâlâ yoksa `EKSIK: ... kulvar kolonu YOK`
@@ -199,7 +199,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
   (eşitlikte en az 2 geçmiş koşu aranır). Aksi halde hücre boş bırakılır.
 - 28.10.2026 ikinci karar: `Son Kazandığı İkramiye` kolonu **KALDIRILDI**
   (kullanıcı isteği); değer/n/rozet metinleri yerine yalnızca tik gösterilir.
-- Üretim: `...\tjk_beyer_project\work\make_sinif_dusme_analizi.py`
+- Üretim: `...\beyer raporu\work\make_sinif_dusme_analizi.py`
   (`load_horse_history`, `prize_window_stats`, `tick_cell`).
   Geçmiş = program CSV arşivi + DB sonuçları, (tarih, pist, koşu no) ile tekilleşir.
 - Şartlı 1 koşularında tik konmaz (sınıf vurgusu yapılmaz kuralı).
@@ -213,14 +213,14 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
 
 - `scripts\site-yukle-22-30.ps1`, hedef gun icin `sinif düsme analizi`
   klasorunde `<tarih>_<sehir>_sinif_dusme_analizi.html` bulamazsa yukleme
-  sirasinda `tjk_beyer_project\work\make_sinif_dusme_analizi.py --date <tarih>`
+  sirasinda `beyer raporu\work\make_sinif_dusme_analizi.py --date <tarih>`
   calistirir ve kaynagi yeniden uretir.
 - Onarima ragmen sinif-dusme raporu yoksa script cikis kodu **1** verir ve
   bildirimde `SINIF DUSME YOK: <sehir>` gecer. Boylece 22:00 akisinda rapor
   uretilmese bile 22:05 yuklemesi raporu tamamlar veya sorunu gorunur kilar.
 - Manuel onarim:
   `python work\make_sinif_dusme_analizi.py --date YYYY-MM-DD`
-  (calisma dizini: `tjk_beyer_project`).
+  (calisma dizini: `beyer raporu`).
 
 ## KILIT YARIS: REF. SIRA SIRALAMASI VE ORTAK REFERANS ATLARI (06.12.2026, HER ZAMAN UYGULA)
 
@@ -258,4 +258,4 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
 - Üretici: `C:\Users\Monster\Documents\Codex\istatistik_projesi\work\program_stats_<stamp>.py` (`trainer_change_signals`); birleşik rapora `merge_all_reports_<stamp>.py` taşır.
 - `Jokey` sütununda jokey adının yanında parantez içinde o jokeyin bu ata daha önce kaç kez bindiği yazılır: `A.İNCİ (2)` (rapor gününden önceki tüm startlar; hiç binmediyse `(0)`). Global sinyal raporunda da aynı biçim; açıklama notu `Jokey (parantez)` satırıyla verilir.
 - **Puan formülü (0–9, 22.12.2026 kullanıcı onayı — kalıcı):** `Son Hız sırası 1. = 3, 2-3 = 2, 4-5 = 1; Jokey 30 gün galibiyeti 12+ = 2, 8-11 = 1; J/A başlangıç sayısı 12+ = 1; jokeyin bu ata 2+ binişi = 1; 2. koşu sinyali = 1; son yarış ilk 3 = 1` (toplam 0–9). Sinyal tanımı değişmez; yalnızca bu puan sütunu ve sıralama eklenir. Üretici `signal_score()`; tablo altında `Puan:` açıklama satırı yer alır. Global sinyal sayfası üreticisi: `work\global_sinyal_uret.py --date YYYY-MM-DD` (normal kaynak `reports/istatistik/<slug>_<tarih>_rapor.html`; eski/arşiv spoodyman sayfaları için `--source-dir`). Puan sütunu CSS'te 3. sütundur (`report_html.py` ve `css/rapor-istatistik.css`).
-- **Sonuç değerlendirme raporuna da girer (24.12.2026 kullanıcı onayı — kalıcı):** Sinyal, günlük **sonuç değerlendirme raporunda** (`<tarih>_<hipodrom>_evaluation.html`) otomatik yer alır; elle script gerekmez. Üst kart **"Değişen Antrenör ve Jokey Tercihi — Kazanan yakalandı: x/y"** olarak, sinyaldeki atı kazananın yakaladığı koşunun **Kaynak Dökümü**'nde `DEĞİŞEN ANTRENÖR VE JOKEY TERCİHİ` başlıklı tablo bloğu olarak yazılır (diğer kaynaklarla aynı kural: yalnızca kazananı yakalayan koşular). Kaynak: `tjk_beyer_project\reports\istatistik\<hipodrom>_<tarih>_rapor.md`; çözümleyici `src\source_hits.py` (`SECTION_TITLES["antrenor"]`), rapor tarafı `src\daily_result_evaluation.py` (`SOURCE_LABELS`, `TABLE_ORDER`). Hem koşu içindeki (`At | Koşu | ...`) hem rapor sonundaki global (`Pist / Koşu | ...`) tablo biçimi desteklenir; global tablo satırları `Pist / Koşu` hücresindeki sayıya göre doğru koşuya dağıtılır.
+- **Sonuç değerlendirme raporuna da girer (24.12.2026 kullanıcı onayı — kalıcı):** Sinyal, günlük **sonuç değerlendirme raporunda** (`<tarih>_<hipodrom>_evaluation.html`) otomatik yer alır; elle script gerekmez. Üst kart **"Değişen Antrenör ve Jokey Tercihi — Kazanan yakalandı: x/y"** olarak, sinyaldeki atı kazananın yakaladığı koşunun **Kaynak Dökümü**'nde `DEĞİŞEN ANTRENÖR VE JOKEY TERCİHİ` başlıklı tablo bloğu olarak yazılır (diğer kaynaklarla aynı kural: yalnızca kazananı yakalayan koşular). Kaynak: `beyer raporu\reports\istatistik\<hipodrom>_<tarih>_rapor.md`; çözümleyici `src\source_hits.py` (`SECTION_TITLES["antrenor"]`), rapor tarafı `src\daily_result_evaluation.py` (`SOURCE_LABELS`, `TABLE_ORDER`). Hem koşu içindeki (`At | Koşu | ...`) hem rapor sonundaki global (`Pist / Koşu | ...`) tablo biçimi desteklenir; global tablo satırları `Pist / Koşu` hücresindeki sayıya göre doğru koşuya dağıtılır.

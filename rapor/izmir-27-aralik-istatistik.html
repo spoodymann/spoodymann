@@ -101,6 +101,51 @@
 </script>
 <!-- /spoody-ld -->
 <link rel="stylesheet" href="../css/rapor-istatistik.css">
+<style id="mobil-sigdirma">
+/* Örnek: yalnızca bu sayfa için — zoom paneli yok, mobilde tablolar ekrana sığar */
+@media (max-width: 48rem) {
+  .table-wrap { overflow-x: visible; margin-bottom: var(--space-lg); }
+  table { min-width: 0; width: 100%; table-layout: fixed; font-size: clamp(0.6875rem, 2.9vw, 0.8125rem); line-height: 1.4; }
+  thead th { white-space: normal; overflow-wrap: break-word; hyphens: none; padding: clamp(3px, 1vw, 6px) clamp(2px, 0.8vw, 5px); font-size: clamp(0.625rem, 1.6vw, 0.75rem); line-height: 1.2; vertical-align: bottom; }
+  tbody td { font-size: inherit; padding: clamp(3px, 1vw, 6px) clamp(2px, 0.8vw, 5px); overflow-wrap: break-word; hyphens: none; }
+  td.nw { white-space: normal; }
+  .table-wrap th:first-child, .table-wrap td:first-child { position: static; border-right: 0; }
+
+  .t-galop thead th:nth-child(1) { width: 27%; }
+  .t-galop thead th:nth-child(2) { width: 35%; }
+  .t-galop thead th:nth-child(3) { width: 18%; }
+  .t-galop thead th:nth-child(4) { width: 20%; }
+  .t-ara thead th:nth-child(1) { width: 25%; }
+  .t-ara thead th:nth-child(2) { width: 33%; }
+  .t-ara thead th:nth-child(3) { width: 21%; }
+  .t-ara thead th:nth-child(4) { width: 21%; }
+  .t-ja thead th:nth-child(1) { width: 7%; }
+  .t-ja thead th:nth-child(2) { width: 32%; }
+  .t-ja thead th:nth-child(3) { width: 31%; }
+  .t-ja thead th:nth-child(4) { width: 30%; }
+  .t-eslesme thead th:nth-child(1) { width: 27%; }
+  .t-eslesme thead th:nth-child(2) { width: 30%; }
+  .t-eslesme thead th:nth-child(3) { width: 20%; }
+  .t-eslesme thead th:nth-child(4) { width: 23%; }
+  .t-pist thead th:nth-child(1) { width: 11%; }
+  .t-pist thead th:nth-child(2) { width: 8%; }
+  .t-pist thead th:nth-child(3) { width: 22%; }
+  .t-pist thead th:nth-child(4) { width: 23%; }
+  .t-pist thead th:nth-child(5) { width: 18%; }
+  .t-pist thead th:nth-child(6) { width: 18%; }
+
+  table.signal-table, table.t-mesafe { display: block; border-collapse: separate; font-size: clamp(0.75rem, 2.6vw, 0.8125rem); }
+  table.signal-table thead, table.t-mesafe thead { display: none; }
+  table.signal-table tbody, table.t-mesafe tbody { display: block; }
+  table.signal-table tbody tr, table.t-mesafe tbody tr { display: block; margin-bottom: 10px; border: 1px solid var(--color-rule); background: var(--color-sheet); }
+  table.signal-table tbody tr:nth-child(even), table.t-mesafe tbody tr:nth-child(even) { background: var(--color-sheet); }
+  table.signal-table tbody td, table.t-mesafe tbody td { position: relative; display: block; width: 100%; padding: 5px 8px 5px calc(42% + 8px); border-bottom: 1px solid var(--color-rule); text-align: right; }
+  table.signal-table tbody td:nth-child(3), table.t-mesafe tbody td:nth-child(3) { width: 100%; text-align: right; }
+  table.signal-table tbody td:first-child, table.t-mesafe tbody td:first-child { position: relative; }
+  table.signal-table tbody td:last-child, table.t-mesafe tbody td:last-child { border-bottom: 0; }
+  table.signal-table tbody td::before, table.t-mesafe tbody td::before { content: attr(data-label); position: absolute; left: 8px; top: 5px; width: 42%; padding-right: 10px; font-family: var(--font-display); font-size: 0.625rem; font-weight: 600; line-height: 1.5; color: var(--color-muted); text-align: left; }
+}
+</style>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -115,12 +160,6 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
   <div class="page">
   <main>
 <h1>İzmir 27 Aralık 2026 İstatistik ve Galoplar</h1>
@@ -190,52 +229,6 @@
 <p><strong>Puan:</strong> Son Hız sırası 1. = 3, 2-3 = 2, 4-5 = 1 puan; Jokey <strong>30 gün</strong> galibiyeti 12+ = 2, 8-11 = 1 puan; J/A başlangıç sayısı 12+ = 1 puan; jokeyin bu ata 2+ binişi = 1 puan; 2. koşu sinyali = 1 puan; son yarış ilk 3 = 1 puan. Aynı koşuda satırlar puana göre yüksekten düşüğe sıralanır.</p>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>
@@ -257,6 +250,41 @@
 <script src="../js/yorum-config.js" defer></script>
 <script src="../js/yorum.js" defer></script>
 <!-- /spoody-yorum -->
+<script>
+/* Örnek: yalnızca bu sayfa için — mobil tablo sütun payları ve sinyal kartları */
+(function () {
+  function thMetni(th) {
+    var c = th.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('br'), function (br) { br.replaceWith(' '); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.table-wrap'), function (wrap) {
+    var t = wrap.querySelector('table');
+    if (!t) return;
+    if (!t.classList.contains('signal-table')) {
+      var ths = Array.prototype.map.call(t.querySelectorAll('thead th'), thMetni);
+      var cls = '';
+      if (ths.length === 4) {
+        if (ths[0].charAt(0) === '#') cls = 't-ja';
+        else if (ths[1] === 'Galop') cls = 't-galop';
+        else if (ths[1].indexOf('Ara') === 0) cls = 't-ara';
+        else cls = 't-eslesme';
+      } else if (ths.length === 6) {
+        cls = ths.indexOf('Geçiş') !== -1 ? 't-mesafe' : 't-pist';
+      }
+      if (cls) t.classList.add(cls);
+    }
+    if (t.classList.contains('signal-table') || t.classList.contains('t-mesafe')) {
+      var basliklar = wrap.querySelectorAll('thead th');
+      Array.prototype.forEach.call(wrap.querySelectorAll('tbody tr'), function (tr) {
+        Array.prototype.forEach.call(tr.cells, function (td, i) {
+          if (basliklar[i]) td.setAttribute('data-label', thMetni(basliklar[i]));
+        });
+      });
+    }
+  });
+})();
+</script>
 <!-- spoody-foot -->
 <div class="r-foot">
 <a href="../index.html">Ana Sayfa</a> / <a href="../arsiv/">Rapor Arşivi</a> / <a href="../raporlar.html">Tüm raporlar</a>

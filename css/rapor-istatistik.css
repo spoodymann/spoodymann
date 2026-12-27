@@ -462,12 +462,13 @@ table.signal-table tbody td:nth-child(3) strong { font-variant-numeric: tabular-
   .t-eslesme thead th:nth-child(2) { width: 30%; }
   .t-eslesme thead th:nth-child(3) { width: 20%; }
   .t-eslesme thead th:nth-child(4) { width: 23%; }
-  .t-pist thead th:nth-child(1) { width: 11%; }
-  .t-pist thead th:nth-child(2) { width: 8%; }
-  .t-pist thead th:nth-child(3) { width: 22%; }
-  .t-pist thead th:nth-child(4) { width: 23%; }
-  .t-pist thead th:nth-child(5) { width: 18%; }
-  .t-pist thead th:nth-child(6) { width: 18%; }
+  .t-pist thead th:nth-child(1) { width: 19%; }
+  .t-pist thead th:nth-child(2) { width: 9%; }
+  .t-pist thead th:nth-child(3) { width: 20.5%; }
+  .t-pist thead th:nth-child(4) { width: 20.5%; }
+  .t-pist thead th:nth-child(5) { width: 15.5%; }
+  .t-pist thead th:nth-child(6) { width: 15.5%; }
+  .t-pist tbody td:nth-child(1) { font-size: 0.92em; }
 
   table.signal-table, table.t-mesafe { display: block; border-collapse: separate; font-size: clamp(0.75rem, 2.6vw, 0.8125rem); }
   table.signal-table thead, table.t-mesafe thead { display: none; }

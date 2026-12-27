@@ -70,6 +70,8 @@ function OgUret([string]$dosyaAdi) {
     $sehir = (SehirGoster $sehirSlug).ToUpper()
     $ayAdi = $AyAd[$ayKey]
     $turAd = if ($TurAd.ContainsKey($tur)) { $TurAd[$tur] } else { $tur.TrimStart('-').ToUpper() }
+    $tarihObj = Get-Date -Year 2026 -Month $AyNo[$ayKey] -Day $gun
+    if ($tur -eq '' -and $tarihObj -ge [datetime]'2026-12-27') { $turAd = 'SPOODY FİGÜRÜ RAPORU' }
     $tarih = "$gun $ayAdi 2026"
 
     $hedef = Join-Path $OgDir ([IO.Path]::GetFileNameWithoutExtension($dosyaAdi) + '.png')
@@ -127,7 +129,7 @@ function OgUret([string]$dosyaAdi) {
     $altFont = New-Object Drawing.Font('Segoe UI', 20, [Drawing.FontStyle]::Regular)
     $g.DrawString('spoodymann.github.io', $altFont, $mutedBrush, 64, 430)
     $kucuk = New-Object Drawing.Font('Segoe UI', 18, [Drawing.FontStyle]::Regular)
-    $g.DrawString('hız figürü  ·  tempo  ·  kilit yarış  ·  istatistik', $kucuk, $mutedBrush, 64, 466)
+    $g.DrawString('Spoody figürü  ·  tempo  ·  kilit yarış  ·  istatistik', $kucuk, $mutedBrush, 64, 466)
 
     # sagdaki figur barlari
     $bx = 840; $by = 500; $bw = 42; $gap = 16

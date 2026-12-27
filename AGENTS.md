@@ -147,6 +147,14 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
     - `günlük sonuç değerlendirme raporu\` → yalnızca en güncel
       değerlendirme tarihi kalır.
 
+## SPOODY FIGÜRÜ TERİMİ (27.12.2026, HER ZAMAN UYGULA)
+
+- **27 Aralık 2026 ve sonrasındaki tüm raporlarda** görünen `Hız Figürü` / `hız figürü` / `Beyer figürü` yerine **`Spoody Figürü` / `Spoody figürü`** kullanılır; görünen `Beyer` kelimesi kullanılmaz.
+- Kapsam: rapor başlıkları (title/H1/OG/JSON-LD), açıklama kutuları, nav linki, kart etiketleri, arşiv/hipodrom listeleri, değerlendirme raporu metrik adları ve yeni rapor üreticileri.
+- CSS sınıf adları (`beyer-table`, `beyer-chip-wrap`, `rapor-beyer.css`), veri alan adları (`beyers`/`beyer`) ve dosya adları (`hiz-figur-rehberi.html`) değiştirilmez; sadece görünen metin değişir.
+- 26 Aralık 2026 ve öncesi rapor dosyaları ile eski arşiv satırları tarihsel olarak `Hız Figürü` olarak kalır.
+- Üretici: `Desktop\beyer raporu\src\report_program.py` (`_SON5_LEGEND`, `build_html`, `build_ayni_yuzey_html`, `build_ayni_sehir_html`), `daily_result_evaluation.py`; site tarafı `scripts/rapor-seo.ps1`, `scripts/site-yukle-22-30.ps1`, `scripts/arsiv-uret.ps1`, `scripts/hipodrom-uret.ps1`, `scripts/og-uret.ps1` tarih kontrollü uygular.
+
 ## Diğer kurallar
 - **git yolu:** `git` artık normal şekilde çalışır (kısayol:
   `C:\Users\Monster\AppData\Roaming\npm\git.cmd` → `C:\Program Files\Git\cmd\git.exe`).

@@ -60,6 +60,7 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     $tur = $m.Groups[4].Value
     if ($tur -eq '') { $tur = '' }
     $turAd = if ($TurAdMap.ContainsKey($tur)) { $TurAdMap[$tur] } else { $tur.TrimStart('-') }
+    if ($tur -eq '' -and $tarih -ge [datetime]'2026-12-27') { $turAd = 'Spoody Figürü' }
     $sehirSlug = $m.Groups[1].Value
     if ($sehirSlug -eq 'veliefendi') { $sehirSlug = 'istanbul' }
 
@@ -131,7 +132,7 @@ function SayfaUret {
 <header class="masthead">
   <div class="container masthead__top">
     <a class="wordmark" href="../index.html" aria-label="Spoodyman ana sayfa">SPOODY<span>MAN</span></a>
-    <p class="edition">Hız figürleri ve istatistik<span>Ücretsiz günlük raporlar</span></p>
+    <p class="edition">Spoody figürleri ve istatistik<span>Ücretsiz günlük raporlar</span></p>
   </div>
   <div class="container masthead__nav">
     <nav aria-label="Ana menü">
@@ -284,7 +285,7 @@ foreach ($ay in $aylar) {
     [void]$sb.Insert(0, $ust + "`n")
 
     $baslik = "$ayBaslik Rapor Arşivi | Spoodyman"
-    $aciklama = "$ayBaslik boyunca yayımlanan $($ay.Count) at yarışı raporu: hız figürleri, tempo, kilit yarış, istatistik ve sonuç değerlendirmesi."
+    $aciklama = "$ayBaslik boyunca yayımlanan $($ay.Count) at yarışı raporu: Spoody figürleri, tempo, kilit yarış, istatistik ve sonuç değerlendirmesi."
     $kanonik = "$SiteKok/arsiv/$ayKey.html"
     $govde = $sb.ToString()
     $ld = LdYap 'CollectionPage' "$ayBaslik Rapor Arşivi" $kanonik $ayBaslik
@@ -340,7 +341,7 @@ foreach ($sg in $sehirGruplari) {
 
 $indexKanonik = "$SiteKok/arsiv/"
 $indexBaslik = 'Rapor Arşivi | Spoodyman'
-$indexAciklama = "Spoodyman rapor arşivi: $toplam rapor, $($tumIlk.ToString('d MMMM yyyy')) – $($tumSon.ToString('d MMMM yyyy')) arası hız figürü, tempo, kilit yarış ve istatistik analizleri."
+$indexAciklama = "Spoodyman rapor arşivi: $toplam rapor, $($tumIlk.ToString('d MMMM yyyy')) – $($tumSon.ToString('d MMMM yyyy')) arası Spoody figürü, tempo, kilit yarış ve istatistik analizleri."
 $indexLd = LdYap 'CollectionPage' 'Rapor Arşivi' $indexKanonik ''
 $indexHtml = SayfaUret -Baslik $indexBaslik -Aciklama $indexAciklama -Kanonik $indexKanonik -Crumb (CrumbYap '' '') -H1 'Rapor arşivi' -Lead "$toplam rapor, $($aylar.Count) ay. Tarihe göre en yeniden eskiye." -Govde $sbIndex.ToString() -LdJson $indexLd
 

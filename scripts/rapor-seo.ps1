@@ -43,14 +43,16 @@ function SehirGoster([string]$s) {
     return $s.Substring(0,1).ToUpper() + $s.Substring(1)
 }
 
-function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih) {
+function AciklamaYap([string]$tur, [string]$sehir, [string]$tarih, [bool]$spoody = $false) {
+    $fig = if ($spoody) { 'Spoody figürü' } else { 'hız figürü' }
+    $figler = if ($spoody) { 'Spoody figürleri' } else { 'hız figürleri' }
     switch ($tur) {
-        '' { return "$sehir $tarih programındaki koşular için erken/kapanış hız figürleri, son 3 ortalama ve form analizi. Ücretsiz günlük rapor." }
+        '' { return "$sehir $tarih programındaki koşular için erken/kapanış $figler, son 3 ortalama ve form analizi. Ücretsiz günlük rapor." }
         '-kilit-yaris' { return "$sehir $tarih programında sıcak form ve referans grup karşılaştırmalarıyla kilit yarış tespitleri. Ücretsiz günlük rapor." }
         '-tempo' { return "$sehir $tarih koşuları için tempo analizi: önde giden figürleri, erken hız top-3 ve frontrunner güven seviyeleri." }
         '-istatistik' { return "$sehir $tarih programı için pist eğilimi, dikkat çekici galoplar, jokey/antrenör ve ara veren at istatistikleri." }
         '-sinif-dusme' { return "$sehir $tarih koşularında sınıf düşen, yükselen ve nötr atların 1.lik ikramiyesi karşılaştırması." }
-        default { return "$sehir $tarih yarış sonuçlarının hız figürü metrikleriyle değerlendirmesi (Erken/Kapanış/Son 3 Ort./Son Hız)." }
+        default { return "$sehir $tarih yarış sonuçlarının $fig metrikleriyle değerlendirmesi (Erken/Kapanış/Son 3 Ort./Son Hız)." }
     }
 }
 
@@ -185,15 +187,25 @@ foreach ($f in $hedef) {
 
     $sehir = SehirGoster $sehirSlug
     $tarihMetin = "$gun $($AyAd[$ayKey]) $($tarih.Year)"
-    $kisa = if ($KisaTur.ContainsKey($tur)) { $KisaTur[$tur] } else { $tur.TrimStart('-') }
-    $uzun = if ($UzunTur.ContainsKey($tur)) { $UzunTur[$tur] } else { $tur.TrimStart('-') }
+    $spoodyAd = ($tarih -ge [datetime]'2026-12-27')
+    if ($tur -eq '' -and $spoodyAd) {
+        $kisa = 'Spoody Figürü'
+        $uzun = 'Spoody Figürü Raporu'
+    } else {
+        $kisa = if ($KisaTur.ContainsKey($tur)) { $KisaTur[$tur] } else { $tur.TrimStart('-') }
+        $uzun = if ($UzunTur.ContainsKey($tur)) { $UzunTur[$tur] } else { $tur.TrimStart('-') }
+    }
     $title = "$sehir $tarihMetin $kisa | Spoodyman"
     $h1Text = "$sehir $tarihMetin $uzun"
-    $desc = AciklamaYap $tur $sehir $tarihMetin
+    $desc = AciklamaYap $tur $sehir $tarihMetin $spoodyAd
+    $rehberMetin = if ($spoodyAd) { 'Spoody Figürü Nedir?' } else { 'Hız Figürü Nedir?' }
     $canonical = "$SiteKok/rapor/$($f.Name)"
     $ogImage = "$SiteKok/og/$([IO.Path]::GetFileNameWithoutExtension($f.Name)).png"
 
     $c = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)
+    if ($spoodyAd) {
+        $c = $c -replace '>Hız Figürü Nedir\?</a>', '>Spoody Figürü Nedir?</a>'
+    }
     $bom = $false
     $bytes = [IO.File]::ReadAllBytes($f.FullName)
     if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $bom = $true }
@@ -308,7 +320,7 @@ $ldJson
 <span style="color:#8aa0b8"> · </span>
 <a href="../hipodrom/$sehirSlug/" style="color:#1f4e9c;font-weight:700;text-decoration:none">$sehir</a>
 <span style="color:#8aa0b8"> · </span>
-<a href="hiz-figur-rehberi.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">Hız Figürü Nedir?</a>
+<a href="hiz-figur-rehberi.html" style="color:#1f4e9c;font-weight:700;text-decoration:none">$rehberMetin</a>
 </div>
 "@
         if ($h1Ekle) {

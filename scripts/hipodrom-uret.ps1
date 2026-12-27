@@ -58,12 +58,14 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     if ($adaylar.Count -eq 0) { continue }
     $tarih = $adaylar | Sort-Object { [math]::Abs(($_ - $ref).TotalDays) } | Select-Object -First 1
     $tur = $m.Groups[4].Value
+    $turAd = if ($TurAdMap.ContainsKey($tur)) { $TurAdMap[$tur] } else { $tur.TrimStart('-') }
+    if ($tur -eq '' -and $tarih -ge [datetime]'2026-12-27') { $turAd = 'Spoody Figürü' }
     $kayitlar.Add([pscustomobject]@{
         Dosya = $f.Name
         Tarih = $tarih.Date
         Sehir = $sehir
         Tur = $tur
-        TurAd = if ($TurAdMap.ContainsKey($tur)) { $TurAdMap[$tur] } else { $tur.TrimStart('-') }
+        TurAd = $turAd
     }) | Out-Null
 }
 
@@ -108,7 +110,7 @@ function SayfaUret {
 <header class="masthead">
   <div class="container masthead__top">
     <a class="wordmark" href="../../index.html" aria-label="Spoodyman ana sayfa">SPOODY<span>MAN</span></a>
-    <p class="edition">Hız figürleri ve istatistik<span>Ücretsiz günlük raporlar</span></p>
+    <p class="edition">Spoody figürleri ve istatistik<span>Ücretsiz günlük raporlar</span></p>
   </div>
   <div class="container masthead__nav">
     <nav aria-label="Ana menü">
@@ -303,7 +305,7 @@ foreach ($sg in $sehirler) {
     [void]$sb.AppendLine("        <h2>$ad hipodromu</h2>")
     [void]$sb.AppendLine("        <p class=""section-note"">$($raporlar.Count) rapor · $gunSayisi yarış günü</p>")
     [void]$sb.AppendLine('      </div>')
-    [void]$sb.AppendLine("      <p class=""lead"">$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arasında $($raporlar.Count) rapor yayımlandı. Bu raporlar $gunSayisi yarış gününü kapsıyor; her gün için hız figürü, kilit yarış, tempo, istatistik ve sınıf analizi birlikte sunuluyor.</p>")
+    [void]$sb.AppendLine("      <p class=""lead"">$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arasında $($raporlar.Count) rapor yayımlandı. Bu raporlar $gunSayisi yarış gününü kapsıyor; her gün için Spoody figürü, kilit yarış, tempo, istatistik ve sınıf analizi birlikte sunuluyor.</p>")
 
     [void]$sb.AppendLine('      <div class="band band--ink" style="margin-top:24px">')
     [void]$sb.AppendLine('        <div class="container">')
@@ -356,7 +358,7 @@ foreach ($sg in $sehirler) {
     [void]$sb.AppendLine('      </div>')
     [void]$sb.AppendLine('      <div class="guide-list">')
     foreach ($tg in $tipGruplari) {
-        $tad = if ($TurAdMap.ContainsKey($tg.Name)) { $TurAdMap[$tg.Name] } else { $tg.Name.TrimStart('-') }
+        $tad = if ($tg.Name -eq '') { 'Spoody Figürü' } elseif ($TurAdMap.ContainsKey($tg.Name)) { $TurAdMap[$tg.Name] } else { $tg.Name.TrimStart('-') }
         [void]$sb.AppendLine('        <article class="guide-row">')
         [void]$sb.AppendLine("          <h3>$tad</h3>")
         [void]$sb.AppendLine("          <p>$($tg.Count) rapor</p>")
@@ -384,11 +386,11 @@ foreach ($sg in $sehirler) {
     [void]$sb.AppendLine('        <h2>Rehberler</h2>')
     [void]$sb.AppendLine('        <p class="section-note">Raporlar nasıl okunur?</p>')
     [void]$sb.AppendLine('      </div>')
-    [void]$sb.AppendLine('      <p class="lead"><a href="../../rapor/hiz-figur-rehberi.html">Hız Figürü Nedir?</a> · <a href="../../rapor/kilit-yaris-rehberi.html">Kilit Yarış Nedir?</a> · <a href="../../rapor/tempo-analizi-rehberi.html">Tempo Analizi Nedir?</a> · <a href="../../rapor/istatistik-galop-rehberi.html">İstatistik ve Galop Nedir?</a></p>')
+    [void]$sb.AppendLine('      <p class="lead"><a href="../../rapor/hiz-figur-rehberi.html">Spoody Figürü Nedir?</a> · <a href="../../rapor/kilit-yaris-rehberi.html">Kilit Yarış Nedir?</a> · <a href="../../rapor/tempo-analizi-rehberi.html">Tempo Analizi Nedir?</a> · <a href="../../rapor/istatistik-galop-rehberi.html">İstatistik ve Galop Nedir?</a></p>')
 
     $kanonik = "$SiteKok/hipodrom/$slug/"
     $baslik = "$ad at yarışı raporları | Spoodyman"
-    $aciklama = "$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arası $($raporlar.Count) rapor: hız figürü, kilit yarış, tempo, istatistik ve sınıf analizi."
+    $aciklama = "$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arası $($raporlar.Count) rapor: Spoody figürü, kilit yarış, tempo, istatistik ve sınıf analizi."
     $lead = "$($raporlar.Count) rapor, $gunSayisi yarış günü. En yeniden eskiye."
     $crumb = @(
         '<li><a href="../../index.html">Ana Sayfa</a></li>',

@@ -289,6 +289,7 @@ if (Test-Path $SrcBeyer) {
         $HedefIso = $enYeni.Substring(0,4) + '-' + $enYeni.Substring(4,2) + '-' + $enYeni.Substring(6,2)
     }
 $Hedef = [datetime]::ParseExact($HedefIso, 'yyyy-MM-dd', $null)
+$SpoodyAd = ($Hedef -ge [datetime]'2026-12-27')
 $gun = $Hedef.Day.ToString()
 $ayNo = $Hedef.ToString('MM')
 $hedefAy = $AyDosya[$ayNo]
@@ -345,6 +346,15 @@ function KopyalaRapor([string]$kaynak, [string]$hedefAd, [switch]$BeyerTemizle) 
             if ($parcalar[$i] -notmatch '^<div class="mesafe-fark-note">') {
                 $parcalar[$i] = $parcalar[$i] -replace 'Beyer\s+(\d+)', '$1'
                 $parcalar[$i] = $parcalar[$i] -replace ' Beyer ', ' '
+                if ($SpoodyAd) {
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürü \(Beyer\)', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız Figürü', 'Spoody Figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız figürü', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürü', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız Figürleri', 'Spoody Figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız figürleri', 'Spoody figürleri'
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürleri', 'Spoody figürleri'
+                }
             }
         }
         $t = $parcalar -join ''
@@ -539,6 +549,7 @@ foreach ($is in $isList) {
 
 # ---------- 4. Degerlendirme (onceki gun) ----------
 $Onceki = $Hedef.AddDays(-1)
+$OncekiSpoodyAd = ($Onceki -ge [datetime]'2026-12-27')
 $oncekiIso = $Onceki.ToString('yyyy-MM-dd')
 $oncekiGun = $Onceki.Day.ToString()
 $oncekiAyDosya = $AyDosya[$Onceki.ToString('MM')]
@@ -687,14 +698,17 @@ function KartBlok([string]$tag, [string]$tarihEtiket, [string]$href, [string]$ba
 "@
 }
 
+$SpoodyTag = if ($SpoodyAd) { 'Spoody Figürü' } else { 'Hız Figürleri' }
+$SpoodyBaslik = if ($SpoodyAd) { 'Spoody Figürü Raporu' } else { 'Hız Figürü Raporu' }
+$DegerFig = if ($OncekiSpoodyAd) { 'Spoody figürü' } else { 'hız figürü' }
 $yeniKartlar = New-Object System.Collections.Generic.List[string]
 foreach ($d in $degerKart) {
-    $yeniKartlar.Add((KartBlok 'Önceki Günün Değerlendirmesi' $OncekiEtiket "rapor/$($d.Dosya)" "$($d.Goster) $OncekiEtiket Sonuç Değerlendirmesi" "$($d.Goster) $($d.Kosu) koşu için hız figürü metriklerinin sonuç doğruluk analizi (Erken/Kapanış/Son 3 Ort./Son Hız).")) | Out-Null
+    $yeniKartlar.Add((KartBlok 'Önceki Günün Değerlendirmesi' $OncekiEtiket "rapor/$($d.Dosya)" "$($d.Goster) $OncekiEtiket Sonuç Değerlendirmesi" "$($d.Goster) $($d.Kosu) koşu için $DegerFig metriklerinin sonuç doğruluk analizi (Erken/Kapanış/Son 3 Ort./Son Hız).")) | Out-Null
 }
 foreach ($k in $kartVerisi) {
     $r = $k.Rapor
     if ($r.ContainsKey('beyer')) {
-        $yeniKartlar.Add((KartBlok 'Hız Figürleri' $TarihEtiket "rapor/$($k.Taban).html" "$($k.Goster) $TarihEtiket Hız Figürü Raporu" "$($k.Goster) $($r['beyer']) koşu için erken/kapanış hızı, son 3 ortalaması ve form analizi.")) | Out-Null
+        $yeniKartlar.Add((KartBlok $SpoodyTag $TarihEtiket "rapor/$($k.Taban).html" "$($k.Goster) $TarihEtiket $SpoodyBaslik" "$($k.Goster) $($r['beyer']) koşu için erken/kapanış hızı, son 3 ortalaması ve form analizi.")) | Out-Null
     }
     if ($r.ContainsKey('kilit')) {
         $yeniKartlar.Add((KartBlok 'Kilit Yarış Analizi' $TarihEtiket "rapor/$($k.Taban)-kilit-yaris.html" "$($k.Goster) $TarihEtiket Kilit Yarış Analizi" 'Sıcak form ve referans grup karşılaştırmalarıyle kilit yarış tespitleri.')) | Out-Null

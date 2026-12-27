@@ -108,3 +108,15 @@ table.style tbody tr:hover { background: color-mix(in oklab, var(--color-accent)
   .race + .race { break-before: page; }
   table.style { min-width: 0; font-size: 0.72rem; }
 }
+
+/* 27 Aralik 2026+ sinif dusme: mobilde tablolar kart olur, zoom paneli yok. */
+@media (max-width: 48rem) {
+  body.mobil-sigdirma .race { overflow-x: visible; }
+  body.mobil-sigdirma table.style { display: block; width: 100%; min-width: 0; border-collapse: separate; font-size: clamp(0.75rem, 2.6vw, 0.8125rem); }
+  body.mobil-sigdirma table.style thead { display: none; }
+  body.mobil-sigdirma table.style tbody { display: block; }
+  body.mobil-sigdirma table.style tbody tr { display: block; margin-bottom: 10px; border: 1px solid var(--color-rule); }
+  body.mobil-sigdirma table.style tbody td { position: relative; display: block; width: 100%; min-height: 1.75rem; padding: 5px 8px 5px calc(40% + 8px); border-bottom: 1px solid var(--color-rule); text-align: right; }
+  body.mobil-sigdirma table.style tbody td:last-child { border-bottom: 0; }
+  body.mobil-sigdirma table.style tbody td::before { content: attr(data-label); position: absolute; left: 8px; top: 5px; width: 40%; padding-right: 8px; font-family: var(--font-display); font-size: 0.625rem; font-weight: 600; line-height: 1.5; color: var(--color-muted); text-align: left; }
+}

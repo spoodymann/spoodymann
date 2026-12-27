@@ -2,6 +2,8 @@
 """Kilit yaris raporlarina Hallmark almanac gorunumunu uygular.
 
 Yalnizca 6 Aralik 2026 ve sonrasi raporlara dokunur; eski arsiv degismez.
+Mobil sigdirma ve zoom paneli temizligi yalnizca 27 Aralik 2026 ve sonrasi
+raporlara uygulanir.
 Kullanim: python scripts/kilit-gorunum.py [rapor-klasoru]
 Idempotent: ayni dosyaya tekrar calistirmak sonucu degistirmez.
 """
@@ -13,12 +15,17 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'rapor')
 THRESHOLD = (2026, 12, 6)
+MOBILE_THRESHOLD = (2026, 12, 27)
 
 MONTHS = {
     'ocak': 1, 'subat': 2, 'mart': 3, 'nisan': 4, 'mayis': 5, 'haziran': 6,
     'temmuz': 7, 'agustos': 8, 'eylul': 9, 'ekim': 10, 'kasim': 11, 'aralik': 12,
 }
 TITLE_DATE = re.compile(r'(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})')
+ZOOM_BAR = re.compile(r'[ \t]*<div class="zoom-bar"[^>]*>.*?</div>[ \t]*\n?', re.S)
+ZOOM_SCRIPT = re.compile(
+    r'[ \t]*<script>(?:(?!</script>).)*?kilitYarisZoom(?:(?!</script>).)*?</script>[ \t]*\n?',
+    re.S)
 
 
 def report_date(html):
@@ -29,6 +36,20 @@ def report_date(html):
         if month:
             return (int(m.group(3)), month, int(m.group(1)))
     return None
+
+
+def add_mobile_class(html):
+    m = re.search(r'<body([^>]*)>', html)
+    if not m:
+        return html
+    attrs = m.group(1)
+    if 'mobil-sigdirma' in attrs:
+        return html
+    if re.search(r'class="', attrs):
+        attrs = re.sub(r'class="([^"]*)"', r'class="\1 mobil-sigdirma"', attrs, count=1)
+    else:
+        attrs = attrs + ' class="mobil-sigdirma"'
+    return html[:m.start()] + '<body' + attrs + '>' + html[m.end():]
 
 
 def clean_block(html, cls):
@@ -99,7 +120,11 @@ def order_ref_rows(html):
     return TABLE_RE.sub(fix_table, html)
 
 
-def redesign(html):
+def redesign(html, mobile=False):
+    if mobile:
+        html = ZOOM_BAR.sub('', html)
+        html = ZOOM_SCRIPT.sub('', html)
+        html = add_mobile_class(html)
     html = order_ref_rows(html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/rapor/[0-9a-f]+\.css">\s*', '', html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/yorum\.css">\s*', '', html)
@@ -150,7 +175,7 @@ def main():
         if d is None or d < THRESHOLD:
             skipped += 1
             continue
-        new = redesign(old)
+        new = redesign(old, mobile=d >= MOBILE_THRESHOLD)
         if new != old:
             with io.open(path, 'w', encoding='utf-8', newline='') as fh:
                 fh.write(new)

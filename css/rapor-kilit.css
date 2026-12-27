@@ -163,3 +163,18 @@
 @media print {
   .race-block + .race-block { break-before: page; }
 }
+
+/* 27 Aralik 2026+ kilit yaris: mobilde tablolar ekrana sigar, zoom paneli yok. */
+@media (max-width: 48rem) {
+  body.mobil-sigdirma .race-block table:not(.top12-table):not(.top12-mini),
+  body.mobil-sigdirma .race-block table.top12-mini { min-width: 0; font-size: clamp(0.6875rem, 2.9vw, 0.8125rem); }
+  body.mobil-sigdirma .race-block table:not(.top12-table):not(.top12-mini) thead th:nth-child(1) { width: 26%; }
+  body.mobil-sigdirma .race-block table:not(.top12-table):not(.top12-mini) thead th:nth-child(2) { width: 12%; }
+  body.mobil-sigdirma .race-block table:not(.top12-table):not(.top12-mini) thead th:nth-child(3) { width: 46%; }
+  body.mobil-sigdirma .race-block table:not(.top12-table):not(.top12-mini) thead th:nth-child(4) { width: 16%; }
+  body.mobil-sigdirma .race-block table.top12-mini thead th { font-size: clamp(0.625rem, 1.6vw, 0.75rem); }
+  body.mobil-sigdirma .race-block table.top12-mini thead th:nth-child(1) { width: 9%; }
+  body.mobil-sigdirma .race-block table.top12-mini thead th:nth-child(2) { width: 55%; }
+  body.mobil-sigdirma .race-block table.top12-mini thead th:nth-child(3) { width: 18%; }
+  body.mobil-sigdirma .race-block table.top12-mini thead th:nth-child(4) { width: 18%; }
+}

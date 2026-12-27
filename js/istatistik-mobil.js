@@ -30,4 +30,15 @@
       });
     }
   });
+  if (document.body.classList.contains('mobil-sigdirma')) {
+    Array.prototype.forEach.call(document.querySelectorAll('table.style'), function (t) {
+      var ths = Array.prototype.map.call(t.querySelectorAll('thead th'), thMetni);
+      if (!ths.length) return;
+      Array.prototype.forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
+        Array.prototype.forEach.call(tr.cells, function (td, i) {
+          if (ths[i]) td.setAttribute('data-label', ths[i]);
+        });
+      });
+    });
+  }
 })();

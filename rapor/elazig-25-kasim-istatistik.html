@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,7 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
+
   <div class="page">
   <main>
 <h1>Elazığ 25 Kasım 2026 İstatistik ve Galoplar</h1>
@@ -203,52 +199,7 @@
 <div class="table-wrap"><table><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">9. Koşu - 1200 m - KUM - ŞARTLI 5/DH&#214;W</caption><thead><tr><th scope="col">At</th><th scope="col">Geçiş</th><th scope="col">Son Start</th><th scope="col">Antrenör</th><th scope="col">Antrenör Geçiş Karnesi</th><th scope="col">Dikkat</th></tr></thead><tbody><tr><td>2-YALNIZ TURBO</td><td>Mesafe → Sprint (1200m)</td><td>18.11.2026 ELAZIG 2000m S=7</td><td>K.TAŞDEMİR</td><td><strong>24/1 = %4.2</strong>; İlk3: <strong>24/1 = %4.2</strong></td><td>-</td></tr><tr><td>4-OĞLUMBENİM</td><td>Mesafe → Sprint (1200m)</td><td>14.11.2026 DIYARBAKIR 2000m S=8</td><td>Z.AKDEMİR</td><td><strong>87/10 = %11.5</strong>; İlk3: <strong>87/24 = %27.6</strong></td><td>-</td></tr><tr><td>10-BİRÇETİN</td><td>Mesafe → Sprint (1200m)</td><td>18.11.2026 ELAZIG 2000m S=8</td><td>A.IŞIK</td><td><strong>14/0 = %0.0</strong>; İlk3: <strong>14/3 = %21.4</strong></td><td>-</td></tr><tr><td>14-BAY UĞUR</td><td>Mesafe → Sprint (1200m)</td><td>18.11.2026 ELAZIG 2000m S=12</td><td>R.BECENE</td><td><strong>8/0 = %0.0</strong>; İlk3: <strong>8/2 = %25.0</strong></td><td>-</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
+
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

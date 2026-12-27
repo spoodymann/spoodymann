@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Istatistik raporlarina Hallmark almanac gorunumunu uygular.
+"""Istatistik raporlarina Hallmark almanac gorunumunu ve mobil tablo duzenini uygular.
 
 Kullanim: python scripts/istatistik-gorunum.py [rapor-klasoru]
 Idempotent: ayni dosyaya tekrar calistirmak sonucu degistirmez.
@@ -27,6 +27,11 @@ SECTION_MAP = {
 }
 
 UNIT = re.compile(r'\d+\s*m:\s*\d+/\d+|\d{2,3}:\s*\d+\.\d+')
+ZOOM_BAR = re.compile(r'[ \t]*<div class="zoom-bar">.*?</div>[ \t]*\n?', re.S)
+ZOOM_SCRIPT = re.compile(r'[ \t]*<script>\s*\(function \(\) \{\s*var MIN = 0\.25, MAX = 3;.*?</script>[ \t]*\n?', re.S)
+MOBIL_STYLE = re.compile(r'[ \t]*<style id="mobil-sigdirma">.*?</style>[ \t]*\n?', re.S)
+MOBIL_SCRIPT_ESKI = re.compile(r'[ \t]*<script>\s*/\* Örnek: yalnızca bu sayfa için.*?</script>[ \t]*\n?', re.S)
+MOBIL_JS = '<script src="../js/istatistik-mobil.js" defer></script>'
 
 
 def tr_lower(s):
@@ -69,6 +74,11 @@ def clean_block(html, cls):
 
 
 def redesign(html):
+    # zoom paneli ve eski zoom scripti kaldirilir; mobil tablo duzeni ortak JS ile calisir
+    html = ZOOM_BAR.sub('', html)
+    html = ZOOM_SCRIPT.sub('', html)
+    html = MOBIL_STYLE.sub('', html)
+    html = MOBIL_SCRIPT_ESKI.sub('', html)
     # eski rapor CSS'i ve paylas/yorum CSS'leri tek dosyaya devredilir
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/rapor/[0-9a-f]+\.css">\s*', '', html)
     html = re.sub(r'<link rel="stylesheet" href="\.\./css/yorum\.css">\s*', '', html)
@@ -76,6 +86,8 @@ def redesign(html):
     if 'rapor-istatistik.css' not in html:
         html = html.replace('</head>',
                             '<link rel="stylesheet" href="../css/rapor-istatistik.css">\n</head>')
+    if 'js/istatistik-mobil.js' not in html:
+        html = html.replace('</head>', MOBIL_JS + '\n</head>')
     # nav/footer: inline renkleri ve orta noktalari temizle
     html = re.sub(r'<div style="[^"]*background:#eef5ff[^"]*">', '<div class="r-nav">', html)
     html = re.sub(r'<div style="[^"]*font:11px[^"]*">', '<div class="r-foot">', html)

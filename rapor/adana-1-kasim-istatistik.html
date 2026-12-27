@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,7 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
+
   <div class="page">
   <main>
 <h1>Adana 1 Kasım 2026 İstatistik ve Galoplar</h1>
@@ -189,52 +185,7 @@
 <div class="table-wrap"><table><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">8. Koşu - 1200 m - SENTETİK - ŞARTLI 19</caption><thead><tr><th scope="col">#</th><th scope="col">At</th><th scope="col">Jokey / Antrenör</th><th scope="col">Koşu / Kazanç</th></tr></thead><tbody><tr><td>1</td><td>6-SON OF KEREM</td><td>F.S.M.SANSAR / T.TÜRKMEN</td><td><strong>12/3 = %25.0</strong></td></tr><tr><td>2</td><td>10-TIMEWAY</td><td>E.ÇANKAYA / C.DEMİR</td><td><strong>52/10 = %19.2</strong></td></tr><tr><td>3</td><td>7-LAS WEGAS</td><td>MÜS.ÇELİK / ADN.POLAT</td><td><strong>51/7 = %13.7</strong></td></tr><tr><td>4</td><td>9-BAŞIMIN BELASI</td><td>N.DEMİR / A.DİNÇ</td><td><strong>57/5 = %8.8</strong></td></tr><tr><td>5</td><td>15-ROYAL SPIRIT</td><td>M.G.ARSLAN / M.ATAL</td><td><strong>15/1 = %6.7</strong></td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
+
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

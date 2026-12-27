@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,7 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
+
   <div class="page">
   <main>
 <h1>İstanbul 28 Kasım 2026 İstatistik ve Galoplar</h1>
@@ -211,52 +207,7 @@
 <div class="table-wrap"><table><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">9. Koşu - 1400 m - SENTETİK - SATIŞ 2/DH&#214;W</caption><thead><tr><th scope="col">At</th><th scope="col">Geçiş</th><th scope="col">Son Start</th><th scope="col">Antrenör</th><th scope="col">Antrenör Geçiş Karnesi</th><th scope="col">Dikkat</th></tr></thead><tbody><tr><td>8-TARLABAŞI</td><td>Mesafe → Sprint (1400m)</td><td>13.11.2026 ISTANBUL 2200m S=6</td><td>BET.YILDIRIM</td><td><strong>19/0 = %0.0</strong>; İlk3: <strong>19/4 = %21.1</strong></td><td>-</td></tr><tr><td>10-KAFKAESQUE</td><td>Mesafe → Sprint (1400m)</td><td>18.11.2026 ISTANBUL 2000m S=6</td><td>H.BOYRAZ</td><td><strong>21/4 = %19.0</strong>; İlk3: <strong>21/7 = %33.3</strong></td><td>-</td></tr><tr><td>12-SİYAH KUŞ</td><td>Mesafe → Sprint (1400m)</td><td>06.11.2026 ISTANBUL 2000m S=11</td><td>M.ANAT</td><td><strong>4/1 = %25.0</strong>; İlk3: <strong>4/3 = %75.0</strong></td><td>-</td></tr><tr><td>13-LEONİDAS</td><td>Mesafe → Sprint (1400m)</td><td>13.11.2026 ISTANBUL 2200m S=8</td><td>B.ÇAPKIN</td><td><strong>11/2 = %18.2</strong>; İlk3: <strong>11/5 = %45.5</strong></td><td>-</td></tr><tr><td>15-EGETAY</td><td>Mesafe → Sprint (1400m)</td><td>21.11.2026 ISTANBUL 2000m S=9</td><td>E.USLU</td><td><strong>83/3 = %3.6</strong>; İlk3: <strong>83/25 = %30.1</strong></td><td>-</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
+
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

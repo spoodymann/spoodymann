@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,6 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
   <div class="page">
   <main>
 <h1>Şanlıurfa 21 Aralık 2026 İstatistik ve Galoplar</h1>
@@ -206,52 +201,6 @@
 <div class="table-wrap signal-table-wrap"><table class="signal-table"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Değişen antrenör ve jokey tercihi</caption><thead><tr><th scope="col">Pist /<br>Koşu</th><th scope="col">At</th><th scope="col">Sinyal</th><th scope="col">Son<br>Hız<br>(Sıra)</th><th scope="col">Antrenör<br>(yeni)</th><th scope="col">Jokey</th><th scope="col">J/A<br>Kombinasyon</th><th scope="col">Jokey<br>Toplam<br>Galibiyeti</th><th scope="col">Jokey<br>14<br>Gün<br>Galibiyeti</th><th scope="col">Jokey<br>30<br>Gün<br>Galibiyeti</th><th scope="col">Jokey<br>90<br>Gün<br>Galibiyeti</th></tr></thead><tbody><tr><td>Şanlıurfa 2</td><td>9-WAR COMANDER</td><td>1. koşu (yeni antrenör)</td><td>64(6)</td><td>M.GÜNDÜZ</td><td>İ.AKYAVUZ (8)</td><td><strong>52/11 = %21,2</strong></td><td>580</td><td>8</td><td>16</td><td>48</td></tr><tr><td>Şanlıurfa 3</td><td>8-GÖKAYKIZ</td><td>1. koşu (yeni antrenör)</td><td>31(6)</td><td>E.AÇMAZ</td><td>R.DOĞAN (0)</td><td><strong>20/5 = %25,0</strong></td><td>22</td><td>0</td><td>0</td><td>6</td></tr><tr><td>Şanlıurfa 5</td><td>1-NOW SEE ME</td><td>1. koşu (yeni antrenör)</td><td>47(4)</td><td>C.SUBAY</td><td>F.YARDIMCI (1)</td><td><strong>1/1 = %100,0</strong></td><td>650</td><td>6</td><td>12</td><td>33</td></tr><tr><td>Şanlıurfa 7</td><td>1-MAN OF VICTORY</td><td>1. koşu (yeni antrenör)</td><td>90(1)</td><td>M.K.ÇİZİK</td><td>İ.AKYAVUZ (1)</td><td><strong>12/3 = %25,0</strong></td><td>580</td><td>8</td><td>16</td><td>48</td></tr><tr><td>Şanlıurfa 8</td><td>2-TAM BİR SAVAŞÇI</td><td>1. koşu (yeni antrenör)</td><td>70(2)</td><td>M.K.ÇİZİK</td><td>F.YARDIMCI (1)</td><td><strong>4/1 = %25,0</strong></td><td>650</td><td>6</td><td>12</td><td>33</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

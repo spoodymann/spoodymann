@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,7 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
+
   <div class="page">
   <main>
 <h1>Bursa 23 Kasım 2026 İstatistik ve Galoplar</h1>
@@ -213,52 +209,7 @@
 <div class="table-wrap"><table><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">9. Koşu - 1400 m - KUM - Handikap 14 /H2</caption><thead><tr><th scope="col">At</th><th scope="col">Geçiş</th><th scope="col">Son Start</th><th scope="col">Antrenör</th><th scope="col">Antrenör Geçiş Karnesi</th><th scope="col">Dikkat</th></tr></thead><tbody><tr><td>1-MY CHAKRA</td><td>Mesafe → Sprint (1400m)</td><td>10.11.2026 KOCAELI 1900m S=2</td><td>Y.ÖZTAŞ</td><td><strong>21/1 = %4.8</strong>; İlk3: <strong>21/3 = %14.3</strong></td><td>-</td></tr><tr><td>3-RISING PEARL</td><td>Mesafe → Sprint (1400m)</td><td>06.11.2026 BURSA 2000m S=4</td><td>A.E.AVCI</td><td><strong>12/1 = %8.3</strong>; İlk3: <strong>12/5 = %41.7</strong></td><td>-</td></tr><tr><td>6-HAMMERWICH</td><td>Mesafe → Sprint (1400m)</td><td>10.11.2026 KOCAELI 1900m S=3</td><td>T.ÇEKİCİ</td><td><strong>43/2 = %4.7</strong>; İlk3: <strong>43/11 = %25.6</strong></td><td>-</td></tr><tr><td>8-VISERRA</td><td>Mesafe → Sprint (1400m)</td><td>10.11.2026 KOCAELI 1900m S=11</td><td>F.KIRAN</td><td><strong>52/2 = %3.8</strong>; İlk3: <strong>52/11 = %21.2</strong></td><td>-</td></tr><tr><td>9-ERİKDALI</td><td>Mesafe → Sprint (1400m)</td><td>30.10.2026 BURSA 2000m S=7</td><td>K.KAYALIK</td><td><strong>16/1 = %6.2</strong>; İlk3: <strong>16/4 = %25.0</strong></td><td>-</td></tr><tr><td>10-GONE WITH STORM</td><td>Mesafe → Sprint (1400m)</td><td>09.11.2026 BURSA 1900m S=1</td><td>MEH.DEMİR</td><td><strong>10/0 = %0.0</strong>; İlk3: <strong>10/2 = %20.0</strong></td><td>-</td></tr><tr><td>11-YAĞIZ BİKE</td><td>Mesafe → Sprint (1400m)</td><td>06.11.2026 BURSA 2000m S=3</td><td>İ.KIZILDAĞ</td><td><strong>9/0 = %0.0</strong>; İlk3: <strong>9/1 = %11.1</strong></td><td>-</td></tr><tr><td>12-GECE İZ</td><td>Mesafe → Sprint (1400m)</td><td>26.05.2026 KOCAELI 2000m S=6</td><td>A.R.AYDIN</td><td><strong>16/0 = %0.0</strong>; İlk3: <strong>16/2 = %12.5</strong></td><td>-</td></tr><tr><td>13-FLOWING FLOOD</td><td>Mesafe → Sprint (1400m)</td><td>28.08.2026 BURSA 2100m S=5</td><td>K.ŞENGEL</td><td><strong>78/3 = %3.8</strong>; İlk3: <strong>78/14 = %17.9</strong></td><td>-</td></tr><tr><td>16-BLUE WAVE</td><td>Mesafe → Sprint (1400m)</td><td>06.11.2026 BURSA 2000m S=6</td><td>S.ÖNDER</td><td><strong>38/1 = %2.6</strong>; İlk3: <strong>38/8 = %21.1</strong></td><td>-</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
+
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

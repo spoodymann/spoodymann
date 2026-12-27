@@ -26,16 +26,19 @@ Log '=== Kilit Yaris gorev baslangici ==='
 Log ("Ana Beyer yolu: " + 'C:\Users\Monster\OneDrive\Desktop\beyer raporu')
 Log ("Driver: $driver")
 
-# Cumartesi 22:00: ana akis 23:59'a alindi. Kilit yarisi da 23:59 tam
-# akisinin sonunda (-Zorla) calisir; 22:00'de yarinin programi henuz yok.
-if (-not $Zorla -and (Get-Date).DayOfWeek -eq 'Saturday') {
-    Log 'Cumartesi: 22:00 kilit yaris gorevi atlandi (23:59 tam akisinda calisacak).'
-    exit 0
-}
-
 # Ana Beyer gorevini bekle (max 6 saat).
 $beyerName = 'TJK Gunluk Beyer Sonuc ve Program'
 $beyerProgramsDir = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs'
+
+# Cumartesi 22:00: YALNIZ bugun Diyarbakir yarisi varsa ana akis 23:59'a
+# alinir. Kilit yarisi da 23:59 tam akisinin sonunda (-Zorla) calisir;
+# 22:00'de yarinin programi henuz yok. Diyarbakir yarisi yoksa normal 22:00
+# akisi gecerlidir ve kilit yarisi 22:00'de calisir.
+$todayPrograms = Join-Path $beyerProgramsDir ((Get-Date).ToString('yyyy-MM-dd') + '_diyarbakir_program_report.csv')
+if (-not $Zorla -and (Get-Date).DayOfWeek -eq 'Saturday' -and (Test-Path -LiteralPath $todayPrograms)) {
+    Log 'Cumartesi: Diyarbakir yarisi var, 22:00 kilit yaris gorevi atlandi (23:59 tam akisinda calisacak).'
+    exit 0
+}
 $deadline = (Get-Date).AddHours(6)
 if ($Tarih -ne '') { $target = $Tarih } else { $target = (Get-Date).AddDays(1).ToString('yyyy-MM-dd') }
 $beyerSeenRunning = $false

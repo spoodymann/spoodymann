@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,7 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
+
   <div class="page">
   <main>
 <h1>Adana 22 Kasım 2026 İstatistik ve Galoplar</h1>
@@ -200,52 +196,7 @@
 <div class="table-wrap"><table><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">8. Koşu - 1900 m - SENTETİK - Handikap 14 /H1</caption><thead><tr><th scope="col">At</th><th scope="col">Geçiş</th><th scope="col">Son Start</th><th scope="col">Antrenör</th><th scope="col">Antrenör Geçiş Karnesi</th><th scope="col">Dikkat</th></tr></thead><tbody><tr><td>3-AKIN BEYLİ</td><td>Sprint → Mesafe (1900m)</td><td>03.11.2026 ADANA 1300m S=6</td><td>C.KARATAŞ</td><td><strong>32/6 = %18.8</strong>; İlk3: <strong>32/14 = %43.8</strong></td><td>-</td></tr><tr><td>6-MAMDANI</td><td>Sprint → Mesafe (1900m)</td><td>17.11.2026 ADANA 1200m S=1</td><td>Y.C. KARATOPRAK</td><td><strong>18/2 = %11.1</strong>; İlk3: <strong>18/3 = %16.7</strong></td><td>-</td></tr><tr><td>8-MYBOYFRIEND</td><td>Sprint → Mesafe (1900m)</td><td>17.11.2026 ADANA 1200m S=6</td><td>Ş.AYDEMİR</td><td><strong>78/12 = %15.4</strong>; İlk3: <strong>78/27 = %34.6</strong></td><td>-</td></tr><tr><td>10-YOU AND ME</td><td>Sprint → Mesafe (1900m)</td><td>08.11.2026 ADANA 1400m S=9</td><td>M.ATAL</td><td><strong>33/6 = %18.2</strong>; İlk3: <strong>33/10 = %30.3</strong></td><td>-</td></tr><tr><td>13-DEEP GIRL</td><td>Sprint → Mesafe (1900m)</td><td>03.11.2026 ADANA 1300m S=5</td><td>M.ALAÇAM</td><td><strong>8/1 = %12.5</strong>; İlk3: <strong>8/2 = %25.0</strong></td><td>-</td></tr><tr><td>15-KARACI</td><td>Sprint → Mesafe (1900m)</td><td>20.10.2026 ADANA 1200m S=8</td><td>K.TAŞDEMİR</td><td><strong>23/1 = %4.3</strong>; İlk3: <strong>23/2 = %8.7</strong></td><td>-</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
+
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

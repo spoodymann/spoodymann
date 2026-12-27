@@ -100,6 +100,7 @@
 }
 </script>
 <!-- /spoody-ld -->
+<script src="../js/istatistik-mobil.js" defer></script>
 </head>
 <body>
 <!-- spoody-nav -->
@@ -114,12 +115,6 @@
 <span> / </span>
 <a href="hiz-figur-rehberi.html">Hız Figürü Nedir?</a>
 </div>
-  <div class="zoom-bar">
-    <button type="button" onclick="setZoom(-0.15)" aria-label="Küçült">−</button>
-    <span class="zoom-label" id="zoomLabel">100%</span>
-    <button type="button" onclick="setZoom(0.15)" aria-label="Büyüt">+</button>
-    <button type="button" onclick="resetZoom()" aria-label="Sığdır">0</button>
-  </div>
   <div class="page">
   <main>
 <h1>Bursa 21 Aralık 2026 İstatistik ve Galoplar</h1>
@@ -187,52 +182,6 @@
 <div class="table-wrap signal-table-wrap"><table class="signal-table"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Değişen antrenör ve jokey tercihi</caption><thead><tr><th scope="col">Pist /<br>Koşu</th><th scope="col">At</th><th scope="col">Sinyal</th><th scope="col">Son<br>Hız<br>(Sıra)</th><th scope="col">Antrenör<br>(yeni)</th><th scope="col">Jokey</th><th scope="col">J/A<br>Kombinasyon</th><th scope="col">Jokey<br>Toplam<br>Galibiyeti</th><th scope="col">Jokey<br>14<br>Gün<br>Galibiyeti</th><th scope="col">Jokey<br>30<br>Gün<br>Galibiyeti</th><th scope="col">Jokey<br>90<br>Gün<br>Galibiyeti</th></tr></thead><tbody><tr><td>Bursa 4</td><td>1-SERTESEN</td><td>1. koşu (yeni antrenör)</td><td>57(3)</td><td>B.ATAY</td><td>A.İNCİ (2)</td><td><strong>10/2 = %20,0</strong></td><td>185</td><td>0</td><td>0</td><td>11</td></tr><tr><td>Bursa 5</td><td>9-IŞIK GECE</td><td>1. koşu (yeni antrenör)</td><td>22(9)</td><td>V.TURAN</td><td>M.ÇİÇEK (0)</td><td><strong>3/1 = %33,3</strong></td><td>572</td><td>5</td><td>11</td><td>34</td></tr></tbody></table></div>
   </main>
   </div>
-  <script>
-    (function () {
-      var MIN = 0.25, MAX = 3;
-      var page = document.querySelector('.page');
-      var label = document.getElementById('zoomLabel');
-      function load() {
-        try { return Number(localStorage.getItem('istatistikReportZoom') || '1'); }
-        catch (e) { return 1; }
-      }
-      function save(v) {
-        try { localStorage.setItem('istatistikReportZoom', v.toFixed(2)); }
-        catch (e) {}
-      }
-      function naturalWidth() {
-        page.style.setProperty('--report-zoom', '1');
-        var w = document.documentElement.scrollWidth;
-        return w;
-      }
-      var reportZoom = 1;
-      function applyZoom() {
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        page.style.setProperty('--report-zoom', reportZoom.toFixed(2));
-        label.textContent = Math.round(reportZoom * 100) + '%';
-        save(reportZoom);
-      }
-      function fitToViewport() {
-        var w = naturalWidth();
-        var vw = window.innerWidth;
-        reportZoom = (vw / w) < 1 ? (vw / w) : 1;
-        reportZoom = Math.max(MIN, Math.min(MAX, reportZoom));
-        applyZoom();
-      }
-      window.setZoom = function (d) { reportZoom = Math.max(MIN, Math.min(MAX, (Number.isFinite(reportZoom) ? reportZoom : 1) + d)); applyZoom(); };
-      window.resetZoom = function () { fitToViewport(); };
-      var stored = load();
-      if (stored > 1.001) {
-        reportZoom = stored;
-        applyZoom();
-      } else {
-        fitToViewport();
-      }
-      window.addEventListener('resize', function () {
-        if (reportZoom <= 1.001) { fitToViewport(); }
-      });
-    })();
-  </script>
 <!-- spoody-paylas -->
 <div class="spoody-paylas" aria-label="Bu raporu paylaş">
   <span class="spoody-paylas__etiket">Paylaş</span>

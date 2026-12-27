@@ -436,3 +436,47 @@ table.signal-table tbody td:nth-child(3) strong { font-variant-numeric: tabular-
   table.signal-table thead th:nth-child(3),
   table.signal-table tbody td:nth-child(3) { width: 9%; }
 }
+
+/* Mobil (<=48rem): tablolar ekrana sigar, yatay kaydirma olmaz. Genis tablolar kart gorunumune doner. */
+@media (max-width: 48rem) {
+  .table-wrap { overflow-x: visible; margin-bottom: var(--space-lg); }
+  table { min-width: 0; width: 100%; table-layout: fixed; font-size: clamp(0.6875rem, 2.9vw, 0.8125rem); line-height: 1.4; }
+  thead th { white-space: normal; overflow-wrap: break-word; hyphens: none; padding: clamp(3px, 1vw, 6px) clamp(2px, 0.8vw, 5px); font-size: clamp(0.625rem, 1.6vw, 0.75rem); line-height: 1.2; vertical-align: bottom; }
+  tbody td { font-size: inherit; padding: clamp(3px, 1vw, 6px) clamp(2px, 0.8vw, 5px); overflow-wrap: break-word; hyphens: none; }
+  td.nw { white-space: normal; }
+  .table-wrap th:first-child, .table-wrap td:first-child { position: static; border-right: 0; }
+
+  .t-galop thead th:nth-child(1) { width: 27%; }
+  .t-galop thead th:nth-child(2) { width: 35%; }
+  .t-galop thead th:nth-child(3) { width: 18%; }
+  .t-galop thead th:nth-child(4) { width: 20%; }
+  .t-ara thead th:nth-child(1) { width: 25%; }
+  .t-ara thead th:nth-child(2) { width: 33%; }
+  .t-ara thead th:nth-child(3) { width: 21%; }
+  .t-ara thead th:nth-child(4) { width: 21%; }
+  .t-ja thead th:nth-child(1) { width: 7%; }
+  .t-ja thead th:nth-child(2) { width: 32%; }
+  .t-ja thead th:nth-child(3) { width: 31%; }
+  .t-ja thead th:nth-child(4) { width: 30%; }
+  .t-eslesme thead th:nth-child(1) { width: 27%; }
+  .t-eslesme thead th:nth-child(2) { width: 30%; }
+  .t-eslesme thead th:nth-child(3) { width: 20%; }
+  .t-eslesme thead th:nth-child(4) { width: 23%; }
+  .t-pist thead th:nth-child(1) { width: 11%; }
+  .t-pist thead th:nth-child(2) { width: 8%; }
+  .t-pist thead th:nth-child(3) { width: 22%; }
+  .t-pist thead th:nth-child(4) { width: 23%; }
+  .t-pist thead th:nth-child(5) { width: 18%; }
+  .t-pist thead th:nth-child(6) { width: 18%; }
+
+  table.signal-table, table.t-mesafe { display: block; border-collapse: separate; font-size: clamp(0.75rem, 2.6vw, 0.8125rem); }
+  table.signal-table thead, table.t-mesafe thead { display: none; }
+  table.signal-table tbody, table.t-mesafe tbody { display: block; }
+  table.signal-table tbody tr, table.t-mesafe tbody tr { display: block; margin-bottom: 10px; border: 1px solid var(--color-rule); background: var(--color-sheet); }
+  table.signal-table tbody tr:nth-child(even), table.t-mesafe tbody tr:nth-child(even) { background: var(--color-sheet); }
+  table.signal-table tbody td, table.t-mesafe tbody td { position: relative; display: block; width: 100%; padding: 5px 8px 5px calc(42% + 8px); border-bottom: 1px solid var(--color-rule); text-align: right; }
+  table.signal-table tbody td:nth-child(3), table.t-mesafe tbody td:nth-child(3) { width: 100%; text-align: right; }
+  table.signal-table tbody td:first-child, table.t-mesafe tbody td:first-child { position: relative; }
+  table.signal-table tbody td:last-child, table.t-mesafe tbody td:last-child { border-bottom: 0; }
+  table.signal-table tbody td::before, table.t-mesafe tbody td::before { content: attr(data-label); position: absolute; left: 8px; top: 5px; width: 42%; padding-right: 10px; font-family: var(--font-display); font-size: 0.625rem; font-weight: 600; line-height: 1.5; color: var(--color-muted); text-align: left; }
+}

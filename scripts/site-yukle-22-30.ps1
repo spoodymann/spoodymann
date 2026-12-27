@@ -31,19 +31,18 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $RaporDir = Join-Path $RepoRoot 'rapor'
 $NoBom = New-Object Text.UTF8Encoding($false)
 
-# ---------- 0a. Cumartesi 22:05 yuklemesini atla (yalniz Diyarbakir yarisi varsa) ----------
-# Cumartesi gunu Diyarbakir yarisi varsa ana akis 23:59'a alinir; site yuklemesi
-# tam akis sonunda (23:59 gorevi -> --saturday-full --site-upload, -Force ile) yapilir.
-# Diyarbakir yarisi yoksa normal 22:05 yuklemesi calisir.
+# ---------- 0a. Cumartesi 22:05 yuklemesini atla (her Cumartesi) ----------
+# Cumartesi gunu 22:00 ana akis her zaman atlanir; tam akis 23:59'da baslar
+# (kullanici kurali 28.12.2026). Site yuklemesi tam akis sonunda (-Force ile) yapilir.
 # -Force ile cagrildiginda (Cumartesi tam akisindan) atlanmaz.
 if (-not $Force -and -not $WhatIf -and $Tarih -eq '' -and (Get-Date).DayOfWeek -eq 'Saturday') {
-    $diyCsv = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs\' + (Get-Date).ToString('yyyy-MM-dd') + '_diyarbakir_program_report.csv'
-    if (Test-Path -LiteralPath $diyCsv) {
-        Write-Output "Cumartesi (Diyarbakir yarisi var): 22:05 site yukleme atlandi (23:59 tam akis sonrasi yuklenecek)."
-        exit 0
-    }
-    Write-Output "Cumartesi (Diyarbakir yarisi yok): 22:05 site yuklemesi normal calisiyor."
+    Write-Output "Cumartesi: 22:05 site yukleme atlandi (23:59 tam akis sonrasi yuklenecek)."
+    exit 0
 }
+
+# Beklenen hedef gun: bu script baslarken hesaplanir (gece yarisini gecen
+# bekleme/yukleme olsa bile hedef gun kaymaz). 22:05 -> yarinin raporlari.
+$VarsayilanHedefIso = if ($Tarih -ne '') { '' } else { (Get-Date).AddDays(1).ToString('yyyy-MM-dd') }
 
 # ---------- 0. Zincirleme: 22:00 gorevleri bitmeden baslama ----------
 $OndeGorevler = @(
@@ -52,7 +51,7 @@ $OndeGorevler = @(
     '\TJKGunlukRapor_2200',
     '\GidisatOtomasyonGunluk2200'
 )
-$BeklemeSureSn = 120 * 60   # en fazla 2 saat bekle (22:05 -> 00:05)
+$BeklemeSureSn = 180 * 60   # en fazla 3 saat bekle (22:05 -> 01:05)
 $KontrolAralikSn = 60
 $baslangic = Get-Date
 while ($true) {
@@ -68,7 +67,7 @@ while ($true) {
         break
     }
     if (((Get-Date) - $baslangic).TotalSeconds -ge $BeklemeSureSn) {
-        Write-Output "UYARI: zaman asimi (2 saat) - hala calisan: $($calisan -join ', '). Eksiksizlik kilidi eksikleri yakalayacak."
+        Write-Output "UYARI: zaman asimi (3 saat) - hala calisan: $($calisan -join ', '). Eksiksizlik kilidi eksikleri yakalayacak."
         break
     }
     Write-Output "Bekleniyor... calisan onde-gorev: $($calisan -join ', ') ($(Get-Date -Format 'HH:mm:ss'))"
@@ -284,9 +283,9 @@ if (Test-Path $SrcBeyer) {
         }
     }
     if ($HedefIso -eq '') {
-        if ($tarihler.Count -eq 0) { Write-Output 'HATA: kaynak klasorlerde tarihli rapor bulunamadi.'; exit 1 }
-        $enYeni = ($tarihler | Sort-Object -Descending | Select-Object -First 1)
-        $HedefIso = $enYeni.Substring(0,4) + '-' + $enYeni.Substring(4,2) + '-' + $enYeni.Substring(6,2)
+        # 28.12.2026: "en yeni kaynak tarihi" yerine beklenen rapor gunu (yarin).
+        # Boylece kaynaklar eski gunden kalmissa yanlis gun yuklenmez.
+        $HedefIso = $VarsayilanHedefIso
     }
 $Hedef = [datetime]::ParseExact($HedefIso, 'yyyy-MM-dd', $null)
 $SpoodyAd = ($Hedef -ge [datetime]'2026-12-27')

@@ -31,14 +31,18 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $RaporDir = Join-Path $RepoRoot 'rapor'
 $NoBom = New-Object Text.UTF8Encoding($false)
 
-# ---------- 0a. Cumartesi 22:05 yuklemesini atla ----------
-# Cumartesi gunu ana akis 23:59'a alindi; site yuklemesi tam akis sonunda
-# (23:59 gorevi -> --saturday-full --site-upload, -Force ile) yapilir.
+# ---------- 0a. Cumartesi 22:05 yuklemesini atla (her Cumartesi) ----------
+# Cumartesi gunu 22:00 ana akis her zaman atlanir; tam akis 23:59'da baslar
+# (kullanici kurali 28.12.2026). Site yuklemesi tam akis sonunda (-Force ile) yapilir.
 # -Force ile cagrildiginda (Cumartesi tam akisindan) atlanmaz.
 if (-not $Force -and -not $WhatIf -and $Tarih -eq '' -and (Get-Date).DayOfWeek -eq 'Saturday') {
     Write-Output "Cumartesi: 22:05 site yukleme atlandi (23:59 tam akis sonrasi yuklenecek)."
     exit 0
 }
+
+# Beklenen hedef gun: bu script baslarken hesaplanir (gece yarisini gecen
+# bekleme/yukleme olsa bile hedef gun kaymaz). 22:05 -> yarinin raporlari.
+$VarsayilanHedefIso = if ($Tarih -ne '') { '' } else { (Get-Date).AddDays(1).ToString('yyyy-MM-dd') }
 
 # ---------- 0. Zincirleme: 22:00 gorevleri bitmeden baslama ----------
 $OndeGorevler = @(
@@ -47,7 +51,7 @@ $OndeGorevler = @(
     '\TJKGunlukRapor_2200',
     '\GidisatOtomasyonGunluk2200'
 )
-$BeklemeSureSn = 120 * 60   # en fazla 2 saat bekle (22:05 -> 00:05)
+$BeklemeSureSn = 180 * 60   # en fazla 3 saat bekle (22:05 -> 01:05)
 $KontrolAralikSn = 60
 $baslangic = Get-Date
 while ($true) {
@@ -63,7 +67,7 @@ while ($true) {
         break
     }
     if (((Get-Date) - $baslangic).TotalSeconds -ge $BeklemeSureSn) {
-        Write-Output "UYARI: zaman asimi (2 saat) - hala calisan: $($calisan -join ', '). Eksiksizlik kilidi eksikleri yakalayacak."
+        Write-Output "UYARI: zaman asimi (3 saat) - hala calisan: $($calisan -join ', '). Eksiksizlik kilidi eksikleri yakalayacak."
         break
     }
     Write-Output "Bekleniyor... calisan onde-gorev: $($calisan -join ', ') ($(Get-Date -Format 'HH:mm:ss'))"
@@ -279,11 +283,12 @@ if (Test-Path $SrcBeyer) {
         }
     }
     if ($HedefIso -eq '') {
-        if ($tarihler.Count -eq 0) { Write-Output 'HATA: kaynak klasorlerde tarihli rapor bulunamadi.'; exit 1 }
-        $enYeni = ($tarihler | Sort-Object -Descending | Select-Object -First 1)
-        $HedefIso = $enYeni.Substring(0,4) + '-' + $enYeni.Substring(4,2) + '-' + $enYeni.Substring(6,2)
+        # 28.12.2026: "en yeni kaynak tarihi" yerine beklenen rapor gunu (yarin).
+        # Boylece kaynaklar eski gunden kalmissa yanlis gun yuklenmez.
+        $HedefIso = $VarsayilanHedefIso
     }
 $Hedef = [datetime]::ParseExact($HedefIso, 'yyyy-MM-dd', $null)
+$SpoodyAd = ($Hedef -ge [datetime]'2026-12-27')
 $gun = $Hedef.Day.ToString()
 $ayNo = $Hedef.ToString('MM')
 $hedefAy = $AyDosya[$ayNo]
@@ -340,6 +345,15 @@ function KopyalaRapor([string]$kaynak, [string]$hedefAd, [switch]$BeyerTemizle) 
             if ($parcalar[$i] -notmatch '^<div class="mesafe-fark-note">') {
                 $parcalar[$i] = $parcalar[$i] -replace 'Beyer\s+(\d+)', '$1'
                 $parcalar[$i] = $parcalar[$i] -replace ' Beyer ', ' '
+                if ($SpoodyAd) {
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürü \(Beyer\)', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız Figürü', 'Spoody Figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız figürü', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürü', 'Spoody figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız Figürleri', 'Spoody Figürü'
+                    $parcalar[$i] = $parcalar[$i] -replace 'Hız figürleri', 'Spoody figürleri'
+                    $parcalar[$i] = $parcalar[$i] -replace 'hız figürleri', 'Spoody figürleri'
+                }
             }
         }
         $t = $parcalar -join ''
@@ -534,6 +548,7 @@ foreach ($is in $isList) {
 
 # ---------- 4. Degerlendirme (onceki gun) ----------
 $Onceki = $Hedef.AddDays(-1)
+$OncekiSpoodyAd = ($Onceki -ge [datetime]'2026-12-27')
 $oncekiIso = $Onceki.ToString('yyyy-MM-dd')
 $oncekiGun = $Onceki.Day.ToString()
 $oncekiAyDosya = $AyDosya[$Onceki.ToString('MM')]
@@ -560,7 +575,7 @@ if ($degerKart.Count -eq 0) { Write-Output "UYARI: $oncekiIso icin degerlendirme
 
 # ---------- 4b. Rapor SEO (title/H1/meta/canonical + ic linkler) ----------
 $seoBetik = Join-Path $RepoRoot 'scripts\rapor-seo.ps1'
-if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $seoBetik) -and $yeniDosyalar.Count -gt 0) {
     try {
         & $seoBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {
@@ -572,7 +587,7 @@ if (Test-Path $seoBetik -and $yeniDosyalar.Count -gt 0) {
 
 # ---------- 4b2. Rapor CSS disari tasima ----------
 $cssBetik = Join-Path $RepoRoot 'scripts\rapor-css-disari.ps1'
-if (Test-Path $cssBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $cssBetik) -and $yeniDosyalar.Count -gt 0) {
     try {
         & $cssBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {
@@ -582,7 +597,7 @@ if (Test-Path $cssBetik -and $yeniDosyalar.Count -gt 0) {
 
 # ---------- 4c. Rapor OG gorselleri ----------
 $ogBetik = Join-Path $RepoRoot 'scripts\og-uret.ps1'
-if (Test-Path $ogBetik -and $yeniDosyalar.Count -gt 0) {
+if ((Test-Path $ogBetik) -and $yeniDosyalar.Count -gt 0) { 
     try {
         & $ogBetik -Files $yeniDosyalar -WhatIf:$WhatIf
     } catch {
@@ -682,14 +697,17 @@ function KartBlok([string]$tag, [string]$tarihEtiket, [string]$href, [string]$ba
 "@
 }
 
+$SpoodyTag = if ($SpoodyAd) { 'Spoody Figürü' } else { 'Hız Figürleri' }
+$SpoodyBaslik = if ($SpoodyAd) { 'Spoody Figürü Raporu' } else { 'Hız Figürü Raporu' }
+$DegerFig = if ($OncekiSpoodyAd) { 'Spoody figürü' } else { 'hız figürü' }
 $yeniKartlar = New-Object System.Collections.Generic.List[string]
 foreach ($d in $degerKart) {
-    $yeniKartlar.Add((KartBlok 'Önceki Günün Değerlendirmesi' $OncekiEtiket "rapor/$($d.Dosya)" "$($d.Goster) $OncekiEtiket Sonuç Değerlendirmesi" "$($d.Goster) $($d.Kosu) koşu için hız figürü metriklerinin sonuç doğruluk analizi (Erken/Kapanış/Son 3 Ort./Son Hız).")) | Out-Null
+    $yeniKartlar.Add((KartBlok 'Önceki Günün Değerlendirmesi' $OncekiEtiket "rapor/$($d.Dosya)" "$($d.Goster) $OncekiEtiket Sonuç Değerlendirmesi" "$($d.Goster) $($d.Kosu) koşu için $DegerFig metriklerinin sonuç doğruluk analizi (Erken/Kapanış/Son 3 Ort./Son Hız).")) | Out-Null
 }
 foreach ($k in $kartVerisi) {
     $r = $k.Rapor
     if ($r.ContainsKey('beyer')) {
-        $yeniKartlar.Add((KartBlok 'Hız Figürleri' $TarihEtiket "rapor/$($k.Taban).html" "$($k.Goster) $TarihEtiket Hız Figürü Raporu" "$($k.Goster) $($r['beyer']) koşu için erken/kapanış hızı, son 3 ortalaması ve form analizi.")) | Out-Null
+        $yeniKartlar.Add((KartBlok $SpoodyTag $TarihEtiket "rapor/$($k.Taban).html" "$($k.Goster) $TarihEtiket $SpoodyBaslik" "$($k.Goster) $($r['beyer']) koşu için erken/kapanış hızı, son 3 ortalaması ve form analizi.")) | Out-Null
     }
     if ($r.ContainsKey('kilit')) {
         $yeniKartlar.Add((KartBlok 'Kilit Yarış Analizi' $TarihEtiket "rapor/$($k.Taban)-kilit-yaris.html" "$($k.Goster) $TarihEtiket Kilit Yarış Analizi" 'Sıcak form ve referans grup karşılaştırmalarıyle kilit yarış tespitleri.')) | Out-Null

@@ -30,13 +30,11 @@ Log ("Driver: $driver")
 $beyerName = 'TJK Gunluk Beyer Sonuc ve Program'
 $beyerProgramsDir = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs'
 
-# Cumartesi 22:00: YALNIZ bugun Diyarbakir yarisi varsa ana akis 23:59'a
-# alinir. Kilit yarisi da 23:59 tam akisinin sonunda (-Zorla) calisir;
-# 22:00'de yarinin programi henuz yok. Diyarbakir yarisi yoksa normal 22:00
-# akisi gecerlidir ve kilit yarisi 22:00'de calisir.
-$todayPrograms = Join-Path $beyerProgramsDir ((Get-Date).ToString('yyyy-MM-dd') + '_diyarbakir_program_report.csv')
-if (-not $Zorla -and (Get-Date).DayOfWeek -eq 'Saturday' -and (Test-Path -LiteralPath $todayPrograms)) {
-    Log 'Cumartesi: Diyarbakir yarisi var, 22:00 kilit yaris gorevi atlandi (23:59 tam akisinda calisacak).'
+# Cumartesi: 22:00 ana akis her zaman atlanir; tam akis 23:59'da baslar
+# (kullanici kurali, 28.12.2026). Kilit yarisi 23:59 tam akisinin sonunda
+# (-Zorla) calisir.
+if (-not $Zorla -and (Get-Date).DayOfWeek -eq 'Saturday') {
+    Log 'Cumartesi: 22:00 kilit yaris gorevi atlandi (23:59 tam akisinda calisacak).'
     exit 0
 }
 $deadline = (Get-Date).AddHours(6)
@@ -61,6 +59,10 @@ while (-not $Zorla -and (Get-Date) -lt $deadline) {
             Log 'Beyer gorevi calisiyor, bekleniyor...'
             Start-Sleep -Seconds 60
             continue
+        }
+        if ($beyerSeenRunning -and $state -ne 'Running' -and $info.LastTaskResult -ne 0 -and -not (Test-TargetProgramsReady)) {
+            Log ("Beyer gorevi basarisiz (sonuc=" + $info.LastTaskResult + ") ve hedef program CSV yok; kilit yaris uretilmeyecek, beklemeye gerek yok.")
+            exit 0
         }
         if (($beyerSeenRunning -and $state -ne 'Running') -or
             ($ranToday -and $state -ne 'Running' -and $info.LastTaskResult -eq 0)) {

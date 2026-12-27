@@ -6,8 +6,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Cumartesi: Diyarbakir son yarisi 23:30'da kosuldugu icin 22:00 akisi atlanir.
-# Bu hat Cumartesi 23:59 tam akisinin sonunda -CumartesiZorla ile cagrilir.
+# Cumartesi: 22:00 ana akis her zaman atlanir; tam akis 23:59'da baslar
+# (kullanici kurali, 28.12.2026). Bu hat Cumartesi 23:59 tam akisinin
+# sonunda -CumartesiZorla ile cagrilir.
 if (-not $CumartesiZorla -and (Get-Date).DayOfWeek -eq 'Saturday') {
     Write-Output 'Cumartesi: 22:00 istatistik akisi atlandi (23:59 tam akisinda calisacak).'
     exit 0

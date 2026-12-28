@@ -98,7 +98,7 @@ uretilir; tum hipodromlar tek dosyada birlestirilmez.
   `{date}_{slug}_sinif_dusme_analizi.html` ve `Desktop\gidişhat analizi`
   klasorune yazilir.
 - Hedef klasorler:
-  - Beyer: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`
+  - Beyer: `C:\Users\Monster\beyer raporu`
   - Frontrunner: `C:\Users\Monster\OneDrive\Desktop\frontrunner`
   - Sinif dusme: `C:\Users\Monster\OneDrive\Desktop\gidişhat analizi`
 - Dosya adi ornekleri (tarih `2026-08-18`, pist `ankara`):

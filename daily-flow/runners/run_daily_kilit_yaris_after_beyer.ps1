@@ -23,12 +23,12 @@ function Log([string]$msg) {
 }
 
 Log '=== Kilit Yaris gorev baslangici ==='
-Log ("Ana Beyer yolu: " + 'C:\Users\Monster\OneDrive\Desktop\beyer raporu')
+Log ("Ana Beyer yolu: " + 'C:\Users\Monster\beyer raporu')
 Log ("Driver: $driver")
 
 # Ana Beyer gorevini bekle (max 6 saat).
 $beyerName = 'TJK Gunluk Beyer Sonuc ve Program'
-$beyerProgramsDir = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs'
+$beyerProgramsDir = 'C:\Users\Monster\beyer raporu\data\programs'
 
 # Cumartesi: 22:00 ana akis her zaman atlanir; tam akis 23:59'da baslar
 # (kullanici kurali, 28.12.2026). Kilit yarisi 23:59 tam akisinin sonunda

@@ -10,14 +10,14 @@
 
 ## Masaüstü kaynak rapor klasörleri (günlük üretilen HTML'ler)
 - Kilit yarış: `C:\Users\Monster\OneDrive\Desktop\kilit yarış arşivi`
-- Hız figürü (beyer): `C:\Users\Monster\OneDrive\Desktop\beyer raporu`
+- Hız figürü (beyer): `C:\Users\Monster\beyer raporu`
 - İstatistik ve galop: `C:\Users\Monster\OneDrive\Desktop\istatistik ve galop` (yoksa `...\istatistik`)
 - Sınıf düşme/yükselme: `C:\Users\Monster\OneDrive\Desktop\sınıf düşme analizi` (eski: `...\gidişhat analizi`)
 - Tempo analizi: `C:\Users\Monster\OneDrive\Desktop\frontrunner`
 - Sonuç değerlendirmesi: `C:\Users\Monster\OneDrive\Desktop\günlük sonuç değerlendirme raporu`
 
 ## Dış projeler
-- Beyer projesi: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`
+- Beyer projesi: `C:\Users\Monster\beyer raporu`
   - DB: `tjk_beyer_v2.db`
   - Python: `C:\Users\Monster\AppData\Local\Programs\Python\Python313\python.exe` (yedek: codex runtime python)
   - Kulvar script: `src\inject_tempo_gate_stats.py`

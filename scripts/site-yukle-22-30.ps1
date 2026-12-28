@@ -75,7 +75,7 @@ while ($true) {
 }
 
 $SrcKilit  = 'C:\Users\Monster\OneDrive\Desktop\kilit yarış arşivi'
-$SrcBeyer  = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu'
+$SrcBeyer  = 'C:\Users\Monster\beyer raporu'
 $SrcIstat  = 'C:\Users\Monster\OneDrive\Desktop\istatistik ve galop'
 if (-not (Test-Path $SrcIstat)) { $SrcIstat = 'C:\Users\Monster\OneDrive\Desktop\istatistik' }
 $SrcSinif  = 'C:\Users\Monster\OneDrive\Desktop\sınıf düşme analizi'
@@ -83,7 +83,7 @@ $SrcSinifEski = 'C:\Users\Monster\OneDrive\Desktop\gidişhat analizi'
 $SrcTempo  = 'C:\Users\Monster\OneDrive\Desktop\frontrunner'
 $SrcDeger  = 'C:\Users\Monster\OneDrive\Desktop\günlük sonuç değerlendirme raporu'
 # Kulvar kolonu (tempo raporlarinda ZORUNLU): uretici proje ve yardimci script.
-$BeyerProje = 'C:\Users\Monster\OneDrive\Desktop\beyer raporu'
+$BeyerProje = 'C:\Users\Monster\beyer raporu'
 $KulvarScript = Join-Path $BeyerProje 'src\inject_tempo_gate_stats.py'
 $SinifScript = Join-Path $BeyerProje 'work\make_sinif_dusme_analizi.py'
 $KulvarProgramDir = Join-Path $BeyerProje 'data\programs'

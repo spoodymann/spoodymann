@@ -9,7 +9,7 @@ Bu repo, Spoodyman at yarışı raporları sitesidir (`raporlar.html` liste sayf
 
 Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazır gelir:
 - `C:\Users\Monster\OneDrive\Desktop\kilit yarış arşivi\` → kilit yarış
-- `C:\Users\Monster\OneDrive\Desktop\beyer raporu\` → hız figürü (beyer)
+- `C:\Users\Monster\beyer raporu\` → hız figürü (beyer)
 - `C:\Users\Monster\OneDrive\Desktop\istatistik ve galop\` → istatistik ve galop
 - `C:\Users\Monster\OneDrive\Desktop\sınıf düşme analizi\` → **sınıf düşme/yükselme** (`*_sinif_dusme_analizi.html`)
 - `C:\Users\Monster\OneDrive\Desktop\frontrunner\` → tempo analizi (`2026-09-02_onde_giden_*.html`)
@@ -66,7 +66,7 @@ Yeni günün raporları (kaynak dosyalar) masaüstündeki şu klasörlerde hazı
    ```
    python src\daily_result_evaluation.py --date <YYYY-MM-DD> --split-tracks
    ```
-   (çalışma dizini: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`)
+   (çalışma dizini: `C:\Users\Monster\beyer raporu`)
    - `--date`: **önceki günün** ISO tarihi (örn. bugün 07.09 ise `2026-09-06`).
    - Sonuçlar DB'de (`tjk_beyer_v2.db`) olmalıdır; DB'de sonuç yoksa değerlendirme üretilemez
      (sonuçlar genellikle yarış günü akşamı/sonrasında DB'ye işlenir).

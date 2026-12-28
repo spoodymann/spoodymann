@@ -31,7 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "...\daily-update.ps1" -Tari
 
 Beyer:
 ```
-cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
+cd C:\Users\Monster\beyer raporu
 run_daily_full_flow.bat
 ```
 veya
@@ -74,13 +74,13 @@ python "...\beyer raporu\src\inject_tempo_gate_stats.py" --date 2026-11-24 --rep
 
 Sınıf düşme onarımı:
 ```
-cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
+cd C:\Users\Monster\beyer raporu
 python work\make_sinif_dusme_analizi.py --date 2026-11-24
 ```
 
 Sonuç değerlendirmesi (önceki gün):
 ```
-cd C:\Users\Monster\OneDrive\Desktop\beyer raporu
+cd C:\Users\Monster\beyer raporu
 python src\daily_result_evaluation.py --date 2026-11-23 --split-tracks
 ```
 

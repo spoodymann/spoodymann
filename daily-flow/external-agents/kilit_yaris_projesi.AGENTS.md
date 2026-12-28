@@ -27,14 +27,14 @@ varsayilan olarak hic filtrelemeden isler. `KILIT_TRACKS` ortam degiskeni
 
 Kaynak veriler kopya Beyer klasorunden degil ana Beyer projesinden alinir:
 
-`C:\Users\Monster\OneDrive\Desktop\beyer raporu`
+`C:\Users\Monster\beyer raporu`
 
 ## Kaynak veriler
 
-- Bugunun temiz program CSV'leri: `C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs\YYYY-MM-DD_<hipodrom>_program_report.csv`
-- Sonuc veritabani: `C:\Users\Monster\OneDrive\Desktop\beyer raporu\tjk_beyer_v2.db`
-- Accurace arsivi (denetim): `C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\accurace`
-- Program klasoru (ikramiye takviyesi): `C:\Users\Monster\OneDrive\Desktop\beyer raporu\data\programs`
+- Bugunun temiz program CSV'leri: `C:\Users\Monster\beyer raporu\data\programs\YYYY-MM-DD_<hipodrom>_program_report.csv`
+- Sonuc veritabani: `C:\Users\Monster\beyer raporu\tjk_beyer_v2.db`
+- Accurace arsivi (denetim): `C:\Users\Monster\beyer raporu\data\accurace`
+- Program klasoru (ikramiye takviyesi): `C:\Users\Monster\beyer raporu\data\programs`
 
 Bu yollarin tek merkezi tanimi `src\config.py` icindeki `MAIN_BEYER` sabitidir.
 

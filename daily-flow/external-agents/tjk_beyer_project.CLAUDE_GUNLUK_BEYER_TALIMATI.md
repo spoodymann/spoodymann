@@ -4,8 +4,8 @@ Bu talimati tek parca halinde uygula. Kullanici acikca istemedikce Beyer formulu
 
 ## 1. Ana proje ve calisma ortami
 
-- Ana proje: `C:\Users\Monster\OneDrive\Desktop\beyer raporu`
-- Ana veritabani: `C:\Users\Monster\OneDrive\Desktop\beyer raporu\tjk_beyer_v2.db`
+- Ana proje: `C:\Users\Monster\beyer raporu`
+- Ana veritabani: `C:\Users\Monster\beyer raporu\tjk_beyer_v2.db`
 - Python: `C:\Users\Monster\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`
 - Kabuk: Windows PowerShell
 - Deneme kopyasi: `C:\Users\Monster\Documents\Codex\beyer raporu_kopya_20260810`
@@ -26,7 +26,7 @@ Kullanici tarih verdiyse onu esas al. Tarihi tahmin ederek bir gun kaydirma. Orn
 PowerShell'de once ana proje kokune gec:
 
 ```powershell
-Set-Location 'C:\Users\Monster\OneDrive\Desktop\beyer raporu'
+Set-Location 'C:\Users\Monster\beyer raporu'
 ```
 
 Sonuc gununu isle:
@@ -136,9 +136,9 @@ Kisa ve Turkce yaz. Once sonuc isleminin rakamlarini, sonra ertesi gun hangi hip
 Ornek baglanti bicimi:
 
 ```markdown
-- [Istanbul Normal](C:/Users/Monster/OneDrive/Desktop/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD_normal.html)
-- [Istanbul Ayni Yuzey](C:/Users/Monster/OneDrive/Desktop/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD.html)
-- [Istanbul Ayni Yuzey Ayni Sehir](C:/Users/Monster/OneDrive/Desktop/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD_ayni_sehir.html)
+- [Istanbul Normal](C:/Users/Monster/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD_normal.html)
+- [Istanbul Ayni Yuzey](C:/Users/Monster/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD.html)
+- [Istanbul Ayni Yuzey Ayni Sehir](C:/Users/Monster/beyer raporu/reports/program_beyer_istanbul_YYYYMMDD_ayni_sehir.html)
 ```
 
 ## 9. Yapilmamasi gerekenler

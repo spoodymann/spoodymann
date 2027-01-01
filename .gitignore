@@ -1,2 +1,15 @@
 __pycache__/
 *.pyc
+# Ic dosyalar: bilgisayarda durur, herkese acik depoya gitmez
+/AGENTS.md
+/YORUM-KURULUM.md
+/daily-update.ps1
+/daily-flow/
+/scripts/
+/docs/
+/.hallmark/
+*.ps1
+*.bat
+*.db
+*.log
+.env*

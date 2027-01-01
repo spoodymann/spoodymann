@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://spoodymann.github.io/spoodymann/sitemap.xml
+Sitemap: https://spoodyman.com/sitemap.xml

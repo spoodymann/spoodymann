@@ -1,16 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap");
 /* Spoodyman: günlük tek sayfayla (rapor/<gün>.html) aynı renk ve yazı düzeni */
 :root {
   color-scheme: light;
   --bg: #fff; --ink: #0c1440; --soft: #505a82; --line: #d5daee; --link: #1740e0; --rail: #eef1ff; --turf: #1740e0; --on: #fff; --mint: #dbe3ff; --hi: #ffe14a; --sun: #ffb300; --cta: #1740e0; --ctaon: #fff; --sbg: #ffe14a; --son: #0c1440; --run: #1740e0; --runon: #fff; --pist: #d5daee; --dark: #17120e;
-  --display: "Sofia Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --display: "Archivo", Arial, sans-serif;
   --pad: max(16px, 4vw, (100vw - 1180px) / 2);
   /* eski sayfaların kullandığı adlar */
   --color-ink: var(--ink); --color-paper: var(--bg); --color-rule: var(--line); --color-muted: var(--soft); --color-accent: var(--sun);
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Instrument Sans", Arial, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Archivo", Arial, sans-serif; }
 h1, h2, h3, .n { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: clamp(38px, 6vw, 60px); }
 h2 { font-size: clamp(26px, 4vw, 34px); }
@@ -80,7 +80,7 @@ img, svg { display: block; max-width: 100%; }
 .arsiv-gun { padding: 18px 0; border-top: 1px solid var(--line); }
 .arsiv-gun:first-of-type { border-top: 2px solid var(--ink); }
 .arsiv-gun h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 24px; }
-.arsiv-sayi { font: 400 14px/1.4 "Instrument Sans", Arial, sans-serif; color: var(--soft); }
+.arsiv-sayi { font: 400 14px/1.4 "Archivo", Arial, sans-serif; color: var(--soft); }
 .arsiv-liste { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .arsiv-liste li { color: var(--line); line-height: 1.9; }
 .arsiv-sehir { display: inline-block; min-width: 110px; margin-right: 8px; font-weight: 600; color: var(--ink); }
@@ -158,7 +158,7 @@ button { color: inherit; cursor: pointer; }
 .ana .kutular { display: flex; flex-wrap: wrap; gap: 4px 22px; border: 0; }
 .ana .kutular .guide-row { display: flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; }
 .ana .kutular .guide-row:hover { background: none; text-decoration: underline; }
-.ana .kutular h3 { font: 600 17px/1.2 "Instrument Sans", Arial, sans-serif; }
+.ana .kutular h3 { font: 600 17px/1.2 "Archivo", Arial, sans-serif; }
 .ana .kutular p { display: none; }
 .ana .rehber { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .ana .rehber a { min-height: 52px; font-size: 16px; }
@@ -167,64 +167,82 @@ button { color: inherit; cursor: pointer; }
 .dip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; padding-block: 28px 40px; }
 .dip h2 { margin-bottom: 8px; font-size: 24px; }
 @media (max-width: 52rem) { .dip { grid-template-columns: minmax(0, 1fr); } .ana .rehber { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; } }
-/* B: yarış bülteni */
-.ana { --serif: "Playfair Display", Georgia, serif; --govde: "Source Serif 4", Georgia, serif; }
-.ana body { font-family: var(--govde); font-size: 17px; }
-.ana :is(h1, h2, h3) { font-family: var(--serif); font-weight: 900; }
-.ana .masthead { display: block; padding-block: 18px 0; background: var(--bg); text-align: center; }
-.ana .wordmark { font: 900 clamp(46px, 10.5vw, 132px)/.95 var(--serif); letter-spacing: -.02em; }
-.ana .masthead__nav { margin-top: 14px; border-block: 1px solid var(--ink); box-shadow: 0 4px 0 var(--bg), 0 6px 0 var(--ink); }
-.ana .nav-links { justify-content: center; gap: 0 34px; }
-.ana #gunluk { padding-block: 34px 20px; }
-.manset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-bottom: 26px; }
-.manset h1 { font-size: clamp(34px, 5vw, 62px); line-height: 1.2; }
-.ana .ac { border-radius: 0; }
-.sutunlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px 0; border-top: 1px solid var(--ink); padding-top: 20px; }
-.sutun { padding-inline: 26px; border-left: 1px solid var(--line); }
-.sutun:first-child { padding-left: 0; border-left: 0; } .sutun:last-child { padding-right: 0; }
-.sutun h2 { padding-bottom: 10px; border-bottom: 3px solid var(--link); font-size: 32px; }
-.kosu { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 62px; padding: 8px 0; border-bottom: 1px solid var(--line); color: inherit; font-weight: 400; text-decoration: none; }
-.kosu > b { font: 900 30px/1 var(--serif); color: var(--link); font-variant-numeric: lining-nums; }
-.kosu strong { display: block; font-weight: 600; line-height: 1.25; }
-.kosu small { display: block; font-size: 14px; line-height: 1.3; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kosu .saat { font-weight: 600; font-size: 19px; font-variant-numeric: tabular-nums lining-nums; }
-.kosu:hover strong { text-decoration: underline; }
-.kosu.gecti { opacity: .6; }
-.kosu.sira { padding-inline: 10px; background: var(--link); color: #fff; } .kosu.sira :is(b, small) { color: #fff; }
-.sayi > summary, a.sayi { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; min-height: 62px; padding: 8px 0; color: inherit; font-weight: 400; text-decoration: none; list-style: none; cursor: pointer; line-height: 1.3; }
-.sayi { border-bottom: 1px solid var(--line); }
+/* ---------- Ana sayfa: koşular birer kulvar ---------- */
+.ana { --pad: max(16px, 4vw, (100vw - 1240px) / 2); }
+.ana body { font-family: "Archivo", Arial, sans-serif; font-size: 16px; font-variant-numeric: tabular-nums; }
+.ana :is(h1, h2, h3, .wordmark, .puan, .kno, .footer-wordmark) { font-family: "Archivo", Arial, sans-serif; font-weight: 900; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.12; }
+.ana .masthead { padding-block: 10px; flex-wrap: nowrap; }
+.ana .wordmark { display: grid; gap: 5px; font-size: 30px; font-style: italic; line-height: 1; }
+.ana .wordmark span { color: var(--on); }
+.ana .wordmark .s0 b { color: var(--hi); font-weight: inherit; }
+.ana .wordmark .s1 { font-size: 13.5px; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+.ana .wordmark .s1 b { padding: 1px 6px; background: var(--hi); color: #0c1440; font-weight: 800; }
+.ana .nav-links { gap: 0 26px; }
+.ana .ac { border-radius: 4px; }
+.manset { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; }
+.manset h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.14; }
+.manset .ac { margin-top: 16px; }
+.lider { display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none; }
+.lider .puan { font-size: clamp(76px, 9vw, 120px); font-style: italic; line-height: .9; letter-spacing: -.05em; }
+.kim { display: grid; gap: 3px; font-weight: 500; font-size: 15px; }
+.kim strong { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 800; line-height: 1.15; font-stretch: 88%; }
+.forma { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; box-shadow: 0 0 0 1px #0c144030; font: 800 16px/1 "Archivo", Arial, sans-serif; }
+.sutunlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 48px; margin-top: 28px; }
+.sbas { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+.sbas h2 { font-size: 30px; } .sbas span { color: var(--soft); font-size: 14px; }
+.kosu { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px 10px; align-items: center; color: inherit; font-weight: 400; text-decoration: none; }
+.kno { grid-row: 1 / 3; }
+.ust { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.ust .saat { font-weight: 800; font-size: 16px; }
+.ust strong { font-weight: 600; }
+.ust small { overflow: hidden; text-overflow: ellipsis; font-size: 14px; color: var(--soft); }
+.kulvar { display: flex; align-items: center; gap: 10px; }
+.kulvar .ad { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-stretch: 84%; font-size: 18px; }
+.gecti { opacity: .62; }
+.kosu:hover .ad { text-decoration: underline; }
+.gecmis { margin-top: 40px; }
+.gecmis h2 { padding-bottom: 10px; font-size: 26px; }
+.gunler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+.sayi { border-top: 1px solid var(--line); }
+.sayi > summary, a.sayi { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; min-height: 60px; padding: 8px 0; color: inherit; font-weight: 400; text-decoration: none; list-style: none; cursor: pointer; line-height: 1.3; }
 .sayi > summary::-webkit-details-marker { display: none; }
-.sayi b { font-weight: 600; } .sayi > :is(summary, *) > span:not(.ok), a.sayi > span:not(.ok) { grid-row: 2; font-size: 15px; color: var(--soft); }
+.sayi b { font-weight: 700; } .sayi > summary > span:not(.ok), a.sayi > span:not(.ok) { grid-row: 2; font-size: 14px; color: var(--soft); }
 .sayi .ok { grid-column: 2; grid-row: 1 / 3; color: var(--link); } .sayi > summary .ok { transform: rotate(45deg); } .sayi[open] > summary .ok { transform: rotate(225deg); }
-.sayi .eski { padding: 4px 0 18px; } .sayi .eski b { font-size: 16px; }
-.ana .hap { gap: 0 16px; } .ana .hap a { box-shadow: none; padding: 0; text-decoration: underline; min-height: 40px; }
-.tumu { display: inline-flex; align-items: center; min-height: 52px; }
-.dip { margin-top: 10px; } .dip > section { border-top: 1px solid var(--ink); padding-top: 16px; }
-.ana .kutular h3 { font: 600 17px/1.2 var(--govde); }
-.ana .site-footer { background: var(--bg); } .ana .site-footer .container { border-top: 1px solid var(--ink); margin-inline: var(--pad); padding: 16px 0 0; }
-.ana .footer-wordmark { font: 900 26px/1 var(--serif); }
+.sayi .eski { padding: 4px 0 18px; } .ana .hap { gap: 0 16px; } .ana .hap a { box-shadow: none; padding: 0; text-decoration: underline; min-height: 40px; }
+.tumu { display: inline-flex; align-items: center; min-height: 48px; }
+.dip > section { border-top: 1px solid var(--line); padding-top: 18px; }
+.ana .kutular h3 { font: 600 16px/1.2 "Archivo", Arial, sans-serif; letter-spacing: 0; }
 @media (max-width: 52rem) {
-  .ana #gunluk { padding-top: 26px; }
-  .ana .nav-links { gap: 0 20px; } .manset .ac { width: 100%; }
-  .sutunlar { grid-template-columns: minmax(0, 1fr); } .sutun { padding: 0; border: 0; }
+  .ana .masthead { flex-wrap: wrap; padding-block: 10px 0; }
+  .ana .masthead__nav { width: 100%; } .ana .nav-links { justify-content: space-between; gap: 0; }
+  .ana #gunluk { padding-top: 20px; }
+  .manset { grid-template-columns: minmax(0, 1fr); } .manset h1 { font-size: 31px; } .manset .ac { width: 100%; }
+  .gunler { grid-template-columns: minmax(0, 1fr); }
 }
+.ust .saat, .ust strong { flex: none; }
+.manset h1 { line-height: 1.25; }
+.kosu:not(:has(.kulvar)) { min-height: 56px; } .kosu:not(:has(.kulvar)) .kno { grid-row: 1; }
+.ana .manset h1 { line-height: 1.28; }
+@media (max-width: 52rem) { .uz { display: none; } }
+/* 1: Kulvar. Dolu kısım atın puanı, rengi pistin zemini */
+.ana { --zemin: #dfe4ef; }
+.kosu { padding: 9px 0; }
+.kno { font-size: 30px; font-style: italic; color: var(--link); text-align: center; }
+.kum { --zemin: #ecc996; } .sen { --zemin: #c3cbdb; } .cim { --zemin: #a5d79b; }
+.kulvar { position: relative; isolation: isolate; height: 42px; padding: 0 10px 0 7px; background: #f3f5fb; }
+.kulvar::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--p); background: var(--zemin); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.kulvar .puan { font-size: 27px; font-style: italic; }
+.sira .kulvar { box-shadow: 0 0 0 3px var(--hi), 0 0 0 4px #0c1440; }
+.lider { padding: 16px 28px 16px 20px; background: var(--hi); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+@media (max-width: 52rem) { .lider { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad) 30px; } }
 
-/* B renkleri */
-.ana .masthead { background: var(--turf); color: var(--on); }
-.ana .masthead__nav { border-color: var(--on); border-bottom: 0; box-shadow: none; padding-block: 4px 6px; }
-.ana .kosu.sira { background: var(--sbg); color: var(--son); } .ana .kosu.sira :is(b, small) { color: var(--son); }
-.ana .site-footer { background: var(--turf); } .ana .site-footer .container { border-top: 0; padding-top: 0; }
-
-/* Başlık: Spoodyman, altında Spoody Hız Figürü */
-.ana .wordmark { display: grid; justify-items: center; font-size: clamp(56px, 11.4vw, 142px); }
-.ana .wordmark :is(.s0, .s1) { color: var(--on); }
-.ana .wordmark .s0 b { font-weight: 900; color: var(--hi); }
-.ana .wordmark .s1 { display: flex; align-items: center; gap: .32em; margin-top: .42em; font-size: .4em; line-height: 1; letter-spacing: 0; }
-.ana .wordmark .s1 b { padding: .2em .38em .26em; border-radius: .1em; background: var(--hi); color: var(--sbas, #0c1440); font-weight: 900; transform: rotate(-2deg); box-shadow: .1em .11em 0 var(--sbas, #0c1440); }
-.ana .masthead__nav { margin-top: 26px; }
-@media (max-width: 52rem) { .ana .wordmark { font-size: 13.4vw; } .ana .wordmark .s1 { font-size: .56em; } .ana .nav-links { gap: 0 min(20px, 3.4vw); } }
-
-/* Öteki sayfaların başlıkları ana sayfayla aynı yazıda */
-html:not(.ana) :is(h1, h2, h3, .wordmark, .footer-wordmark, .fact b) { font-family: "Playfair Display", Georgia, serif; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
-
-.ana :is(h1, h2) { font-variant-numeric: lining-nums; }
+/* ---------- Öteki sayfalar aynı yazıda ---------- */
+html:not(.ana) body { font-family: "Archivo", Arial, sans-serif; }
+html:not(.ana) :is(h1, h2, h3, .wordmark, .footer-wordmark, .fact b) { font-family: "Archivo", Arial, sans-serif; font-weight: 900; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.2; }
+html:not(.ana) h1 { font-size: clamp(32px, 4.4vw, 54px); }
+html:not(.ana) h3 { font-size: 20px; }
+html:not(.ana) .wordmark { font-size: 30px; font-style: italic; line-height: 1; }
+.arsiv-sayi { font-family: "Archivo", Arial, sans-serif; letter-spacing: 0; }
+@media (max-width: 52rem) { html:not(.ana) .masthead__nav { width: 100%; } html:not(.ana) .nav-links { justify-content: space-between; gap: 0; } }
+.kosu { grid-template-columns: 42px minmax(0, 1fr); }
+.sutunlar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }

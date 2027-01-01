@@ -1,4 +1,4 @@
-/* Yorum yukleyici — yalnizca bolum gorunume yaklasinca calisir.
+/* Yorum yukleyici — yalnizca okuyucu dugmeye basinca calisir.
    Telegram (comments.app) veya Disqus destekler. */
 (function () {
   var cfg = window.SPOODY_YORUM || {};
@@ -61,18 +61,11 @@
     bosMesaj();
   }
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          io.disconnect();
-          yukle();
-          return;
-        }
-      }
-    }, { rootMargin: '400px' });
-    io.observe(alan);
-  } else {
-    yukle();
-  }
+  // Yorumlar baska bir siteden (Telegram) gelir: yalniz okuyucu isteyince yuklenir.
+  var dugme = document.createElement('button');
+  dugme.type = 'button';
+  dugme.textContent = 'Yorumları göster';
+  dugme.style.cssText = 'min-height:44px;padding:6px 18px;border:1px solid #1f4e9c;border-radius:6px;background:#fff;color:#1f4e9c;font:700 15px/1.2 Arial,sans-serif;cursor:pointer';
+  dugme.addEventListener('click', function () { dugme.remove(); yukle(); });
+  alan.appendChild(dugme);
 })();

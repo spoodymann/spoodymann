@@ -166,9 +166,10 @@ function SayfaUret {
       <li><a href="../../arsiv/index.html">Arşiv</a></li>
       <li><a href="../index.html">Hipodromlar</a></li>
       <li><a href="../../hakkinda.html">Hakkında</a></li>
+      <li><a href="../../gizlilik.html">Gizlilik</a></li>
     </ul>
     <div class="footer-legal">
-      <p>© 2026 Spoodyman. İçerikler bilgilendirme amaçlıdır.</p>
+      <p>© 2026-2027 Spoodyman. İçerikler bilgilendirme amaçlıdır, bahis tavsiyesi değildir. 18+</p>
     </div>
   </div>
 </footer>
@@ -445,7 +446,7 @@ foreach ($d in $sehirler) {
 $idxKanonik = "$SiteKok/hipodrom/"
 $idxHtml = SayfaUret -Baslik 'Hipodromlar | Spoodyman' -Aciklama "Türkiye hipodromlarına göre at yarışı raporları: $($sehirler.Count) hipodrom, $(@($kayitlar | Select-Object -ExpandProperty Dosya -Unique).Count) rapor." -Kanonik $idxKanonik -Crumb '<li><a href="../../index.html">Ana Sayfa</a></li>
     <li aria-current="page">Hipodromlar</li>' -H1 'Hipodromlar' -Lead "$($sehirler.Count) hipodrom, $($kayitlar.Count) rapor. Şehir seç, son raporları ve aylık arşivi gör." -Govde $sbIdx.ToString() -LdJson (LdIndex $idxKanonik)
-$idxHtml = $idxHtml.Replace('../../favicon.svg', '../favicon.svg').Replace('../../assets/logo.png', '../assets/logo.png').Replace('../../css/style.css', '../css/style.css').Replace('../../index.html', '../index.html').Replace('../../raporlar.html', '../raporlar.html').Replace('../../arsiv/index.html', '../arsiv/index.html').Replace('../../hakkinda.html', '../hakkinda.html').Replace('../../rapor/', '../rapor/').Replace('../../arsiv/', '../arsiv/')
+$idxHtml = $idxHtml.Replace('../../favicon.svg', '../favicon.svg').Replace('../../assets/logo.png', '../assets/logo.png').Replace('../../css/style.css', '../css/style.css').Replace('../../index.html', '../index.html').Replace('../../raporlar.html', '../raporlar.html').Replace('../../arsiv/index.html', '../arsiv/index.html').Replace('../../hakkinda.html', '../hakkinda.html').Replace('../../gizlilik.html', '../gizlilik.html').Replace('../../rapor/', '../rapor/').Replace('../../arsiv/', '../arsiv/')
 
 if ($WhatIf) {
     Write-Output "WHATIF hipodrom/index.html ($($sehirler.Count) hipodrom)"

@@ -326,6 +326,31 @@ if ([string]::CompareOrdinal($tekHedef, $TekSayfaBaslangic) -ge 0) {
         exit 1
     }
     BildirimGoster 'Spoodyman: yeni sayfa gonderildi' $(if ($durum -like 'OK*') { $mesaj } else { "$mesaj | $durum" })
+    # ---------- 1b. DEGERLENDIRME (1 Ocak 2027) ----------
+    # Ana sayfa gonderildikten SONRA calisir. Hatasi ana sayfayi, cikis kodunu ve bildirimi etkilemez.
+    # Kapatmak icin: $Degerlendirme degerini $false yapin.
+    $Degerlendirme = $true
+    if ($Degerlendirme -and $durum -notlike 'HATA*') {
+        try {
+            $dGun = [datetime]::ParseExact($tekHedef, 'yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+            $dArg = @()
+            foreach ($i in 3, 2, 1) { $dArg += @('--gun', $dGun.AddDays(-$i).ToString('yyyy-MM-dd')) }
+            & $py -X utf8 -B (Join-Path $model '21_degerlendirme.py') --site $RepoRoot @dArg
+            Write-Output "Degerlendirme adimi bitti (kod $LASTEXITCODE)"
+            if (Test-Path (Join-Path $RepoRoot 'degerlendirme\index.html')) {
+                & $GitExe -C $RepoRoot add -- degerlendirme index.html raporlar.html sitemap.xml
+                & $GitExe -C $RepoRoot diff --cached --quiet
+                if ($LASTEXITCODE -eq 1) {
+                    & $GitExe -C $RepoRoot commit -m "Degerlendirme: $($dGun.AddDays(-1).ToString('dd.MM.yyyy'))"
+                    & $GitExe -C $RepoRoot push origin main
+                    if ($LASTEXITCODE -ne 0) { throw "git push basarisiz (kod $LASTEXITCODE)" }
+                    Write-Output 'OK degerlendirme gonderildi'
+                } else { Write-Output 'Degerlendirme: gonderilecek yeni bir sey yok' }
+            }
+        } catch {
+            Write-Output "UYARI: degerlendirme gonderilemedi ($($_.Exception.Message)); ana sayfa etkilenmedi."
+        }
+    }
     exit 0
 }
 

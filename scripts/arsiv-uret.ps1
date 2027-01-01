@@ -50,7 +50,7 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
             if ($tekBaslik.Contains($SehirAd[$s])) {
                 $kayitlar.Add([pscustomobject]@{
                     Dosya = $f.Name; Tarih = $tekTarih; AyKey = $tekTarih.ToString('yyyy-MM'); Sehir = $s; SehirAd = $SehirAd[$s]
-                    Tur = '-tek-sayfa'; TurAd = 'Bütün koşular tek sayfada'; TurSira = 0
+                    Tur = '-tek-sayfa'; TurAd = 'Spoody figürü raporu'; TurSira = 0
                 }) | Out-Null
             }
         }
@@ -280,7 +280,7 @@ foreach ($ay in $aylar) {
         [void]$sb.AppendLine('        <ul class="arsiv-liste">')
         foreach ($sehir in ($g.Group | Group-Object Sehir | Sort-Object Name)) {
             $linkler = ($sehir.Group | Sort-Object TurSira | ForEach-Object {
-                "<a href=""../rapor/$($_.Dosya)"">$($_.TurAd)</a>"
+                "<a href=""../rapor/$($_.Dosya)$(if ($_.Tur -eq '-tek-sayfa') { "#$($_.Sehir)-1" })"">$($_.TurAd)</a>"
             }) -join ' · '
             [void]$sb.AppendLine("          <li><span class=""arsiv-sehir"">$(BaslikYap $sehir.Name)</span> $linkler</li>")
         }

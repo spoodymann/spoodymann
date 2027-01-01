@@ -31,7 +31,7 @@ $SehirAdMap = @{
 }
 $TurAdMap = @{
     ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo'; '-istatistik'='İstatistik';
-    '-tek-sayfa'='Bütün koşular tek sayfada'; '-sinif-dusme'='Sınıf Analizi'; '-degerlendirme'='Değerlendirme'; '-evaluation'='Değerlendirme'
+    '-tek-sayfa'='Spoody figürü raporu'; '-sinif-dusme'='Sınıf Analizi'; '-degerlendirme'='Değerlendirme'; '-evaluation'='Değerlendirme'
 }
 
 function TarihMetin($t) { return "$($t.Day) $($AyAdDizi[$t.Month]) $($t.Year)" }
@@ -48,7 +48,7 @@ foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
         foreach ($s in @($SehirAdMap.Keys | Sort-Object)) {
             if ($tekBaslik.Contains($SehirAdMap[$s])) {
                 $kayitlar.Add([pscustomobject]@{
-                    Dosya = $f.Name; Tarih = $tekTarih; Sehir = $s; Tur = '-tek-sayfa'; TurAd = 'Bütün koşular tek sayfada'
+                    Dosya = $f.Name; Tarih = $tekTarih; Sehir = $s; Tur = '-tek-sayfa'; TurAd = 'Spoody figürü raporu'
                 }) | Out-Null
             }
         }
@@ -341,7 +341,7 @@ foreach ($sg in $sehirler) {
     $sonGunler = @($raporlar.Tarih | Sort-Object -Unique -Descending | Select-Object -First 6)
     foreach ($g in $sonGunler) {
         $liste = $raporlar | Where-Object { $_.Tarih -eq $g } | Sort-Object Tur
-        $linkler = ($liste | ForEach-Object { "<a href=""../../rapor/$($_.Dosya)"">$($_.TurAd)</a>" }) -join ' · '
+        $linkler = ($liste | ForEach-Object { "<a href=""../../rapor/$($_.Dosya)$(if ($_.Tur -eq '-tek-sayfa') { "#$($_.Sehir)-1" })"">$($_.TurAd)</a>" }) -join ' · '
         [void]$sb.AppendLine('        <article class="guide-row">')
         [void]$sb.AppendLine("          <h3>$(TarihMetin $g)</h3>")
         [void]$sb.AppendLine("          <p>$linkler</p>")

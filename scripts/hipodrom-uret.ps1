@@ -31,7 +31,7 @@ $SehirAdMap = @{
 }
 $TurAdMap = @{
     ''='Hız Figürü'; '-kilit-yaris'='Kilit Yarış'; '-tempo'='Tempo'; '-istatistik'='İstatistik';
-    '-sinif-dusme'='Sınıf Analizi'; '-degerlendirme'='Değerlendirme'; '-evaluation'='Değerlendirme'
+    '-tek-sayfa'='Bütün koşular tek sayfada'; '-sinif-dusme'='Sınıf Analizi'; '-degerlendirme'='Değerlendirme'; '-evaluation'='Değerlendirme'
 }
 
 function TarihMetin($t) { return "$($t.Day) $($AyAdDizi[$t.Month]) $($t.Year)" }
@@ -40,6 +40,20 @@ function TarihMetin($t) { return "$($t.Day) $($AyAdDizi[$t.Month]) $($t.Year)" }
 $kayitlar = New-Object System.Collections.Generic.List[object]
 foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     if ($f.Name -like '*ayni_yuzey*') { continue }
+    # Tek sayfa raporu (1 Ocak 2027'den itibaren): <gun>-<ay>-<yil>.html butun sehirleri icerir; her sehir icin bir kayit acilir.
+    $tek = [regex]::Match($f.Name, '^(\d{1,2})-([a-z]+)-(\d{4})\.html$')
+    if ($tek.Success -and $AyNoMap.ContainsKey($tek.Groups[2].Value)) {
+        $tekTarih = [datetime]::new([int]$tek.Groups[3].Value, [int]$AyNoMap[$tek.Groups[2].Value], [int]$tek.Groups[1].Value)
+        $tekBaslik = [regex]::Match([IO.File]::ReadAllText($f.FullName), '<title>([^<]*)</title>').Groups[1].Value
+        foreach ($s in @($SehirAdMap.Keys | Sort-Object)) {
+            if ($tekBaslik.Contains($SehirAdMap[$s])) {
+                $kayitlar.Add([pscustomobject]@{
+                    Dosya = $f.Name; Tarih = $tekTarih; Sehir = $s; Tur = '-tek-sayfa'; TurAd = 'Bütün koşular tek sayfada'
+                }) | Out-Null
+            }
+        }
+        continue
+    }
     $m = [regex]::Match($f.Name, '^([a-z_]+)-(\d{1,2})-([a-z]+)(-[a-z-]+)?\.html$')
     if (-not $m.Success) { continue }
     $sehir = $m.Groups[1].Value
@@ -429,7 +443,7 @@ foreach ($d in $sehirler) {
 [void]$sbIdx.AppendLine('      </div>')
 
 $idxKanonik = "$SiteKok/hipodrom/"
-$idxHtml = SayfaUret -Baslik 'Hipodromlar | Spoodyman' -Aciklama "Türkiye hipodromlarına göre at yarışı raporları: $($sehirler.Count) hipodrom, $($kayitlar.Count) rapor." -Kanonik $idxKanonik -Crumb '<li><a href="../../index.html">Ana Sayfa</a></li>
+$idxHtml = SayfaUret -Baslik 'Hipodromlar | Spoodyman' -Aciklama "Türkiye hipodromlarına göre at yarışı raporları: $($sehirler.Count) hipodrom, $(@($kayitlar | Select-Object -ExpandProperty Dosya -Unique).Count) rapor." -Kanonik $idxKanonik -Crumb '<li><a href="../../index.html">Ana Sayfa</a></li>
     <li aria-current="page">Hipodromlar</li>' -H1 'Hipodromlar' -Lead "$($sehirler.Count) hipodrom, $($kayitlar.Count) rapor. Şehir seç, son raporları ve aylık arşivi gör." -Govde $sbIdx.ToString() -LdJson (LdIndex $idxKanonik)
 $idxHtml = $idxHtml.Replace('../../favicon.svg', '../favicon.svg').Replace('../../assets/logo.png', '../assets/logo.png').Replace('../../css/style.css', '../css/style.css').Replace('../../index.html', '../index.html').Replace('../../raporlar.html', '../raporlar.html').Replace('../../arsiv/index.html', '../arsiv/index.html').Replace('../../hakkinda.html', '../hakkinda.html').Replace('../../rapor/', '../rapor/').Replace('../../arsiv/', '../arsiv/')
 

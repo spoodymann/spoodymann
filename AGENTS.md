@@ -5,6 +5,17 @@ Bu repo, Spoodyman at yarışı raporları sitesidir (`raporlar.html` liste sayf
 **ÖNEMLİ:** Çalışılacak asıl repo klasörü: `C:\Users\Monster\OneDrive\Belgeler\GitHub\spoodyman`
 (Düzenlemeler buraya yapılır; commit+push OTOMATİKTİR — `scripts/site-yukle-22-30.ps1` 8b adımı yapar. Düşerse kullanıcı GitHub Desktop ile basar.)
 
+## TEK SAYFA DÜZENİ (01.01.2027, HER ZAMAN UYGULA, AŞAĞIDAKİ ESKİ YÜKLEME KURALLARININ ÜSTÜNDEDİR)
+
+- 2 Ocak 2027'den itibaren siteye **yalnız yeni tek sayfa** gider: `rapor/<gun>-<ay>-<yil>.html` (o günün bütün şehirleri ve koşuları).
+  Eski günlük raporlar (figür, kilit yarış, tempo, istatistik, sınıf düşme) ve değerlendirme sayfaları siteye **yüklenmez**. Elle de eklemeyin.
+- Siteye daha önce konmuş eski raporlar silinmez.
+- Eski programlar bilgisayarda çalışmaya devam eder; yeni sayfa onların verisini kullanır.
+- Sayfayı `beyer raporu\yeni_model\19_tek_sayfa.py` hazırlar ve kalite kontrolünden geçirir, `20_siteye_koy.py` klasöre koyar,
+  `scripts/site-yukle-22-30.ps1` (bölüm 1a) gönderir. Yarışlar bitince ertesi gece aynı sayfaya sonuçlar eklenir.
+- Kontrolden geçmeyen sayfa yayınlanmaz, yerine eski rapor da konmaz. Neden masaüstünde `SAYFA YAYINLANMADI.txt` dosyasında yazar.
+- Eski düzene dönmek: `site-yukle-22-30.ps1` içinde `$TekSayfaBaslangic` değerini `'9999-01-01'` yapın.
+
 ## Günlük akış konsolidasyonu (YENİ)
 
 Tüm günlük akış (beyer üretimi, 22:00 görevleri, site yükleme, rapor üretimi) şu klasörde toplanmıştır:

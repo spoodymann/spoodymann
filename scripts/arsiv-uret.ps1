@@ -41,6 +41,21 @@ function BaslikYap([string]$slug) {
 $kayitlar = New-Object System.Collections.Generic.List[object]
 foreach ($f in Get-ChildItem $RaporDir -Filter '*.html' -File) {
     if ($f.Name -like '*ayni_yuzey*') { continue }
+    # Tek sayfa raporu (1 Ocak 2027'den itibaren): <gun>-<ay>-<yil>.html butun sehirleri icerir; her sehir icin bir kayit acilir.
+    $tek = [regex]::Match($f.Name, '^(\d{1,2})-([a-z]+)-(\d{4})\.html$')
+    if ($tek.Success -and $AyNo.ContainsKey($tek.Groups[2].Value)) {
+        $tekTarih = [datetime]::new([int]$tek.Groups[3].Value, [int]$AyNo[$tek.Groups[2].Value], [int]$tek.Groups[1].Value)
+        $tekBaslik = [regex]::Match([IO.File]::ReadAllText($f.FullName), '<title>([^<]*)</title>').Groups[1].Value
+        foreach ($s in @($SehirAd.Keys | Sort-Object)) {
+            if ($tekBaslik.Contains($SehirAd[$s])) {
+                $kayitlar.Add([pscustomobject]@{
+                    Dosya = $f.Name; Tarih = $tekTarih; AyKey = $tekTarih.ToString('yyyy-MM'); Sehir = $s; SehirAd = $SehirAd[$s]
+                    Tur = '-tek-sayfa'; TurAd = 'Bütün koşular tek sayfada'; TurSira = 0
+                }) | Out-Null
+            }
+        }
+        continue
+    }
     $m = [regex]::Match($f.Name, '^([a-z_]+)-(\d{1,2})-([a-z]+)(-[a-z-]+)?\.html$')
     if (-not $m.Success) { continue }
     if ($m.Groups[1].Value -like 'general*') { continue }
@@ -82,6 +97,9 @@ if ($kayitlar.Count -eq 0) {
 }
 
 $aylar = $kayitlar | Group-Object AyKey | Sort-Object Name -Descending
+
+# Tek sayfa birden cok sehri icerir; adetler sehre gore degil dosyaya gore sayilir.
+function DosyaSay($liste) { return @($liste | Select-Object -ExpandProperty Dosya -Unique).Count }
 
 # ---------- 2. Sayfa iskeleti ----------
 function SayfaUret {
@@ -244,19 +262,20 @@ foreach ($ay in $aylar) {
     $ayBaslik = "$ayAdi $yil"
     $ilk = ($ay.Group | Measure-Object -Property Tarih -Minimum).Minimum
     $son = ($ay.Group | Measure-Object -Property Tarih -Maximum).Maximum
-    $sehirSayisi = ($ay.Group | Select-Object -ExpandProperty Sehir -Unique).Count
+    $sehirSayisi = @($ay.Group | Select-Object -ExpandProperty Sehir -Unique).Count
+    $ayAdet = DosyaSay $ay.Group
 
     $gruplar = $ay.Group | Group-Object { $_.Tarih.ToString('yyyy-MM-dd') } | Sort-Object Name -Descending
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine('      <div class="section-head">')
     [void]$sb.AppendLine("        <h2>$ayBaslik</h2>")
-    [void]$sb.AppendLine("        <p class=""section-note"">$($ay.Count) rapor · $sehirSayisi hipodrom</p>")
+    [void]$sb.AppendLine("        <p class=""section-note"">$ayAdet rapor · $sehirSayisi hipodrom</p>")
     [void]$sb.AppendLine('      </div>')
 
     foreach ($g in $gruplar) {
         $t = [datetime]::ParseExact($g.Name, 'yyyy-MM-dd', $null)
         [void]$sb.AppendLine('      <section class="arsiv-gun">')
-        [void]$sb.AppendLine("        <h3>$($t.Day) $ayAdi $($t.Year) <span class=""arsiv-sayi"">$($g.Count) rapor</span></h3>")
+        [void]$sb.AppendLine("        <h3>$($t.Day) $ayAdi $($t.Year) <span class=""arsiv-sayi"">$(DosyaSay $g.Group) rapor</span></h3>")
         [void]$sb.AppendLine('        <ul class="arsiv-liste">')
         foreach ($sehir in ($g.Group | Group-Object Sehir | Sort-Object Name)) {
             $linkler = ($sehir.Group | Sort-Object TurSira | ForEach-Object {
@@ -285,13 +304,13 @@ foreach ($ay in $aylar) {
     [void]$sb.Insert(0, $ust + "`n")
 
     $baslik = "$ayBaslik Rapor Arşivi | Spoodyman"
-    $aciklama = "$ayBaslik boyunca yayımlanan $($ay.Count) at yarışı raporu: Spoody figürleri, tempo, kilit yarış, istatistik ve sonuç değerlendirmesi."
+    $aciklama = "$ayBaslik boyunca yayımlanan $ayAdet at yarışı raporu: Spoody figürleri, tempo, kilit yarış, istatistik ve sonuç değerlendirmesi."
     $kanonik = "$SiteKok/arsiv/$ayKey.html"
     $govde = $sb.ToString()
     $ld = LdYap 'CollectionPage' "$ayBaslik Rapor Arşivi" $kanonik $ayBaslik
-    $html = SayfaUret -Baslik $baslik -Aciklama $aciklama -Kanonik $kanonik -Crumb (CrumbYap $ayBaslik $kanonik) -H1 "$ayBaslik rapor arşivi" -Lead "$($ay.Count) rapor, $sehirSayisi hipodrom. Tarihe göre en yeniden eskiye." -Govde $govde -LdJson $ld
+    $html = SayfaUret -Baslik $baslik -Aciklama $aciklama -Kanonik $kanonik -Crumb (CrumbYap $ayBaslik $kanonik) -H1 "$ayBaslik rapor arşivi" -Lead "$ayAdet rapor, $sehirSayisi hipodrom. Tarihe göre en yeniden eskiye." -Govde $govde -LdJson $ld
 
-    $ayMeta[$ayKey] = @{ Baslik=$ayBaslik; Adet=$ay.Count; Ilk=$ilk; Son=$son; Sehir=$sehirSayisi }
+    $ayMeta[$ayKey] = @{ Baslik=$ayBaslik; Adet=$ayAdet; Ilk=$ilk; Son=$son; Sehir=$sehirSayisi }
     if ($WhatIf) {
         Write-Output "WHATIF ay sayfasi: arsiv/$ayKey.html ($($ay.Count) rapor)"
     } else {
@@ -302,7 +321,7 @@ foreach ($ay in $aylar) {
 }
 
 # ---------- 4. Arsiv indeksi ----------
-$toplam = $kayitlar.Count
+$toplam = DosyaSay $kayitlar
 $tumIlk = ($kayitlar | Measure-Object -Property Tarih -Minimum).Minimum
 $tumSon = ($kayitlar | Measure-Object -Property Tarih -Maximum).Maximum
 

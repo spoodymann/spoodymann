@@ -241,6 +241,94 @@ function Invoke-PagesDeployKontrol {
     return [pscustomobject]@{ Sonuc = "HATA: Pages deploy yayinlanmadi ($durum)."; Log = $log }
 }
 
+# ---------- 1a. TEK SAYFA DUZENI (1 Ocak 2027 karari) ----------
+# 2 Ocak 2027 ve sonrasi icin siteye YALNIZ yeni tek sayfa gider; eski gunluk raporlar ve degerlendirmeler yuklenmez.
+# Sayfayi beyer raporu\yeni_model\15_gece.py hazirlar ve denetler. Burada 20_siteye_koy.py sayfayi klasore koyar.
+# Denetimden gecmeyen sayfa siteye gitmez; neden masaustunde "SAYFA YAYINLANMADI.txt" dosyasinda yazar.
+# Eski duzene donmek icin: $TekSayfaBaslangic degerini '9999-01-01' yapin; asagidaki eski akis oldugu gibi durur.
+$TekSayfaBaslangic = '2027-01-02'
+$tekHedef = if ($Tarih -ne '') { [datetime]::ParseExact($Tarih, 'dd/MM/yyyy', [System.Globalization.CultureInfo]::InvariantCulture).ToString('yyyy-MM-dd') } else { $VarsayilanHedefIso }
+if ([string]::CompareOrdinal($tekHedef, $TekSayfaBaslangic) -ge 0) {
+    Write-Output "Tek sayfa duzeni, hedef: $tekHedef"
+    if ($WhatIf) { Write-Output '[WhatIf] tek sayfa duzeninde deneme kipi yok, hicbir sey yapilmadi.'; exit 0 }
+    $ErrorActionPreference = 'Continue'   # python ve git uyari satirlari akisi durdurmasin
+    $model = Join-Path $BeyerProje 'yeni_model'
+    $py = @(
+        "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe",
+        'C:\Users\Monster\AppData\Local\Programs\Python\Python313\python.exe',
+        'C:\Users\Monster\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    $kod = 1
+    $mesaj = 'Python bulunamadi'
+    if ($py) {
+        $mesajYol = Join-Path $model 'cikti\tek_sayfa\siteye_mesaj.txt'
+        Remove-Item $mesajYol -Force -ErrorAction SilentlyContinue
+        & $py -X utf8 -B (Join-Path $model '20_siteye_koy.py') --tarih $tekHedef --site $RepoRoot
+        $kod = $LASTEXITCODE
+        $mesaj = if (Test-Path $mesajYol) { [System.IO.File]::ReadAllText($mesajYol) } else { "siteye koyma adimi calismadi (kod $kod)" }
+    }
+    if ($kod -ne 0 -and $kod -ne 3) {
+        Write-Output "YAYINLANMADI: $mesaj"
+        BildirimGoster 'Spoodyman: sayfa YAYINLANMADI' (($mesaj -split "`n")[0])
+        exit 1
+    }
+    Write-Output "OK $mesaj"
+    foreach ($b in @('arsiv-uret.ps1', 'hipodrom-uret.ps1')) {
+        try { & (Join-Path $PSScriptRoot $b) } catch { Write-Output "UYARI: $b basarisiz ($($_.Exception.Message))" }
+    }
+    # Eski programlarin kaynak klasorlerinde yalniz en yeni gun kalir (onceki duzendeki temizlik).
+    $tekBasic = $tekHedef.Replace('-', '')
+    if ($kod -eq 0) {
+        foreach ($k in @(
+            @($SrcBeyer, '^program_beyer_.+_(\d{8})(?:_normal|_ayni_yuzey|_ayni_sehir)?\.html$'),
+            @($SrcKilit, '^kilit_yaris_.+_tum_kosular_(\d{8})\.html$'),
+            @($SrcSinif, '^(\d{4}-\d{2}-\d{2})_.+_sinif_dusme_analizi\.html$'),
+            @($SrcSinifEski, '^(\d{4}-\d{2}-\d{2})_.+_sinif_dusme_analizi\.html$'),
+            @($SrcTempo, '^(\d{4}-\d{2}-\d{2})_.+\.html$'))) {
+            foreach ($f in @(Get-ChildItem $k[0] -Filter '*.html' -ErrorAction SilentlyContinue)) {
+                $m = [regex]::Match($f.Name, $k[1])
+                if ($m.Success -and [string]::CompareOrdinal($m.Groups[1].Value.Replace('-', ''), $tekBasic) -lt 0) { Remove-Item $f.FullName -Force -ErrorAction SilentlyContinue }
+            }
+        }
+    }
+    $durum = ''
+    try {
+        $GitExe = (Get-Command git.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+        if (-not $GitExe) {
+            foreach ($a in @('C:\Program Files\Git\cmd\git.exe') + @(Get-ChildItem "$env:LOCALAPPDATA\GitHubDesktop" -Recurse -Filter 'git.exe' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)) {
+                if ($a -and (Test-Path $a)) { $GitExe = $a; break }
+            }
+        }
+        if (-not $GitExe) { throw 'git.exe bulunamadi' }
+        & $GitExe -C $RepoRoot add -A
+        if ($LASTEXITCODE -ne 0) { throw "git add basarisiz (kod $LASTEXITCODE)" }
+        if (-not [string]::IsNullOrWhiteSpace((& $GitExe -C $RepoRoot status --porcelain | Out-String))) {
+            & $GitExe -C $RepoRoot commit -m "Tek sayfa: $mesaj"
+            if ($LASTEXITCODE -ne 0) { throw "git commit basarisiz (kod $LASTEXITCODE)" }
+        }
+        # Degisiklik olmasa da gonderilir: onceki gece gonderilemeyen kayit varsa o da gider.
+        & $GitExe -C $RepoRoot push origin main
+        if ($LASTEXITCODE -ne 0) { throw "git push basarisiz (kod $LASTEXITCODE)" }
+        Write-Output 'OK git push: origin main'
+        $ay = @($AyDosya[$tekHedef.Substring(5, 2)], [int]$tekHedef.Substring(8, 2), $tekHedef.Substring(0, 4))
+        $ornek = if ($kod -eq 0) { "rapor/$($ay[1])-$($ay[0])-$($ay[2]).html" } else { 'raporlar.html' }
+        $s = Invoke-PagesDeployKontrol -GitExe $GitExe -Repo $RepoRoot -Yol $ornek
+        foreach ($satir in $s.Log) { Write-Output $satir }
+        $durum = [string]$s.Sonuc
+    } catch {
+        $durum = "HATA: gonderilemedi ($($_.Exception.Message))"
+    }
+    Write-Output "Gonderme: $durum"
+    $ust = @('C:\Users\Monster\OneDrive\Desktop', 'C:\Users\Monster\Desktop') | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($durum -like 'HATA*') {
+        if ($ust) { [System.IO.File]::WriteAllText((Join-Path $ust 'SAYFA YAYINLANMADI.txt'), "$tekHedef sayfası hazır ve denetimden geçti ama siteye gönderilemedi.`r`n`r`nNeden: $durum`r`n`r`nYapmanız gereken bir şey yok. Claude sabah denetiminde bakıp tamamlar.`r`n", (New-Object Text.UTF8Encoding($true))) }
+        BildirimGoster 'Spoodyman: sayfa YAYINLANMADI' $durum
+        exit 1
+    }
+    BildirimGoster 'Spoodyman: yeni sayfa gonderildi' $(if ($durum -like 'OK*') { $mesaj } else { "$mesaj | $durum" })
+    exit 0
+}
+
 # ---------- 1. Hedef tarihi belirle ----------
 $HedefIso = ''
 $sehirler = New-Object System.Collections.Generic.HashSet[string]

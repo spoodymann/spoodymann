@@ -67,9 +67,8 @@
     const sirali = [...kosu].sort((a, b) => a.saat && b.saat ? dk(a.saat) - dk(b.saat) : 0);
     for (const k of sirali) k.gecti = ilk.iso < bugun || (ilk.iso === bugun && k.saat && dk(k.saat) < an);
     const sehirler = [...new Set(sirali.map(k => k.sehir))].map(ad => ({ ad, l: kosu.filter(k => k.sehir === ad).sort((a, b) => a.no - b.no) }));
-    const baslik = ilk.iso === bugun ? 'Bugün' : ilk.iso === kaydir(bugun, 1) ? 'Yarın' : parca(ilk.iso).ad;
     const eskiler = [...gunler].sort((a, b) => b[0].localeCompare(a[0])).map(([iso, g]) => ({ iso, ...parca(iso), ...g, yer: g.yer.join(', ') }));
-    const yeni = CIZ({ el, bag, ok, liste, parca, kaydir, bugun, url: ilk.url, iso: ilk.iso, t: parca(ilk.iso), baslik, sirali, sehirler, sira: sirali.find(k => !k.gecti), eskiler });
+    const yeni = CIZ({ el, bag, ok, liste, parca, kaydir, bugun, url: ilk.url, iso: ilk.iso, t: parca(ilk.iso), sirali, sehirler, sira: sirali.find(k => !k.gecti), eskiler });
     kok.replaceChildren(...yeni);
     document.getElementById('raporlar').remove();
   }).catch(e => console.warn(e)).finally(() => document.documentElement.classList.remove('bekle'));
@@ -77,7 +76,7 @@
 
   // Forma numarası renkleri rapor sayfasıyla aynı
   const Z = { 1: '#1f74bd,#fff', 2: '#fff,#111', 3: '#fff200,#111', 4: '#050505,#fff', 5: '#3f8a4c,#fff', 6: '#d71920,#fff', 7: '#ff7f27,#111', 8: '#d93269,#fff', 9: '#6f42c1,#fff', 10: '#26b6c8,#111', 11: '#9bd23c,#111', 12: '#8b5a2b,#fff', 13: '#102a56,#fff', 14: '#007878,#fff', 15: '#d63384,#fff', 16: '#6b7f22,#fff' };
-  function CIZ({ el, bag, ok, liste, url, t, baslik, sira, sirali, sehirler, eskiler }) {
+  function CIZ({ el, bag, ok, liste, url, t, sira, sirali, sehirler, eskiler }) {
     const s = l => l.replace(/ ve Yukarı/, '+');
     // Telefonda yalnız koşunun cinsi, geniş ekranda tamamı
     const tur = l => { const i = l.search(/\s*[\/,]/); return i < 0 ? [l] : [l.slice(0, i), el('span', 'uz', l.slice(i))]; };
@@ -94,7 +93,7 @@
     };
     return [
       el('div', 'manset',
-        el('div', 'gun', el('h1', '', `${baslik === t.ad ? t.ad : baslik} ${sehirler.map(x => x.ad).join(', ').replace(/, ([^,]*)$/, ' ve $1')}`), bag(url, 'ac', 'Günün raporunu aç', ok())),
+        el('div', 'gun', el('h1', '', `${t.ad} ${sehirler.map(x => x.ad).join(', ').replace(/, ([^,]*)$/, ' ve $1')}`), bag(url, 'ac', 'Günün raporunu aç', ok())),
         lider && bag(lider.url, 'lider', el('b', 'puan', String(Math.round(lider.ust.puan))), el('span', 'kim', el('span', '', 'Günün en yüksek puanı'), el('strong', '', forma(lider.ust.no), lider.ust.ad), el('span', '', `${lider.sehir} ${lider.no}. koşu${lider.saat ? ', ' + lider.saat : ''}`)))),
       el('div', 'sutunlar', ...sehirler.map(c => el('section', 'sutun', el('div', 'sbas', el('h2', '', c.ad), c.l.some(k => k.ust) && el('span', '', 'En yüksek puanlı at')), ...c.l.map(satir)))),
       el('section', 'gecmis', el('h2', '', 'Geçmiş günler'), el('div', 'gunler', ...eskiler.slice(0, 8).map(g => {

@@ -9,7 +9,7 @@ Bu repo, Spoodyman at yarışı raporları sitesidir (`raporlar.html` liste sayf
 
 - 2 Ocak 2027'den itibaren siteye **yalnız yeni tek sayfa** gider: `rapor/<gun>-<ay>-<yil>.html` (o günün bütün şehirleri ve koşuları).
   Eski günlük raporlar (figür, kilit yarış, tempo, istatistik, sınıf düşme) ve değerlendirme sayfaları siteye **yüklenmez**. Elle de eklemeyin.
-- Siteye daha önce konmuş eski raporlar silinmez.
+- Eski düzenin bütün rapor sayfaları 1 Ocak 2027'de siteden kaldırıldı (kullanıcı kararı), geri konmaz. Eski adresleri `404.html` yeni sayfaya götürür.
 - Eski programlar bilgisayarda çalışmaya devam eder; yeni sayfa onların verisini kullanır.
 - Sayfayı `beyer raporu\yeni_model\19_tek_sayfa.py` hazırlar ve kalite kontrolünden geçirir, `20_siteye_koy.py` klasöre koyar,
   `scripts/site-yukle-22-30.ps1` (bölüm 1a) gönderir. Yarışlar bitince ertesi gece aynı sayfaya sonuçlar eklenir.

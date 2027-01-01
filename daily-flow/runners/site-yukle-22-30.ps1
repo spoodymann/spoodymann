@@ -4,6 +4,7 @@
     [switch]$Force,
     [string[]]$SkipTur = @()
 )
+Write-Output 'DURDU: bu eski bir kopya. scripts\site-yukle-22-30.ps1 kullanilir.'; exit 1
 
 # 22:30 site yukleme otomasyonu (ZINCIRLI MOD - 15.09.2026'dan itibaren):
 # - 22:00 gorevleri bitmeden BASLAMAZ. Script 22:05'te tetiklenir, once

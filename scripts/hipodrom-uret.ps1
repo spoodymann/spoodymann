@@ -320,7 +320,7 @@ foreach ($sg in $sehirler) {
     [void]$sb.AppendLine("        <h2>$ad hipodromu</h2>")
     [void]$sb.AppendLine("        <p class=""section-note"">$($raporlar.Count) rapor · $gunSayisi yarış günü</p>")
     [void]$sb.AppendLine('      </div>')
-    [void]$sb.AppendLine("      <p class=""lead"">$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arasında $($raporlar.Count) rapor yayımlandı. Bu raporlar $gunSayisi yarış gününü kapsıyor; her gün için Spoody figürü, kilit yarış, tempo, istatistik ve sınıf analizi birlikte sunuluyor.</p>")
+    [void]$sb.AppendLine("      <p class=""lead"">$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arasında $($raporlar.Count) rapor yayımlandı. Bu raporlar $gunSayisi yarış gününü kapsıyor; her günün bütün koşuları tek sayfada: Spoody figürü, kazanma şansı, tempo, galop, istatistik ve kilit yarış.</p>")
 
     [void]$sb.AppendLine('      <div class="band band--ink" style="margin-top:24px">')
     [void]$sb.AppendLine('        <div class="container">')
@@ -405,7 +405,7 @@ foreach ($sg in $sehirler) {
 
     $kanonik = "$SiteKok/hipodrom/$slug/"
     $baslik = "$ad at yarışı raporları | Spoodyman"
-    $aciklama = "$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arası $($raporlar.Count) rapor: Spoody figürü, kilit yarış, tempo, istatistik ve sınıf analizi."
+    $aciklama = "$ad hipodromunda $(TarihMetin $ilk) – $(TarihMetin $son) arası $($raporlar.Count) rapor: Spoody figürü, kilit yarış, tempo, galop ve istatistik."
     $lead = "$($raporlar.Count) rapor, $gunSayisi yarış günü. En yeniden eskiye."
     $crumb = @(
         '<li><a href="../../index.html">Ana Sayfa</a></li>',

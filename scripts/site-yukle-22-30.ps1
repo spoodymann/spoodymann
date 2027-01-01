@@ -329,6 +329,7 @@ if ([string]::CompareOrdinal($tekHedef, $TekSayfaBaslangic) -ge 0) {
     exit 0
 }
 
+if ($TekSayfaBaslangic -ne '9999-01-01') { Write-Output 'DURDU: eski duzen kapali. Eski raporlar siteye konmaz.'; exit 1 }
 # ---------- 1. Hedef tarihi belirle ----------
 $HedefIso = ''
 $sehirler = New-Object System.Collections.Generic.HashSet[string]
